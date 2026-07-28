@@ -1,13 +1,16 @@
 import { AppShell } from "@/components/app-shell";
 import { PersonnelPanel } from "@/components/personnel-panel";
-import { getAllPersonnel } from "@/lib/data/projects";
+import { getAllPersonnel, getProjects } from "@/lib/data/projects";
 
 export default async function PersonnelPage() {
-  const personnel = await getAllPersonnel();
+  const [personnel, projects] = await Promise.all([
+    getAllPersonnel(),
+    getProjects(),
+  ]);
 
   return (
     <AppShell active="personnel">
-      <PersonnelPanel personnel={personnel} />
+      <PersonnelPanel personnel={personnel} projects={projects} />
     </AppShell>
   );
 }
