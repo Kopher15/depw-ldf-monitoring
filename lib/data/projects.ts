@@ -1,5 +1,8 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { asc } from "drizzle-orm";
+import { getDb } from "@/lib/db";
+import { allowlist as allowlistTable } from "@/lib/db/schema";
 import {
   loadPersonnelFromDb,
   loadProjectsFromDb,
@@ -98,6 +101,22 @@ export const getAllPersonnel = async (): Promise<SeedPersonnel[]> => {
 };
 
 export const getAllowlist = async (): Promise<SeedAllowlist[]> => {
+  const db = getDb();
+  if (db) {
+    const rows = await db
+      .select()
+      .from(allowlistTable)
+      .orderBy(asc(allowlistTable.email));
+    if (rows.length > 0) {
+      return rows.map((r) => ({
+        id: r.id,
+        email: r.email,
+        role: r.role,
+        displayName: r.displayName,
+        isActive: r.isActive,
+      }));
+    }
+  }
   const seed = await loadSeed();
   const rows = seed.allowlist ?? [];
   return [...rows].sort((a, b) => a.email.localeCompare(b.email));

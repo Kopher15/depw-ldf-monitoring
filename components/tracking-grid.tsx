@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 import { ProjectDrawer } from "@/components/project-drawer";
 import { useAppRole } from "@/components/role-context";
@@ -9,10 +10,6 @@ import {
   saveProjectAction,
 } from "@/app/actions/projects";
 import { createBlankProject } from "@/lib/data/blank-project";
-import {
-  readStoredProjects,
-  writeStoredProjects,
-} from "@/lib/client/project-store";
 import { HOLD_LABELS } from "@/lib/process/holds";
 import { PROCESS_STEPS, SECTION_LABELS } from "@/lib/process/steps";
 import {
@@ -131,6 +128,7 @@ export const TrackingGrid = ({
   personnel,
   focusPublicId,
 }: TrackingGridProps) => {
+  const router = useRouter();
   const { canEdit } = useAppRole();
   const [rows, setRows] = useState(projects.map(recomputeRow));
   const [year, setYear] = useState("all");
@@ -159,11 +157,6 @@ export const TrackingGrid = ({
   const focusDone = useRef(false);
 
   useEffect(() => {
-    const stored = readStoredProjects();
-    if (stored?.projects?.length) {
-      setRows(stored.projects.map(recomputeRow));
-      return;
-    }
     setRows(projects.map(recomputeRow));
   }, [projects]);
 
@@ -679,28 +672,11 @@ export const TrackingGrid = ({
                 void deleteProjectAction(target.id).then((result) => {
                   setSaving(false);
                   if (!result.ok) {
-                    if (
-                      result.error.includes("DATABASE_URL") ||
-                      result.error.includes("Neon")
-                    ) {
-                      setRows((prev) => {
-                        const next = prev.filter((r) => r.id !== target.id);
-                        writeStoredProjects(next);
-                        return next;
-                      });
-                      setPersistError(
-                        "Deleted in this browser only — add DATABASE_URL to persist to Neon.",
-                      );
-                      return;
-                    }
                     setPersistError(result.error);
                     return;
                   }
-                  setRows((prev) => {
-                    const next = prev.filter((r) => r.id !== target.id);
-                    writeStoredProjects(next);
-                    return next;
-                  });
+                  setRows((prev) => prev.filter((r) => r.id !== target.id));
+                  router.refresh();
                 });
               }
               setMenu(null);
@@ -732,57 +708,21 @@ export const TrackingGrid = ({
             void saveProjectAction(saved).then((result) => {
               setSaving(false);
               if (!result.ok) {
-                // No Neon yet: still keep local edit so Dashboard reflects it.
-                if (
-                  result.error.includes("DATABASE_URL") ||
-                  result.error.includes("Neon")
-                ) {
-                  const local = recomputeRow(saved);
-                  if (drawerMode === "create") {
-                    setRows((prev) => {
-                      const next = [local, ...prev];
-                      writeStoredProjects(next);
-                      return next;
-                    });
-                  } else {
-                    setRows((prev) => {
-                      const next = prev.map((r) =>
-                        r.id === local.id ? local : r,
-                      );
-                      writeStoredProjects(next);
-                      return next;
-                    });
-                  }
-                  setPersistError(
-                    "Saved in this browser only — add DATABASE_URL to persist to Neon.",
-                  );
-                  setDrawerId(null);
-                  setDraftNew(null);
-                  setDrawerMode("view");
-                  return;
-                }
                 setPersistError(result.error);
                 return;
               }
               const persisted = recomputeRow(result.project);
               if (drawerMode === "create") {
-                setRows((prev) => {
-                  const next = [persisted, ...prev];
-                  writeStoredProjects(next);
-                  return next;
-                });
+                setRows((prev) => [persisted, ...prev]);
               } else {
-                setRows((prev) => {
-                  const next = prev.map((r) =>
-                    r.id === persisted.id ? persisted : r,
-                  );
-                  writeStoredProjects(next);
-                  return next;
-                });
+                setRows((prev) =>
+                  prev.map((r) => (r.id === persisted.id ? persisted : r)),
+                );
               }
               setDrawerId(null);
               setDraftNew(null);
               setDrawerMode("view");
+              router.refresh();
             });
           }}
         />

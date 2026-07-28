@@ -6,6 +6,8 @@ import { AppShell } from "@/components/app-shell";
 import { getAllowlist } from "@/lib/data/projects";
 import { isAuthConfigured } from "@/lib/env";
 
+export const dynamic = "force-dynamic";
+
 export default async function AccessPage() {
   if (isAuthConfigured()) {
     const session = await auth();

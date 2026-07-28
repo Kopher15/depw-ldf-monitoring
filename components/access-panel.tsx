@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
+import {
+  deactivateAllowlistAction,
+  saveAllowlistAction,
+} from "@/app/actions/allowlist";
 import { AccessDrawer } from "@/components/access-drawer";
 import { useAppRole } from "@/components/role-context";
 import type { SeedAllowlist } from "@/lib/data/types";
@@ -23,12 +28,15 @@ const roleLabel = (role: SeedAllowlist["role"]) =>
   role === "secretary" ? "Editor" : "Viewer";
 
 export const AccessPanel = ({ allowlist }: AccessPanelProps) => {
+  const router = useRouter();
   const { canEdit } = useAppRole();
   const [rows, setRows] = useState(allowlist);
   const [drawer, setDrawer] = useState<{
     entry: SeedAllowlist;
     isNew: boolean;
   } | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [persistError, setPersistError] = useState<string | null>(null);
 
   useEffect(() => {
     setRows(allowlist);
@@ -59,6 +67,11 @@ export const AccessPanel = ({ allowlist }: AccessPanelProps) => {
             Google sign-in is limited to these emails. Username syncs from the
             Google display name after first login.
           </p>
+          {persistError ? (
+            <p className="text-sm text-red-600" role="alert">
+              {persistError}
+            </p>
+          ) : null}
         </div>
         {canEdit ? (
           <button
@@ -115,19 +128,35 @@ export const AccessPanel = ({ allowlist }: AccessPanelProps) => {
                       {u.isActive ? (
                         <button
                           type="button"
-                          className="text-sm font-medium text-red-600 hover:underline"
+                          disabled={saving}
+                          className="text-sm font-medium text-red-600 hover:underline disabled:opacity-50"
                           onClick={() => {
                             if (
-                              window.confirm(
+                              !window.confirm(
                                 `Remove access for ${u.email}? They will no longer be able to sign in.`,
                               )
                             ) {
-                              setRows((prev) =>
-                                prev.map((r) =>
-                                  r.id === u.id ? { ...r, isActive: false } : r,
-                                ),
-                              );
+                              return;
                             }
+                            setSaving(true);
+                            setPersistError(null);
+                            void deactivateAllowlistAction(u.id).then(
+                              (result) => {
+                                setSaving(false);
+                                if (!result.ok) {
+                                  setPersistError(result.error);
+                                  return;
+                                }
+                                setRows((prev) =>
+                                  prev.map((r) =>
+                                    r.id === result.entry.id
+                                      ? result.entry
+                                      : r,
+                                  ),
+                                );
+                                router.refresh();
+                              },
+                            );
                           }}
                         >
                           Delete
@@ -160,14 +189,26 @@ export const AccessPanel = ({ allowlist }: AccessPanelProps) => {
           existingEmails={existingEmails}
           onClose={() => setDrawer(null)}
           onSave={(next) => {
-            setRows((prev) => {
-              const exists = prev.some((r) => r.id === next.id);
-              if (exists) {
-                return prev.map((r) => (r.id === next.id ? next : r));
+            setSaving(true);
+            setPersistError(null);
+            void saveAllowlistAction(next).then((result) => {
+              setSaving(false);
+              if (!result.ok) {
+                setPersistError(result.error);
+                return;
               }
-              return [...prev, next];
+              setRows((prev) => {
+                const exists = prev.some((r) => r.id === result.entry.id);
+                if (exists) {
+                  return prev.map((r) =>
+                    r.id === result.entry.id ? result.entry : r,
+                  );
+                }
+                return [...prev, result.entry];
+              });
+              setDrawer(null);
+              router.refresh();
             });
-            setDrawer(null);
           }}
         />
       ) : null}

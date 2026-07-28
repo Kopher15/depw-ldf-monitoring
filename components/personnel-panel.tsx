@@ -2,7 +2,12 @@
 
 import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Pencil, Plus, X } from "lucide-react";
+import {
+  deactivatePersonnelAction,
+  savePersonnelAction,
+} from "@/app/actions/personnel";
 import { PersonnelDrawer } from "@/components/personnel-drawer";
 import { useAppRole } from "@/components/role-context";
 import type { ProjectRow, SeedPersonnel } from "@/lib/data/types";
@@ -30,6 +35,7 @@ const money = (n: number | null) => {
 };
 
 export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => {
+  const router = useRouter();
   const { canEdit } = useAppRole();
   const [rows, setRows] = useState(personnel);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
@@ -37,6 +43,8 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
     person: SeedPersonnel;
     isNew: boolean;
   } | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [persistError, setPersistError] = useState<string | null>(null);
 
   useEffect(() => {
     setRows(personnel);
@@ -72,6 +80,11 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
           <p className="text-sm text-[var(--portal-muted)]">
             POWE and Plans preparers used for assignment — not login accounts.
           </p>
+          {persistError ? (
+            <p className="text-sm text-red-600" role="alert">
+              {persistError}
+            </p>
+          ) : null}
         </div>
         {canEdit ? (
           <button
@@ -142,22 +155,36 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
                             <button
                               type="button"
                               aria-label={`Deactivate ${p.displayName}`}
-                              className="rounded p-1.5 text-red-600 hover:bg-red-50"
+                              disabled={saving}
+                              className="rounded p-1.5 text-red-600 hover:bg-red-50 disabled:opacity-50"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 if (
-                                  window.confirm(
+                                  !window.confirm(
                                     `Deactivate ${p.displayName}? They will be hidden from preparer lists.`,
                                   )
                                 ) {
-                                  setRows((prev) =>
-                                    prev.map((r) =>
-                                      r.id === p.id
-                                        ? { ...r, isActive: false }
-                                        : r,
-                                    ),
-                                  );
+                                  return;
                                 }
+                                setSaving(true);
+                                setPersistError(null);
+                                void deactivatePersonnelAction(p.id).then(
+                                  (result) => {
+                                    setSaving(false);
+                                    if (!result.ok) {
+                                      setPersistError(result.error);
+                                      return;
+                                    }
+                                    setRows((prev) =>
+                                      prev.map((r) =>
+                                        r.id === result.person.id
+                                          ? result.person
+                                          : r,
+                                      ),
+                                    );
+                                    router.refresh();
+                                  },
+                                );
                               }}
                             >
                               <X className="size-4" />
@@ -251,14 +278,26 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
           canEdit={canEdit}
           onClose={() => setDrawer(null)}
           onSave={(next) => {
-            setRows((prev) => {
-              const exists = prev.some((r) => r.id === next.id);
-              if (exists) {
-                return prev.map((r) => (r.id === next.id ? next : r));
+            setSaving(true);
+            setPersistError(null);
+            void savePersonnelAction(next).then((result) => {
+              setSaving(false);
+              if (!result.ok) {
+                setPersistError(result.error);
+                return;
               }
-              return [...prev, next];
+              setRows((prev) => {
+                const exists = prev.some((r) => r.id === result.person.id);
+                if (exists) {
+                  return prev.map((r) =>
+                    r.id === result.person.id ? result.person : r,
+                  );
+                }
+                return [...prev, result.person];
+              });
+              setDrawer(null);
+              router.refresh();
             });
-            setDrawer(null);
           }}
         />
       ) : null}
