@@ -114,12 +114,14 @@ type TrackingGridProps = {
   projects: ProjectRow[];
   years: number[];
   personnel: SeedPersonnel[];
+  focusPublicId?: string;
 };
 
 export const TrackingGrid = ({
   projects,
   years,
   personnel,
+  focusPublicId,
 }: TrackingGridProps) => {
   const { canEdit } = useAppRole();
   const [rows, setRows] = useState(projects.map(recomputeRow));
@@ -140,7 +142,11 @@ export const TrackingGrid = ({
     "view",
   );
   const [draftNew, setDraftNew] = useState<ProjectRow | null>(null);
+  const [highlightPublicId, setHighlightPublicId] = useState<string | null>(
+    focusPublicId ?? null,
+  );
   const menuRef = useRef<HTMLDivElement>(null);
+  const focusDone = useRef(false);
 
   useEffect(() => {
     setRows(projects.map(recomputeRow));
@@ -222,6 +228,19 @@ export const TrackingGrid = ({
     }
     return list;
   }, [rows, year, section, location, preparer, status, q, sort]);
+
+  useEffect(() => {
+    if (!focusPublicId || focusDone.current) return;
+    const el = document.querySelector(
+      `[data-public-id="${CSS.escape(focusPublicId)}"]`,
+    );
+    if (!(el instanceof HTMLElement)) return;
+    focusDone.current = true;
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+    setHighlightPublicId(focusPublicId);
+    const t = window.setTimeout(() => setHighlightPublicId(null), 2500);
+    return () => window.clearTimeout(t);
+  }, [focusPublicId, filteredSorted]);
 
   const toggleSort = (key: ColKey) => {
     setSort((prev) => {
@@ -472,7 +491,12 @@ export const TrackingGrid = ({
               {filteredSorted.map((p) => (
                 <tr
                   key={p.id}
-                  className="group cursor-pointer hover:bg-[var(--portal-row-hover)]"
+                  data-public-id={p.publicId}
+                  className={cn(
+                    "group cursor-pointer hover:bg-[var(--portal-row-hover)]",
+                    highlightPublicId === p.publicId &&
+                      "bg-[var(--portal-accent-soft)] ring-2 ring-inset ring-[var(--portal-accent)]",
+                  )}
                   onClick={(e) => {
                     setMenu({
                       id: p.id,

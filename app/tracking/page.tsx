@@ -6,12 +6,18 @@ import {
   getProjects,
 } from "@/lib/data/projects";
 
-export default async function TrackingPage() {
-  const [projects, years, personnel] = await Promise.all([
-    getProjects(),
-    getAvailableYears(),
-    getAllPersonnel(),
-  ]);
+type TrackingPageProps = {
+  searchParams: Promise<{ project?: string }>;
+};
+
+export default async function TrackingPage({ searchParams }: TrackingPageProps) {
+  const [{ project: focusPublicId }, projects, years, personnel] =
+    await Promise.all([
+      searchParams,
+      getProjects(),
+      getAvailableYears(),
+      getAllPersonnel(),
+    ]);
 
   return (
     <AppShell active="tracking">
@@ -19,6 +25,7 @@ export default async function TrackingPage() {
         projects={projects}
         years={years}
         personnel={personnel}
+        focusPublicId={focusPublicId}
       />
     </AppShell>
   );
