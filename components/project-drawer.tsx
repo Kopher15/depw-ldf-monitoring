@@ -16,7 +16,7 @@ const inputClass =
 type ProjectDrawerProps = {
   project: ProjectRow;
   personnel: SeedPersonnel[];
-  /** Other projects used to allocate public IDs when year/section change in create mode. */
+  /** Other projects used to allocate public IDs when year/section change. */
   siblingProjects: ProjectRow[];
   isNew?: boolean;
   canEdit: boolean;
@@ -67,10 +67,11 @@ export const ProjectDrawer = ({
   const patch = (partial: Partial<ProjectRow>) => {
     setDraft((prev) => {
       const next = { ...prev, ...partial };
-      if (
-        isNew &&
-        (partial.section !== undefined || partial.ldfYear !== undefined)
-      ) {
+      const sectionOrYearChanged =
+        (partial.section !== undefined && partial.section !== prev.section) ||
+        (partial.ldfYear !== undefined && partial.ldfYear !== prev.ldfYear);
+      if (sectionOrYearChanged) {
+        // Always auto-allocate HOR/VER/OTH-yy-nn from siblings (exclude self).
         next.publicId = nextPublicId(
           siblingProjects.filter((p) => p.id !== prev.id),
           next.section,
@@ -179,15 +180,15 @@ export const ProjectDrawer = ({
           <Field label="Project ID">
             <input
               className={inputClass}
-              disabled={!canEdit || isNew}
+              disabled
+              readOnly
               value={draft.publicId}
-              onChange={(e) => patch({ publicId: e.target.value })}
+              aria-readonly="true"
             />
-            {isNew ? (
-              <p className="mt-1 text-[11px] text-[var(--portal-muted)]">
-                Assigned from year and section.
-              </p>
-            ) : null}
+            <p className="mt-1 text-[11px] text-[var(--portal-muted)]">
+              Auto-generated from LDF year and section (HOR / VER / OTH). Not
+              editable — changes when you switch classification or year.
+            </p>
           </Field>
           <Field label="Program / Project">
             <textarea
