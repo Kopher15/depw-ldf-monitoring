@@ -1,3 +1,4 @@
+import { countProjectsInDb } from "@/lib/data/db-load";
 import { getPersonnel, getProjects, loadSeed } from "@/lib/data/projects";
 import { PLANS_POWE_DONE_CODE } from "@/lib/process/steps";
 
@@ -17,10 +18,11 @@ export type YearAbcMetric = {
 };
 
 export const getDashboardMetrics = async () => {
-  const [projects, personnel, seed] = await Promise.all([
+  const [projects, personnel, seed, dbCount] = await Promise.all([
     getProjects(),
     getPersonnel(),
     loadSeed(),
+    countProjectsInDb(),
   ]);
 
   const byYear = new Map<number, YearAbcMetric>();
@@ -59,6 +61,7 @@ export const getDashboardMetrics = async () => {
 
   return {
     generatedAt: seed.generatedAt,
+    dataSource: dbCount > 0 ? ("neon" as const) : ("seed" as const),
     projectCount: projects.length,
     abcCompleteCount: projects.filter((p) => p.isAbcComplete).length,
     onHoldCount: projects.filter((p) => p.holdReason).length,

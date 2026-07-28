@@ -6,6 +6,8 @@ import {
   getProjects,
 } from "@/lib/data/projects";
 
+export const dynamic = "force-dynamic";
+
 type TrackingPageProps = {
   searchParams: Promise<{ project?: string }>;
 };

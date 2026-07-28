@@ -4,7 +4,15 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { Plus } from "lucide-react";
 import { ProjectDrawer } from "@/components/project-drawer";
 import { useAppRole } from "@/components/role-context";
+import {
+  deleteProjectAction,
+  saveProjectAction,
+} from "@/app/actions/projects";
 import { createBlankProject } from "@/lib/data/blank-project";
+import {
+  readStoredProjects,
+  writeStoredProjects,
+} from "@/lib/client/project-store";
 import { HOLD_LABELS } from "@/lib/process/holds";
 import { PROCESS_STEPS, SECTION_LABELS } from "@/lib/process/steps";
 import {
@@ -145,10 +153,17 @@ export const TrackingGrid = ({
   const [highlightPublicId, setHighlightPublicId] = useState<string | null>(
     focusPublicId ?? null,
   );
+  const [saving, setSaving] = useState(false);
+  const [persistError, setPersistError] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const focusDone = useRef(false);
 
   useEffect(() => {
+    const stored = readStoredProjects();
+    if (stored?.projects?.length) {
+      setRows(stored.projects.map(recomputeRow));
+      return;
+    }
     setRows(projects.map(recomputeRow));
   }, [projects]);
 
@@ -340,7 +355,13 @@ export const TrackingGrid = ({
             </h2>
             <p className="text-sm text-[var(--portal-muted)]">
               {filteredSorted.length} projects
+              {saving ? " · Saving…" : null}
             </p>
+            {persistError ? (
+              <p className="mt-1 text-sm text-red-600" role="alert">
+                {persistError}
+              </p>
+            ) : null}
           </div>
           {canEdit ? (
             <button
@@ -647,13 +668,40 @@ export const TrackingGrid = ({
                 : "cursor-not-allowed text-[var(--portal-muted)] opacity-50",
             )}
             onClick={() => {
-              if (!canEdit) return;
+              if (!canEdit || saving) return;
               const target = rows.find((r) => r.id === menu.id);
               if (
                 target &&
                 window.confirm(`Delete project ${target.publicId}?`)
               ) {
-                setRows((prev) => prev.filter((r) => r.id !== menu.id));
+                setSaving(true);
+                setPersistError(null);
+                void deleteProjectAction(target.id).then((result) => {
+                  setSaving(false);
+                  if (!result.ok) {
+                    if (
+                      result.error.includes("DATABASE_URL") ||
+                      result.error.includes("Neon")
+                    ) {
+                      setRows((prev) => {
+                        const next = prev.filter((r) => r.id !== target.id);
+                        writeStoredProjects(next);
+                        return next;
+                      });
+                      setPersistError(
+                        "Deleted in this browser only — add DATABASE_URL to persist to Neon.",
+                      );
+                      return;
+                    }
+                    setPersistError(result.error);
+                    return;
+                  }
+                  setRows((prev) => {
+                    const next = prev.filter((r) => r.id !== target.id);
+                    writeStoredProjects(next);
+                    return next;
+                  });
+                });
               }
               setMenu(null);
             }}
@@ -679,16 +727,63 @@ export const TrackingGrid = ({
           }}
           onSave={(next) => {
             const saved = recomputeRow(next);
-            if (drawerMode === "create") {
-              setRows((prev) => [saved, ...prev]);
-            } else {
-              setRows((prev) =>
-                prev.map((r) => (r.id === saved.id ? saved : r)),
-              );
-            }
-            setDrawerId(null);
-            setDraftNew(null);
-            setDrawerMode("view");
+            setSaving(true);
+            setPersistError(null);
+            void saveProjectAction(saved).then((result) => {
+              setSaving(false);
+              if (!result.ok) {
+                // No Neon yet: still keep local edit so Dashboard reflects it.
+                if (
+                  result.error.includes("DATABASE_URL") ||
+                  result.error.includes("Neon")
+                ) {
+                  const local = recomputeRow(saved);
+                  if (drawerMode === "create") {
+                    setRows((prev) => {
+                      const next = [local, ...prev];
+                      writeStoredProjects(next);
+                      return next;
+                    });
+                  } else {
+                    setRows((prev) => {
+                      const next = prev.map((r) =>
+                        r.id === local.id ? local : r,
+                      );
+                      writeStoredProjects(next);
+                      return next;
+                    });
+                  }
+                  setPersistError(
+                    "Saved in this browser only — add DATABASE_URL to persist to Neon.",
+                  );
+                  setDrawerId(null);
+                  setDraftNew(null);
+                  setDrawerMode("view");
+                  return;
+                }
+                setPersistError(result.error);
+                return;
+              }
+              const persisted = recomputeRow(result.project);
+              if (drawerMode === "create") {
+                setRows((prev) => {
+                  const next = [persisted, ...prev];
+                  writeStoredProjects(next);
+                  return next;
+                });
+              } else {
+                setRows((prev) => {
+                  const next = prev.map((r) =>
+                    r.id === persisted.id ? persisted : r,
+                  );
+                  writeStoredProjects(next);
+                  return next;
+                });
+              }
+              setDrawerId(null);
+              setDraftNew(null);
+              setDrawerMode("view");
+            });
           }}
         />
       ) : null}
