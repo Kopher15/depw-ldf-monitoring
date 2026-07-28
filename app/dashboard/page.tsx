@@ -1,0 +1,117 @@
+import { AppShell } from "@/components/app-shell";
+import { getDashboardMetrics } from "@/lib/data/metrics";
+
+export default async function DashboardPage() {
+  const metrics = await getDashboardMetrics();
+
+  return (
+    <AppShell active="dashboard">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
+        <div className="mb-6 space-y-1">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Dashboard
+          </h2>
+          <p className="text-sm text-[var(--portal-muted)]">
+            {metrics.projectCount} Horizontal / Vertical projects
+          </p>
+        </div>
+
+        <section className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[
+            { label: "Total projects", value: metrics.projectCount },
+            {
+              label: "Endorsed to BAC",
+              value: metrics.abcCompleteCount,
+            },
+            {
+              label: "Ongoing",
+              value: metrics.projectCount - metrics.abcCompleteCount,
+            },
+            {
+              label: "Completion rate",
+              value: `${
+                metrics.projectCount
+                  ? Math.round(
+                      (metrics.abcCompleteCount / metrics.projectCount) * 100,
+                    )
+                  : 0
+              }%`,
+            },
+          ].map((card) => (
+            <div
+              key={card.label}
+              className="rounded-xl border border-[var(--portal-line)] bg-[var(--portal-surface)] p-4"
+            >
+              <p className="text-xs tracking-wide text-[var(--portal-muted)] uppercase">
+                {card.label}
+              </p>
+              <p className="mt-2 text-3xl font-bold tracking-tight">
+                {card.value}
+              </p>
+            </div>
+          ))}
+        </section>
+
+        <section className="mb-8">
+          <h3 className="mb-3 text-sm font-semibold text-[var(--portal-muted)] uppercase">
+            Projects endorsed to BAC by LDF year
+          </h3>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {metrics.yearAbc.map((y) => (
+              <div
+                key={y.year}
+                className="rounded-xl border border-[var(--portal-line)] p-4"
+              >
+                <p className="text-sm text-[var(--portal-muted)]">LDF {y.year}</p>
+                <p className="mt-1 text-2xl font-bold">
+                  {y.abcComplete}
+                  <span className="ml-2 text-sm font-normal text-[var(--portal-muted)]">
+                    / {y.total}
+                  </span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h3 className="mb-3 text-sm font-semibold text-[var(--portal-muted)] uppercase">
+            Assigned work by personnel
+          </h3>
+          <p className="mb-3 text-xs text-[var(--portal-muted)]">
+            Turnaround time stays blank until live timestamps exist.
+          </p>
+          <div className="overflow-auto rounded-xl border border-[var(--portal-line)]">
+            <table className="w-full min-w-[520px] text-left text-sm">
+              <thead className="bg-[var(--portal-soft)] text-xs text-[var(--portal-muted)] uppercase">
+                <tr>
+                  <th className="px-4 py-3 font-semibold">Personnel</th>
+                  <th className="px-4 py-3 font-semibold">Assigned</th>
+                  <th className="px-4 py-3 font-semibold">
+                    Completed (Plans &amp; POWE)
+                  </th>
+                  <th className="px-4 py-3 font-semibold">
+                    Turnaround Time (Days)
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {metrics.personnelMetrics.map((m) => (
+                  <tr
+                    key={m.id}
+                    className="border-t border-[var(--portal-line)] hover:bg-[var(--portal-row-hover)]"
+                  >
+                    <td className="px-4 py-3 font-medium">{m.displayName}</td>
+                    <td className="px-4 py-3">{m.assigned}</td>
+                    <td className="px-4 py-3">{m.completed}</td>
+                    <td className="px-4 py-3 text-[var(--portal-muted)]">—</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </AppShell>
+  );
+}

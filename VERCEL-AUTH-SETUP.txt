@@ -1,0 +1,104 @@
+DEPW LDF Monitoring — Vercel auth setup notepad
+================================================
+Project: depw-ldf-monitoring (team: kopher-s-projects)
+Date: 2026-07-28
+
+------------------------------------------------
+1) Vercel → Project → Settings → Environment Variables
+------------------------------------------------
+Add these for Production AND Preview:
+
+  AUTH_SECRET
+    Generate: openssl rand -base64 32
+    (or any long random string)
+
+  AUTH_GOOGLE_ID
+    From Google Cloud Console → APIs & Services → Credentials
+    → your OAuth 2.0 Client ID
+
+  AUTH_GOOGLE_SECRET
+    Same OAuth client → Client secret
+
+  BOOTSTRAP_SECRETARY_EMAILS
+    kophersalada@gmail.com
+    (comma-separated if you add more later)
+
+Optional (recommended once ready):
+
+  AUTH_URL
+    https://YOUR-PROJECT.vercel.app
+    (set after first deploy when you know the URL)
+
+  DATABASE_URL
+    Neon Postgres connection string
+    Then run locally: npm run db:push
+    (allowlist + personnel persist in Neon)
+
+Do NOT commit secrets. Keep them in Vercel / .env.local only.
+
+------------------------------------------------
+2) Google Cloud Console — Authorized redirect URIs
+------------------------------------------------
+OAuth client → Authorized redirect URIs → add:
+
+  http://localhost:3000/api/auth/callback/google
+  https://YOUR-PROJECT.vercel.app/api/auth/callback/google
+
+Authorized JavaScript origins (if prompted):
+
+  http://localhost:3000
+  https://YOUR-PROJECT.vercel.app
+
+Save. Wait a minute for Google to propagate.
+
+------------------------------------------------
+3) Deploy (after env vars are saved)
+------------------------------------------------
+From this folder in terminal:
+
+  npx vercel --prod --yes --scope kopher-s-projects
+
+Or: Vercel dashboard → Deployments → Redeploy
+(so new env vars are picked up)
+
+------------------------------------------------
+4) First login (you = initial Editor)
+------------------------------------------------
+1. Open https://YOUR-PROJECT.vercel.app/signin
+2. Continue with Google as kophersalada@gmail.com
+3. You should land on Tracking as Editor (secretary)
+4. Username on Access syncs from your Google display name
+5. Add other users on Access (Gmail + role)
+
+If Access denied:
+  - Confirm BOOTSTRAP_SECRETARY_EMAILS exact match (lowercase is fine)
+  - Confirm Google redirect URI matches the live URL exactly
+  - Redeploy after changing env vars
+
+------------------------------------------------
+5) Local .env.local (optional, same keys)
+------------------------------------------------
+Copy from .env.example and fill:
+
+  AUTH_SECRET=
+  AUTH_GOOGLE_ID=
+  AUTH_GOOGLE_SECRET=
+  BOOTSTRAP_SECRETARY_EMAILS=kophersalada@gmail.com
+  # DATABASE_URL=
+  # AUTH_URL=http://localhost:3000
+
+Then: npm run dev
+
+------------------------------------------------
+Quick checklist
+------------------------------------------------
+[ ] AUTH_SECRET set in Vercel
+[ ] AUTH_GOOGLE_ID set in Vercel
+[ ] AUTH_GOOGLE_SECRET set in Vercel
+[ ] BOOTSTRAP_SECRETARY_EMAILS=kophersalada@gmail.com
+[ ] Google redirect URI includes production callback
+[ ] Redeploy / vercel --prod
+[ ] Sign in with kophersalada@gmail.com works
+[ ] (Later) DATABASE_URL + npm run db:push
+
+Done when: you can Google-sign-in and edit Tracking / Personnel / Access.

@@ -1,0 +1,4394 @@
+{
+  "generatedAt": "2026-07-28T10:06:44",
+  "source": "LDF 2024-2026 Monitoring.xlsx",
+  "processSteps": [
+    {
+      "id": "b40261e7-9bc1-44a7-8851-97159537b6e2",
+      "code": "for_inspection",
+      "label": "For Inspection",
+      "description": "Project endorsed; awaiting ocular inspection.",
+      "sortOrder": 1,
+      "countsAsPending": true,
+      "isActive": true
+    },
+    {
+      "id": "9fdbe378-af0e-4f9c-b054-508b94328a83",
+      "code": "survey_ongoing",
+      "label": "Survey On-going",
+      "description": "Inspection done; survey work in progress.",
+      "sortOrder": 2,
+      "countsAsPending": true,
+      "isActive": true
+    },
+    {
+      "id": "bdad561c-491b-490f-baa3-ed9bee975306",
+      "code": "plans_powe_ongoing",
+      "label": "Plans & POWE On-going",
+      "description": "Design and cost estimate (POWE) being prepared.",
+      "sortOrder": 3,
+      "countsAsPending": true,
+      "isActive": true
+    },
+    {
+      "id": "4427e378-8e07-48e9-a464-49473487cfc8",
+      "code": "plans_powe_done",
+      "label": "Plans & POWE Done",
+      "description": "Plans and POWE finalized and approved.",
+      "sortOrder": 4,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "e819529c-b2ba-438b-befe-6263483127dc",
+      "code": "plans_powe_mayor",
+      "label": "Plans & POWE for signature /Mayor's",
+      "description": "Plans & POWE routed for the Mayor’s signature.",
+      "sortOrder": 5,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "2e797d80-5f20-4d23-aeda-d8c9d8bec39f",
+      "code": "caa_processing",
+      "label": "CAA Processing",
+      "description": "Certificate of Availability of Appropriation being prepared.",
+      "sortOrder": 6,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "89043e50-3cd3-4987-8bf5-63ac3ee91872",
+      "code": "caa_cbo",
+      "label": "CAA for signature /CBO",
+      "description": "CAA routed to the City Budget Office for signature.",
+      "sortOrder": 7,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "1f1ab343-d88f-428c-acfd-0e059e9ec8b0",
+      "code": "caf_processing",
+      "label": "CAF processing",
+      "description": "Certificate of Availability of Funds being prepared.",
+      "sortOrder": 8,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "8955d2f0-626e-49a8-8a18-5862feb9a593",
+      "code": "caf_cto",
+      "label": "CAF for signature /CTO",
+      "description": "CAF routed to the City Treasurer’s Office for signature.",
+      "sortOrder": 9,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "70e9345e-5c28-49c8-b6fe-1bf283be8813",
+      "code": "caa_caf_enabling",
+      "label": "CAA, CAF Done/ for Enabling resolution",
+      "description": "CAA & CAF complete; awaiting enabling resolution.",
+      "sortOrder": 10,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "22958f73-0b0c-4836-8913-cde3fefaaab5",
+      "code": "ppmp_processing",
+      "label": "PPMP Processing",
+      "description": "Project Procurement Management Plan being prepared.",
+      "sortOrder": 11,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "f658b02e-c3c9-46bd-bf69-e2e294bb8757",
+      "code": "ppmp_cbo",
+      "label": "PPMP for signature /CBO",
+      "description": "PPMP routed to the City Budget Office for signature.",
+      "sortOrder": 12,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "1781e6ac-29bb-4350-b5a4-f83c9c63353d",
+      "code": "ppmp_gilfer",
+      "label": "PPMP Done /endorsed to Gilfer",
+      "description": "PPMP complete; endorsed to Gilfer.",
+      "sortOrder": 13,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "7eaf9954-300f-4635-8dfb-fea3a71d347f",
+      "code": "abc_processing",
+      "label": "ABC Processing",
+      "description": "Approved Budget for the Contract being prepared.",
+      "sortOrder": 14,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "2c65e926-be77-4568-a4f5-d84f6770243c",
+      "code": "abc_cpdo",
+      "label": "ABC for signature /CPDO",
+      "description": "ABC routed to CPDO for signature.",
+      "sortOrder": 15,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "c5743ace-4d48-4821-add2-0ba076aa2326",
+      "code": "abc_cbo",
+      "label": "ABC for signature /CBO",
+      "description": "ABC routed to the City Budget Office for signature.",
+      "sortOrder": 16,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "1a0b1f46-a072-4f5b-8ff7-548da39a6d38",
+      "code": "abc_cto",
+      "label": "ABC for signature /CTO",
+      "description": "ABC routed to the City Treasurer’s Office for signature.",
+      "sortOrder": 17,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "6860daf0-3aed-4a29-980e-a6a78bb2d3fc",
+      "code": "abc_mayor",
+      "label": "ABC for signature /Mayor",
+      "description": "ABC routed for the Mayor’s signature.",
+      "sortOrder": 18,
+      "countsAsPending": false,
+      "isActive": true
+    },
+    {
+      "id": "155811b1-2b95-43ff-ae85-1659ab3e3404",
+      "code": "abc_done",
+      "label": "ABC Done /endorsed to Gilfer",
+      "description": "ABC complete; endorsed to Gilfer.",
+      "sortOrder": 19,
+      "countsAsPending": false,
+      "isActive": true
+    }
+  ],
+  "personnel": [
+    {
+      "id": "4d066f61-d30b-498b-b545-47bebc500fec",
+      "displayName": "Christian",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "a676bbf1-36a3-4a94-ba55-735e3fc19440",
+      "displayName": "Doms",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "4fe7cc16-a79d-4406-a428-c3649fcef5b7",
+      "displayName": "Engr. Beben",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "displayName": "Engr. Filomina",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "0a338023-508e-42f0-8234-e63bbc160638",
+      "displayName": "Engr. Jem",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "a2f31d75-cd45-4e73-8168-28f5ed959a27",
+      "displayName": "Engr. Ken",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "d341f6b9-c776-42d6-b617-77c341bfdb7c",
+      "displayName": "Engr. Kierstine",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "fc03f0a4-be6e-4a4d-8b68-301d00b70d23",
+      "displayName": "Engr. Lalaine",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "b65ab834-e7a7-40b6-bae6-301016391661",
+      "displayName": "Engr. Lorenzo",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "displayName": "Engr. Raoul",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "4876f129-d272-4e5f-b966-3dfb75164123",
+      "displayName": "Engr. Seline",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "27b837e7-e24b-4cb2-9df2-d0ff68c33775",
+      "displayName": "Engr. Steven Pol",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "b4951453-79ea-48f4-8100-ade33352a62e",
+      "displayName": "Hermes",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "2123edf9-4728-43e6-aeb5-6f3fe93322a5",
+      "displayName": "Janix",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "ec4af133-3fe6-40e1-8c39-337ea8fefe91",
+      "displayName": "Joe Nard",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "348f2969-c254-4542-a9ce-25dc4214d7b0",
+      "displayName": "Jojo",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "237a607b-78ee-4200-b8ba-456661883227",
+      "displayName": "Pompie",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "26baf21c-7a98-41ba-9392-46eaeb6c8297",
+      "displayName": "Tomada",
+      "notes": null,
+      "isActive": true
+    },
+    {
+      "id": "827f527c-7e24-4aa3-8fc5-5b354bc7d853",
+      "displayName": "Gerfaneh",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    },
+    {
+      "id": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "displayName": "Ryan",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    },
+    {
+      "id": "55c00c98-9eff-43c5-862c-b574968e76ac",
+      "displayName": "Ludimae",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    },
+    {
+      "id": "488fe309-bac6-4e3f-aa14-567f323a43f3",
+      "displayName": "Hannan",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    },
+    {
+      "id": "11576b12-fae0-4051-ae6b-de66c9f94c82",
+      "displayName": "Jurani",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    },
+    {
+      "id": "554c96a9-ed3a-43d8-9144-115d15d0b016",
+      "displayName": "Jem",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    },
+    {
+      "id": "32be24a6-9ad7-419e-8033-e4a0c86fa0f1",
+      "displayName": "Helen",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    },
+    {
+      "id": "d71fbfd3-b806-412b-846c-685811a6343e",
+      "displayName": "Construction",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    },
+    {
+      "id": "53fad17b-5037-44ab-965d-c6cb6468b32a",
+      "displayName": "Hannan/Ryan",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    },
+    {
+      "id": "5de52159-50da-4b33-8412-eb5a60e9c524",
+      "displayName": "Ger",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    },
+    {
+      "id": "bf41a030-02a1-4589-ac8c-dd8d74fd0df9",
+      "displayName": "Engr. Zas",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    },
+    {
+      "id": "4bf2350a-cadd-44bc-b511-06295d56e9f2",
+      "displayName": "LSB",
+      "notes": "Imported from project sheet",
+      "isActive": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "e7940a07-4fc4-49e4-ba27-4022d929155e",
+      "publicId": "HOR-24-01",
+      "itemNo": 9,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting with Side Ditch Canal from Lower Proper to Sitio Intusan",
+      "location": "Adlaon",
+      "approvedBudget": 8000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-143",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "827f527c-7e24-4aa3-8fc5-5b354bc7d853",
+      "plansPreparerId": "827f527c-7e24-4aa3-8fc5-5b354bc7d853",
+      "powePreparerName": "Gerfaneh",
+      "plansPreparerName": "Gerfaneh",
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of authority/Private Property *already the notice for the Consent to the Lot Owner.1/19/2026",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "f2eaa081-df1c-4c5a-b2b4-a3798a233725",
+      "publicId": "HOR-24-02",
+      "itemNo": 10,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting with Side Ditch Canal at Sitio Agbagon",
+      "location": "Adlaon",
+      "approvedBudget": 25000000,
+      "poweAmount": 24941946.5,
+      "accountCode": "5-07-03-010-144",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "plansPreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "powePreparerName": "Ryan",
+      "plansPreparerName": "Ryan",
+      "holdReason": null,
+      "remarks": "*Plans & Powe done, *Res. CAB & CAF Done *Enabling Res. Done *PPMP Done *ABC Done *Private Property awaiting for Lot Consent from Lot Owners",
+      "excelStatus": "ABC Done /endorsed to Gilfer",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "03b716a5-101f-486d-b204-ebb3d99744bf",
+      "publicId": "HOR-24-03",
+      "itemNo": 11,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Concreting of Don Gil Garcia Street",
+      "location": "Capitol Site",
+      "approvedBudget": 10000000,
+      "poweAmount": 9601856.53,
+      "accountCode": "5-07-03-010-145",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "55c00c98-9eff-43c5-862c-b574968e76ac",
+      "plansPreparerId": null,
+      "powePreparerName": "Ludimae",
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": "*Plans & Powe done, *Res. CAB & CAF Done *Enabling Res. Done *PPMP Done *ABC Done *Bid Out for Legal opinion",
+      "excelStatus": "Bid Out / Awarded",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2026-07-14T15:13:48.177000"
+        }
+      ]
+    },
+    {
+      "id": "ce13ef35-c7f1-40e7-995d-c157922a8ce8",
+      "publicId": "HOR-24-04",
+      "itemNo": 12,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Concreting of Gov. M. Roa Street",
+      "location": "Capitol Site",
+      "approvedBudget": 3000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-146",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "plansPreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "powePreparerName": "Engr. Filomina",
+      "plansPreparerName": "Engr. Filomina",
+      "holdReason": null,
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of authority/Private Property. *already the notice for the Consent to the Lot Owner.1/21/2026\n*Realigned",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "531f7c9e-b497-4a7e-a0b5-5cf7a8cd705e",
+      "publicId": "HOR-24-05",
+      "itemNo": 13,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage at Sitio Luton (Phase 1)",
+      "location": "Mabini",
+      "approvedBudget": 14522864,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-147",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "55c00c98-9eff-43c5-862c-b574968e76ac",
+      "plansPreparerId": "55c00c98-9eff-43c5-862c-b574968e76ac",
+      "powePreparerName": "Ludimae",
+      "plansPreparerName": "Ludimae",
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of authority/Private Property. *already the notice for the Consent to the Lot Owner.1/21/2026",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "de133a4f-288c-4293-a129-5b233631598f",
+      "publicId": "HOR-24-06",
+      "itemNo": 14,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage System and Side Walk with Curb and Gutter at Aznar, Anunciacion B. Street",
+      "location": "Sambag II",
+      "approvedBudget": 9806450,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-148",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "827f527c-7e24-4aa3-8fc5-5b354bc7d853",
+      "plansPreparerId": "827f527c-7e24-4aa3-8fc5-5b354bc7d853",
+      "powePreparerName": "Gerfaneh",
+      "plansPreparerName": "Gerfaneh",
+      "holdReason": "pending_consent_deed",
+      "remarks": "*w/ Report to Cpdo *Lacking of Consent of Authority/Private. *Already the Notice for the Consent to the Lot owner.1/19/2026",
+      "excelStatus": "On Hold — Pending Consent/Deed of Donation",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "6f06c5d1-48af-47c8-91dc-b0eaf43d1ce9",
+      "publicId": "HOR-24-07",
+      "itemNo": 15,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting and Drainage System at Sitio San Roque Road, Visitacion Street",
+      "location": "Sambag II",
+      "approvedBudget": 2022750,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-149",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "827f527c-7e24-4aa3-8fc5-5b354bc7d853",
+      "plansPreparerId": "827f527c-7e24-4aa3-8fc5-5b354bc7d853",
+      "powePreparerName": "Gerfaneh",
+      "plansPreparerName": "Gerfaneh",
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of authority/Private Property. *already the notice for the Consent to the Lot Owner.1/19/2026",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "4d75ef6a-6cf9-41a7-b7de-5b2c125e5f2c",
+      "publicId": "HOR-24-08",
+      "itemNo": 16,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Rehabilitation of Panganiban and Dimasalang Street",
+      "location": "Pahina Central",
+      "approvedBudget": 14500000,
+      "poweAmount": 14178752.94,
+      "accountCode": "5-07-03-020-149",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "plansPreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "powePreparerName": "Ryan",
+      "plansPreparerName": "Ryan",
+      "holdReason": null,
+      "remarks": "*Plans & Powe Done *CAF & CAB done. \n*Enabling Resolution for amended the acct. code.\n*Enabling Resolution Done\n*PPMP w/ CBO for Signature",
+      "excelStatus": "PPMP for signature /CBO",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2026-07-13T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "800fda6a-04dc-491e-ba6d-a45307cda89b",
+      "publicId": "HOR-24-09",
+      "itemNo": 17,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage System and Construction of Curb at Tormis",
+      "location": "Sambag I",
+      "approvedBudget": 12116800,
+      "poweAmount": 6494013.26,
+      "accountCode": "5-07-03-010-150",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "488fe309-bac6-4e3f-aa14-567f323a43f3",
+      "plansPreparerId": "11576b12-fae0-4051-ae6b-de66c9f94c82",
+      "powePreparerName": "Hannan",
+      "plansPreparerName": "Jurani",
+      "holdReason": null,
+      "remarks": "*Plans & Powe done, *Res. CAB & CAF Done *Enabling Res. Done *PPMP Done *ABC Done *Bidded out",
+      "excelStatus": "For Bidding",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "26d6a66b-a1a8-43bc-af3e-f6708b83e17b",
+      "publicId": "HOR-24-10",
+      "itemNo": 18,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage System and Construction of Curb at Aznar Road",
+      "location": "Sambag I",
+      "approvedBudget": 3261700,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-151",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "827f527c-7e24-4aa3-8fc5-5b354bc7d853",
+      "plansPreparerId": "827f527c-7e24-4aa3-8fc5-5b354bc7d853",
+      "powePreparerName": "Gerfaneh",
+      "plansPreparerName": "Gerfaneh",
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of authority/Private Property.",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "2a477726-df52-44d3-80c9-07515f0b4714",
+      "publicId": "HOR-24-11",
+      "itemNo": 19,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage System and Construction of Curb at Sitio Caimeto",
+      "location": "Sambag I",
+      "approvedBudget": 1561700,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-152",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "55c00c98-9eff-43c5-862c-b574968e76ac",
+      "plansPreparerId": null,
+      "powePreparerName": "Ludimae",
+      "plansPreparerName": null,
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of authority/Private Property. *Consent ready for signature.",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "69de627d-6a29-468f-87df-63d7fd58a2a4",
+      "publicId": "HOR-24-12",
+      "itemNo": 20,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage System and Construction of Curb at Admiral/Spongklong Phase 1",
+      "location": "Sambag I",
+      "approvedBudget": 14522864,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-153",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "plansPreparerId": null,
+      "powePreparerName": "Engr. Jem",
+      "plansPreparerName": null,
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of authority/Private Property. *Verify the lot owner at City Assessor Office.",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "b4f9515b-6d89-44c8-8ad8-79c4a2469462",
+      "publicId": "HOR-24-13",
+      "itemNo": 21,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage System and Construction of Curb from Drop in to Corner Tormis",
+      "location": "Sambag I",
+      "approvedBudget": 9799200,
+      "poweAmount": 9797561.92,
+      "accountCode": "5-07-03-010-154",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "55c00c98-9eff-43c5-862c-b574968e76ac",
+      "plansPreparerId": null,
+      "powePreparerName": "Ludimae",
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": "*Plans & Powe done, *Res. CAB & CAF Done *Enabling Res. Done *PPMP Done *ABC Done *Bidding",
+      "excelStatus": "On-going Construction",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2026-07-14T15:13:20.521000"
+        }
+      ]
+    },
+    {
+      "id": "87ec3edc-03ee-4621-8223-ea158bd5119e",
+      "publicId": "HOR-24-14",
+      "itemNo": 22,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage System and Construction of Curb at Pailob",
+      "location": "Sambag I",
+      "approvedBudget": 8344750,
+      "poweAmount": 3253659.39,
+      "accountCode": "5-07-03-010-155",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "plansPreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "powePreparerName": "Ryan",
+      "plansPreparerName": "Ryan",
+      "holdReason": null,
+      "remarks": "*Plans & Powe done, *Res. CAB & CAF Done *Enabling Res. Done *PPMP Done *ABC Done *Bidded out",
+      "excelStatus": "For Bidding",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "b2937389-d9f9-4cf2-ae89-5d320f20ce55",
+      "publicId": "HOR-24-15",
+      "itemNo": 23,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage System and Construction of Curb at corner ISKP to Rallos near CTS",
+      "location": "Sambag I",
+      "approvedBudget": 3813200,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-156",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "554c96a9-ed3a-43d8-9144-115d15d0b016",
+      "plansPreparerId": null,
+      "powePreparerName": "Jem",
+      "plansPreparerName": null,
+      "holdReason": "private_property_issue",
+      "remarks": "*No endorsement, lack of requirements, returned to CPDO, waiting for update *No Consent of Auhtority/Private Property *already the notice for the Consent to the Lot Owner.1/16/2026 *Verify the lot owner at the City Assessors Office",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "d6cc61ed-72b7-4884-bbdd-6d8852884fe1",
+      "publicId": "HOR-24-16",
+      "itemNo": 24,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting from Proper to Sitio Kalubihan",
+      "location": "Sudlon II",
+      "approvedBudget": 3000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-160",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "4fe7cc16-a79d-4406-a428-c3649fcef5b7",
+      "plansPreparerId": null,
+      "powePreparerName": "Engr. Beben",
+      "plansPreparerName": null,
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of authority/Private Property.",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "ae8d8647-510e-4239-8317-510956341c60",
+      "publicId": "HOR-24-17",
+      "itemNo": 25,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Construction of Portland Cement Concrete Pavement at Katipunan-Diamond Silver Street",
+      "location": "Tisa",
+      "approvedBudget": 12440000,
+      "poweAmount": 10050748,
+      "accountCode": "5-07-03-010-165",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "32be24a6-9ad7-419e-8033-e4a0c86fa0f1",
+      "plansPreparerId": "32be24a6-9ad7-419e-8033-e4a0c86fa0f1",
+      "powePreparerName": "Helen",
+      "plansPreparerName": "Helen",
+      "holdReason": null,
+      "remarks": "*Plans & Powe Done *CAF & CAB done. \n*waiting for enabling resolution.\n*PPMP hold to CBO for Enabling Resolution",
+      "excelStatus": "CAA for signature /CBO",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-13T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-13T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "e06622ea-81d3-428e-aaad-a59f4ea0e399",
+      "publicId": "HOR-24-18",
+      "itemNo": 26,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Installation of Road Railings from Sitio Tupas (Boundary), Sitio Udlom (Falls Area) to Sitio Proper (Boundary), Brgy Taptap",
+      "location": "Taptap",
+      "approvedBudget": 5000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-61",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of Authority/Private Property",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "942dfe7e-6abf-474c-838d-4796be91024b",
+      "publicId": "HOR-24-19",
+      "itemNo": 27,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Farm to Market Concreting at Sitio Proper (Lower Area), Brgy Taptap, Cebu City",
+      "location": "Taptap",
+      "approvedBudget": 5000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-163",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "d71fbfd3-b806-412b-846c-685811a6343e",
+      "plansPreparerId": "d71fbfd3-b806-412b-846c-685811a6343e",
+      "powePreparerName": "Construction",
+      "plansPreparerName": "Construction",
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of Authority/Private Property *The onwer of the Lot Gabby Leyson decline to give Consent(Deed of Donation).1/19/2026",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "74dc31bd-09a8-4ffe-8cfe-73435c0c4407",
+      "publicId": "HOR-24-20",
+      "itemNo": 28,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Road Concreting at Purok 3, Near Bonita Home for Girls, Brgy. San Jose",
+      "location": "San Jose",
+      "approvedBudget": 2000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-158",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "4876f129-d272-4e5f-b966-3dfb75164123",
+      "plansPreparerId": "4876f129-d272-4e5f-b966-3dfb75164123",
+      "powePreparerName": "Engr. Seline",
+      "plansPreparerName": "Engr. Seline",
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of Authority/Private Property *already the notice for the Consent to the Lot Owner.1/19/2026",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "0f0699a0-f972-4b4e-8422-cb2371fc1593",
+      "publicId": "HOR-24-21",
+      "itemNo": 29,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Continuation of Purok 2 Farm to Market Road",
+      "location": "San Jose",
+      "approvedBudget": 5000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-159",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "d341f6b9-c776-42d6-b617-77c341bfdb7c",
+      "plansPreparerId": "d341f6b9-c776-42d6-b617-77c341bfdb7c",
+      "powePreparerName": "Engr. Kierstine",
+      "plansPreparerName": "Engr. Kierstine",
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of Authority/Private Property *already the notice for the Consent to the Lot Owner.1/19/2026",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "791a95f5-4867-44ef-86c9-317c4ac771cc",
+      "publicId": "HOR-24-22",
+      "itemNo": 30,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Construction of Drainage System (bothsides) Providence St., Capitol Site",
+      "location": "Capitol Site",
+      "approvedBudget": 7559200,
+      "poweAmount": 7499475.46,
+      "accountCode": "5-07-03-020-126",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "plansPreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "powePreparerName": "Ryan",
+      "plansPreparerName": "Ryan",
+      "holdReason": null,
+      "remarks": "*Plans & Powe done, *Res. CAB & CAF Done *Enabling Res. Done *PPMP Done *ABC Done *Bidded out",
+      "excelStatus": "For Bidding",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "5821fe83-39b6-4eef-83db-4c6d2264af35",
+      "publicId": "HOR-24-23",
+      "itemNo": 31,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Construction of Box Culvert Drainage Line at Colon Street From Pelaez Street to Leon Kilat Street, Cebu City (Both Sides)",
+      "location": "Cebu City",
+      "approvedBudget": 24000000,
+      "poweAmount": 14792279.15,
+      "accountCode": "5-07-03-020-127",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "plansPreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "powePreparerName": "Ryan",
+      "plansPreparerName": "Ryan",
+      "holdReason": null,
+      "remarks": "*Plans & Powe Done *CAF & CAB done. \n*waiting for enabling resolution.",
+      "excelStatus": "CAA, CAF Done/ for Enabling resolution",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "374a973e-0644-4b76-b219-22e9e9c58e15",
+      "publicId": "HOR-24-24",
+      "itemNo": 32,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Rehabilitation and Improvement Construction of Drainage System Using Box Culvert at Sirao Proper, Sirao",
+      "location": "Sirao",
+      "approvedBudget": 10000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-138",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "d71fbfd3-b806-412b-846c-685811a6343e",
+      "plansPreparerId": "d71fbfd3-b806-412b-846c-685811a6343e",
+      "powePreparerName": "Construction",
+      "plansPreparerName": "Construction",
+      "holdReason": "realigned_cancelled",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of Authority/Private Property *already realign into fire truck and anbulance.1/19/2026",
+      "excelStatus": "Realigned / Cancelled",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "8cc82f1e-26d1-46af-90d3-fddf3fc3d7e3",
+      "publicId": "HOR-24-25",
+      "itemNo": 33,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Construction of Box Culvert Drainage Line at Soriano Street, from Kaohsiung Street to Juan Luna Street, Cebu City (Both Sides)",
+      "location": "Cebu City",
+      "approvedBudget": 17000000,
+      "poweAmount": 16995448.38,
+      "accountCode": "5-07-03-020-128",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "53fad17b-5037-44ab-965d-c6cb6468b32a",
+      "plansPreparerId": "53fad17b-5037-44ab-965d-c6cb6468b32a",
+      "powePreparerName": "Hannan/Ryan",
+      "plansPreparerName": "Hannan/Ryan",
+      "holdReason": null,
+      "remarks": "*Plans & Powe done, *Res. CAB & CAF Done *PPMP Done *ABC Done *forwarded to BAC for bidding schedule",
+      "excelStatus": "For Bidding",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "a1d0219f-8e38-48ed-a5cb-1014a49b86fc",
+      "publicId": "HOR-24-26",
+      "itemNo": 34,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Construction of Box Culvert Drainage Line at MJ Cuenco Avenue, from V. Gullas Street to Urdaneta Street, Cebu City (Both Sides)",
+      "location": "Cebu City",
+      "approvedBudget": 4500000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-129",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "4876f129-d272-4e5f-b966-3dfb75164123",
+      "plansPreparerId": "4876f129-d272-4e5f-b966-3dfb75164123",
+      "powePreparerName": "Engr. Seline",
+      "plansPreparerName": "Engr. Seline",
+      "holdReason": null,
+      "remarks": "*On-going Plans & POWE. *Lacking Consent of Authority/Private Property *Endorse to DPWH as National Road",
+      "excelStatus": "Plans & POWE Done",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "e8743537-8109-40d2-98e7-92fb49568324",
+      "publicId": "HOR-24-27",
+      "itemNo": 35,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Rehabilitation of Existing Drainage Line at Bonifacio Street, from Jakosalem Street to MJ Cuenco Avenue, Cebu City (Both Sides)",
+      "location": "Cebu City",
+      "approvedBudget": 10000000,
+      "poweAmount": 8218161,
+      "accountCode": "5-07-03-020-130",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "a2f31d75-cd45-4e73-8168-28f5ed959a27",
+      "plansPreparerId": "a2f31d75-cd45-4e73-8168-28f5ed959a27",
+      "powePreparerName": "Engr. Ken",
+      "plansPreparerName": "Engr. Ken",
+      "holdReason": null,
+      "remarks": "*Plans & Powe done, *Res. CAB & CAF Done *PPMP Done *ABC Done *forwarded to BAC for bidding schedule",
+      "excelStatus": "On-going Construction",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2026-07-14T15:12:54.660000"
+        }
+      ]
+    },
+    {
+      "id": "0bdb6930-283c-4cb3-b767-73dce38c022e",
+      "publicId": "HOR-24-28",
+      "itemNo": 36,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Rehabilitation of Existing Drainage Line at D. Jakosalem Street, from M.C Briones Street to P. Del Rosario Street, Cebu City",
+      "location": "Cebu City",
+      "approvedBudget": 10000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-131",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "d341f6b9-c776-42d6-b617-77c341bfdb7c",
+      "plansPreparerId": "d341f6b9-c776-42d6-b617-77c341bfdb7c",
+      "powePreparerName": "Engr. Kierstine",
+      "plansPreparerName": "Engr. Kierstine",
+      "holdReason": "realigned_cancelled",
+      "remarks": "*On-going Plans & POWE. *under investigation *Lacking Consent of Authority/Private Property *endorsed to DPWH as national road",
+      "excelStatus": "Realigned / Cancelled",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "75aee267-eb24-41a4-b804-50e1c7f3cdef",
+      "publicId": "HOR-24-29",
+      "itemNo": 37,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Rehabilitation of Existing Drainage Line at Espana Street, from D. Jakosalem Street to Sikatuna Street, and Mabini Street from Bonifacio Street to Zulueta Street (Both Sides)",
+      "location": "Cebu City",
+      "approvedBudget": 5000000,
+      "poweAmount": 4173293.8,
+      "accountCode": "5-07-03-020-132",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "a2f31d75-cd45-4e73-8168-28f5ed959a27",
+      "plansPreparerId": "a2f31d75-cd45-4e73-8168-28f5ed959a27",
+      "powePreparerName": "Engr. Ken",
+      "plansPreparerName": "Engr. Ken",
+      "holdReason": null,
+      "remarks": "*Plans & Powe Done *CAF & CAB done.\n*waiting for enabling resolution.\n*for realignment",
+      "excelStatus": "CAA, CAF Done/ for Enabling resolution",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "48d02cbb-5d51-49b3-b5df-b21df7a7a734",
+      "publicId": "HOR-24-30",
+      "itemNo": 38,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Construction of Drainage System Tisa Hills Going to Felina Village to Villa Isidra, Brgy. Tisa, Cebu City",
+      "location": "Tisa",
+      "approvedBudget": 8001500,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-140",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "plansPreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "powePreparerName": "Ryan",
+      "plansPreparerName": "Ryan",
+      "holdReason": "private_property_issue",
+      "remarks": "*Lacking requirements endorsed to CPDO but no reply until now.1/7/2025 *Lacking Consent of Authority/Private Property *already the notice for the Consent to the Lot Owner.1/16/2026",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "ba696822-dde9-4bf8-8aca-54418dd576cf",
+      "publicId": "HOR-24-31",
+      "itemNo": 39,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Proposed Drainage System 7th Street, Brgy. Sambag 2, Cebu City",
+      "location": "Sambag II",
+      "approvedBudget": 2945670,
+      "poweAmount": 1889659.74,
+      "accountCode": "5-07-03-020-124",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "5de52159-50da-4b33-8412-eb5a60e9c524",
+      "plansPreparerId": "348f2969-c254-4542-a9ce-25dc4214d7b0",
+      "powePreparerName": "Ger",
+      "plansPreparerName": "Jojo",
+      "holdReason": null,
+      "remarks": "*Plans & Powe Done *CAF & CAB done. *PPMP Done *ABC Done *for Scheduled Bidding - June 17, 2026",
+      "excelStatus": "For Bidding",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "1c6256e9-d4a0-4611-9d65-ebc8169d8379",
+      "publicId": "HOR-24-32",
+      "itemNo": 40,
+      "ldfYear": 2024,
+      "section": "horizontal",
+      "name": "Proposed Drainage System at Chong Hua Medical Arts, Capitol Site, Cebu City",
+      "location": "Capitol Site",
+      "approvedBudget": 2223450,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-125",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "plansPreparerId": "a79a9dda-bb20-4515-a424-f98feaff8f27",
+      "powePreparerName": "Ryan",
+      "plansPreparerName": "Ryan",
+      "holdReason": "realigned_cancelled",
+      "remarks": "*for Realignment; Report submited *Lacking Consent of Authority/Private Property *already done by chong hua hospital.",
+      "excelStatus": "Realigned / Cancelled",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "c58b75ef-5e53-4318-9298-59c30c4730b6",
+      "publicId": "HOR-25-01",
+      "itemNo": 1,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Proposed Road Concreting @ Sitio Proper",
+      "location": "Brgy. Taptap",
+      "approvedBudget": 8000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-162",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "plansPreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "powePreparerName": "Engr. Raoul",
+      "plansPreparerName": "Engr. Raoul",
+      "holdReason": "pending_consent_deed",
+      "remarks": "*Already received endorsement from CPDO 3/21/2025 *Inspected but need Lot Documents Consent/Deed of Donation. *Submitted Report.",
+      "excelStatus": "On Hold — Pending Consent/Deed of Donation",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "ffbb78c9-f1df-4f2b-a26a-3c0218a12513",
+      "publicId": "HOR-25-02",
+      "itemNo": 2,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Road Concreting w/ Drainage System at Relocation Site, Brgy. Kamagayan Neighborhood Homeoweners Association, Inc.",
+      "location": "Brgy. Kamagayan",
+      "approvedBudget": 5200000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-174",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "plansPreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "powePreparerName": "Engr. Raoul",
+      "plansPreparerName": "Engr. Raoul",
+      "holdReason": null,
+      "remarks": "*Plans and Powe Approved. *CAB and CAF Done. *Already received Sp Resolution \n*PPMP Done\n*ABC Done",
+      "excelStatus": "ABC Done /endorsed to Gilfer",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "2b94e08f-d011-495d-9dd7-971894184ca8",
+      "publicId": "HOR-25-03",
+      "itemNo": 3,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Road Concreting w/ Drainage System, Pelaez St., to Sanciangko St.,",
+      "location": "Brgy. Kamagayan",
+      "approvedBudget": 5000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-196",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "plansPreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "powePreparerName": "Engr. Raoul",
+      "plansPreparerName": "Engr. Raoul",
+      "holdReason": null,
+      "remarks": "*Plans and Powe Approved. *CAB and CAF Done. *Already received Sp Resolution \n*PPMP Done\n*ABC Done",
+      "excelStatus": "ABC Done /endorsed to Gilfer",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "ca74f51e-d88f-42ca-ab72-c969ca1e17be",
+      "publicId": "HOR-25-04",
+      "itemNo": 4,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Rehabilitation of Farm to Market Road at Sitio Kabiabsan-Alfagati",
+      "location": "Brgy. Sinsin",
+      "approvedBudget": 5000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-197",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "plansPreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "powePreparerName": "Engr. Raoul",
+      "plansPreparerName": "Engr. Raoul",
+      "holdReason": "pending_consent_deed",
+      "remarks": "*Already received endorsement from CPDO 3/21/2025 *Inspected but need Lot Documents Consent/Deed of Donation. *Submitted Report",
+      "excelStatus": "On Hold — Pending Consent/Deed of Donation",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "aeabe3a9-8867-4f96-9c5a-24401078a836",
+      "publicId": "HOR-25-05",
+      "itemNo": 5,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Road Concreting w/ Drainage at Sitio Uytengsu",
+      "location": "Brgy. Sambag II",
+      "approvedBudget": 2500000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-198",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "plansPreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "powePreparerName": "Engr. Filomina",
+      "plansPreparerName": "Engr. Filomina",
+      "holdReason": null,
+      "remarks": "*The design and plans have already been completed. The remaining task is the updating/revision of the prices to be used for the finalization of the POWE.\n*Plans and Powe approved by the Mayor-7/16/2026",
+      "excelStatus": "CAA for signature /CBO",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-20T08:56:08.414000"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-20T08:56:08.414000"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-20T08:56:08.414000"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-20T08:56:08.414000"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-20T08:56:08.414000"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-20T08:56:08.414000"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-20T08:56:08.414000"
+        }
+      ]
+    },
+    {
+      "id": "4bb9f2c9-70c9-4fdb-b186-d48c34965528",
+      "publicId": "HOR-25-06",
+      "itemNo": 6,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Road Concreting w/ Drainage System at Sitio Encarnacion St.,",
+      "location": "Brgy. Sambag II",
+      "approvedBudget": 3250000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-199",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "plansPreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "powePreparerName": "Engr. Filomina",
+      "plansPreparerName": "Engr. Filomina",
+      "holdReason": null,
+      "remarks": "*The design and plans have already been completed. The remaining task is the updating/revision of the prices to be used for the finalization of the POWE.\n*Plans and Powe approved by the Mayor-7/16/2026",
+      "excelStatus": "CAA for signature /CBO",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-20T08:56:40.707000"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-20T08:56:40.707000"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-20T08:56:40.707000"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-20T08:56:40.707000"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-20T08:56:40.707000"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-20T08:56:40.707000"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-20T08:56:40.707000"
+        }
+      ]
+    },
+    {
+      "id": "420cf669-83b7-43b7-89ca-00c644229087",
+      "publicId": "HOR-25-07",
+      "itemNo": 7,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Road Concreting @ La Guardia St.,",
+      "location": "Brgy. Apas",
+      "approvedBudget": 20000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-200",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "plansPreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "powePreparerName": "Engr. Raoul",
+      "plansPreparerName": "Engr. Raoul",
+      "holdReason": null,
+      "remarks": "*On hold, waiting for the advice letter coming from the officials of Barangay apas.",
+      "excelStatus": null,
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "f55aa698-a7b5-4cbf-8239-c8188ff7a58b",
+      "publicId": "HOR-25-08",
+      "itemNo": 8,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Road Concreting w/ Drainage System of the Entrance and Exit at Oval Road",
+      "location": "Brgy. Hipodromo",
+      "approvedBudget": 15000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-202",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "plansPreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "powePreparerName": "Engr. Jem",
+      "plansPreparerName": "Engr. Jem",
+      "holdReason": null,
+      "remarks": "*Plans on going drawing\n*Plans & Powe Done\n*CAA w/ CBO ",
+      "excelStatus": "CAA for signature /CBO",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-20T09:02:11.038000"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-20T09:02:11.038000"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-20T09:02:11.038000"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-20T09:02:11.038000"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-20T09:02:11.038000"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-20T09:02:11.038000"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-20T09:02:11.038000"
+        }
+      ]
+    },
+    {
+      "id": "31c126dc-5584-4ec9-b11e-25fd329137a4",
+      "publicId": "HOR-25-09",
+      "itemNo": 9,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Road Concreting w/ Drainage System at Figueroa St., Del Rosario St., J.M. Basa St., Magsaysay Extention",
+      "location": "Brgy. Sawang Calero",
+      "approvedBudget": 30000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-203",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "a2f31d75-cd45-4e73-8168-28f5ed959a27",
+      "plansPreparerId": "a2f31d75-cd45-4e73-8168-28f5ed959a27",
+      "powePreparerName": "Engr. Ken",
+      "plansPreparerName": "Engr. Ken",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 3/21/2025 *An Initial Inspection was conducted and the survey is currently being scheduled. *already survey *waiting for survey detail*waiting for price update",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "a6204a14-e1fd-4c06-aaf1-2ffdb198e77c",
+      "publicId": "HOR-25-10",
+      "itemNo": 10,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Rehabilitation and Construction of Drainage System at the Interior St.,",
+      "location": "Brgy. Hipodromo",
+      "approvedBudget": 15000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-145",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "plansPreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "powePreparerName": "Engr. Jem",
+      "plansPreparerName": "Engr. Jem",
+      "holdReason": null,
+      "remarks": "*Plans and Powe Approved. *CAB and CAF Done. *Already received Sp Resolution \n*PPMP Done\n*ABC Done\n*Bidded out",
+      "excelStatus": "ABC Done /endorsed to Gilfer",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "068499ce-7a5b-4187-a300-b58caadd22fc",
+      "publicId": "HOR-25-11",
+      "itemNo": 12,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Drainage Rehabilitation/Repair Project of Drainages Located  corner Lincoln, Plaridel and Jose Leyson Sts.,",
+      "location": "Brgy. Ermita",
+      "approvedBudget": 10000000,
+      "poweAmount": 9565844,
+      "accountCode": "5-07-03-020-144",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "bf41a030-02a1-4589-ac8c-dd8d74fd0df9",
+      "plansPreparerId": "bf41a030-02a1-4589-ac8c-dd8d74fd0df9",
+      "powePreparerName": "Engr. Zas",
+      "plansPreparerName": "Engr. Zas",
+      "holdReason": null,
+      "remarks": "*Alredy received endorsement from CPDO 3/21/2025 *Plans and Powe Done 6/3/2026 \n*CAA Done\n*CAF Done\n*waiting for Enabling Resolution",
+      "excelStatus": "CAA, CAF Done/ for Enabling resolution",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2026-07-07T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "d490ea62-21a1-46e1-8614-36ba74b2b80b",
+      "publicId": "HOR-25-12",
+      "itemNo": 13,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Construction of Drainage System @ Sitio Proper",
+      "location": "Brgy. Adlaon",
+      "approvedBudget": 1676100,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-112",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "plansPreparerId": "4876f129-d272-4e5f-b966-3dfb75164123",
+      "powePreparerName": "Engr. Filomina",
+      "plansPreparerName": "Engr. Seline",
+      "holdReason": null,
+      "remarks": "*Did not received the endorsement from CPDO *Done survey *Plans on-going",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "805bd751-4379-4ca0-8aaa-613f9372fa3a",
+      "publicId": "HOR-25-13",
+      "itemNo": 14,
+      "ldfYear": 2025,
+      "section": "horizontal",
+      "name": "Construction of Drainage System at Sitio Sto. Niño",
+      "location": "Brgy. Kamagayan",
+      "approvedBudget": 3000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-143",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "d341f6b9-c776-42d6-b617-77c341bfdb7c",
+      "plansPreparerId": "d341f6b9-c776-42d6-b617-77c341bfdb7c",
+      "powePreparerName": "Engr. Kierstine",
+      "plansPreparerName": "Engr. Kierstine",
+      "holdReason": null,
+      "remarks": "*Did not received the endorsement from CPDO *Done survey *Done submitted Inspection report *Done Plans  *Powe on-going\n*Plans and Powe Done\n*CAA w/ CBO",
+      "excelStatus": "CAA for signature /CBO",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-20T08:58:02.239000"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-20T08:58:02.239000"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-20T08:58:02.239000"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-20T08:58:02.239000"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-20T08:58:02.239000"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-20T08:58:02.239000"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-20T08:58:02.239000"
+        }
+      ]
+    },
+    {
+      "id": "8e87272a-2a3e-4404-89e3-93218fcb5871",
+      "publicId": "HOR-26-01",
+      "itemNo": 0.1,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Construction of Drainage System at Sitio Lower Riverside",
+      "location": "Hipodromo",
+      "approvedBudget": 15000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-159",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "plansPreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "powePreparerName": "Engr. Raoul",
+      "plansPreparerName": "Engr. Raoul",
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 2/25/2026 *for inspection",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "2892ea48-7b55-4b77-bec0-55b12421c25e",
+      "publicId": "HOR-26-02",
+      "itemNo": 0.1,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage System at Tambis Circle",
+      "location": "Sambag 2",
+      "approvedBudget": 3400000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-210",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "plansPreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "powePreparerName": "Engr. Jem",
+      "plansPreparerName": "Engr. Jem",
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "27f07a62-67f8-44f6-a9b2-7def7a1c447b",
+      "publicId": "HOR-26-03",
+      "itemNo": 0.11,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage System at Sitio Pangutana",
+      "location": "Apas",
+      "approvedBudget": 2522000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-211",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": "bf41a030-02a1-4589-ac8c-dd8d74fd0df9",
+      "plansPreparerId": "bf41a030-02a1-4589-ac8c-dd8d74fd0df9",
+      "powePreparerName": "Engr. Zas",
+      "plansPreparerName": "Engr. Zas",
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "0639a9b0-427e-439d-9db5-8b2a51d4db6a",
+      "publicId": "HOR-26-04",
+      "itemNo": 0.12,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage from Cantipla1 to Sitio Udlom",
+      "location": "Tabunan",
+      "approvedBudget": 10000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-212",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "plansPreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "powePreparerName": "Engr. Filomina",
+      "plansPreparerName": "Engr. Filomina",
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "e3ea8b0f-509d-4bd6-aa4f-e7971bee1e2b",
+      "publicId": "HOR-26-05",
+      "itemNo": 0.13,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Road Concreting at F. Ramos Ext. Capitol Site",
+      "location": "Cogon Ramos",
+      "approvedBudget": 2500000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-213",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "cc614673-f918-4405-be5d-ecde27b75ed7",
+      "publicId": "HOR-26-06",
+      "itemNo": 0.14,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Continuation of Road Concreting and Rehabilitation of Drainage System at Sitio Sampaguita",
+      "location": "Capitol Site",
+      "approvedBudget": 2500000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-214",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "plansPreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "powePreparerName": "Engr. Filomina",
+      "plansPreparerName": "Engr. Filomina",
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "14152ef2-3e0c-481b-9e2a-ffa604cb4314",
+      "publicId": "HOR-26-07",
+      "itemNo": 0.2,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Extension of Barangay Pasil Sea Wall",
+      "location": "Pasil",
+      "approvedBudget": 27529074.6,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-160",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "plansPreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "powePreparerName": "Engr. Raoul",
+      "plansPreparerName": "Engr. Raoul",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 2/11/2026 *Plans and Powe on-going",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "8a57e206-0290-4ae2-a9bb-3c4b84c7575d",
+      "publicId": "HOR-26-08",
+      "itemNo": 0.3,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Proposed Drainage System at Tagunol St.,",
+      "location": "Basak Pardo",
+      "approvedBudget": 37695000,
+      "poweAmount": 37694588.33,
+      "accountCode": "5-07-03-020-161",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "plansPreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "powePreparerName": "Engr. Jem",
+      "plansPreparerName": "Engr. Jem",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 2/11/2026 \n*Plans and Powe Done\n*CAA Done\n*CAF Done\n*for Enabling Resolution",
+      "excelStatus": "Plans & POWE Done",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "f3473d4f-a0d8-42e6-93e3-dac4857fa604",
+      "publicId": "HOR-26-09",
+      "itemNo": 0.4,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Proposed Drainage System located at Oprra Road from Cebu Zoo down to GSP Building",
+      "location": "Kalunasan",
+      "approvedBudget": 21720000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-162",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "4876f129-d272-4e5f-b966-3dfb75164123",
+      "plansPreparerId": "4876f129-d272-4e5f-b966-3dfb75164123",
+      "powePreparerName": "Engr. Seline",
+      "plansPreparerName": "Engr. Seline",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 4/06/2026 *on-going survey",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "ad5a400a-42ad-4108-b56f-6258deccfb40",
+      "publicId": "HOR-26-10",
+      "itemNo": 0.5,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Road Concreting with Drainage System and Slope Protection",
+      "location": "Busay",
+      "approvedBudget": 10308490,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-205",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": "d341f6b9-c776-42d6-b617-77c341bfdb7c",
+      "plansPreparerId": "d341f6b9-c776-42d6-b617-77c341bfdb7c",
+      "powePreparerName": "Engr. Kierstine",
+      "plansPreparerName": "Engr. Kierstine",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 5/15/2026 *Done survey *Done submitted inspection report *on-going design",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "650176cc-b5b8-4ccf-a390-f9b4ef586fb9",
+      "publicId": "HOR-26-11",
+      "itemNo": 0.6,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Concreting of Pathway",
+      "location": "CREMDEC",
+      "approvedBudget": 1402500,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-206",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": "4876f129-d272-4e5f-b966-3dfb75164123",
+      "plansPreparerId": "4876f129-d272-4e5f-b966-3dfb75164123",
+      "powePreparerName": "Engr. Seline",
+      "plansPreparerName": "Engr. Seline",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 5/22/2026 *for Inspection",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "782fa71e-89a2-438c-a858-1995ae95f3a0",
+      "publicId": "HOR-26-12",
+      "itemNo": 0.7,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Road Concreting at Sitio NHA",
+      "location": "Budlaan",
+      "approvedBudget": 10000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-207",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "plansPreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "powePreparerName": "Engr. Raoul",
+      "plansPreparerName": "Engr. Raoul",
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "6151bdc3-207c-4d89-8e71-19977f9875a3",
+      "publicId": "HOR-26-13",
+      "itemNo": 0.8,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Construction of Footbridge at Sitio Lero",
+      "location": "Tabunan",
+      "approvedBudget": 5000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-208",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "plansPreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "powePreparerName": "Engr. Jem",
+      "plansPreparerName": "Engr. Jem",
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "ad3732a2-2023-48d2-8396-2c53bd837ef2",
+      "publicId": "HOR-26-14",
+      "itemNo": 0.9,
+      "ldfYear": 2026,
+      "section": "horizontal",
+      "name": "Road Concreting of Alternative Exit Road in Lower Riverside",
+      "location": "Hipodromo",
+      "approvedBudget": 5500000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-209",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "plansPreparerId": "c0a76c6d-3d7f-4165-8f13-63050cf60464",
+      "powePreparerName": "Engr. Filomina",
+      "plansPreparerName": "Engr. Filomina",
+      "holdReason": "private_property_issue",
+      "remarks": "*Already received endorsement from CPDO 5/22/2026 *Private property *Inspection report has already been submitted",
+      "excelStatus": "On Hold — Private Property Issue",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "d206e643-f450-446a-93e0-9ed09c5f25f2",
+      "publicId": "VER-24-01",
+      "itemNo": 1,
+      "ldfYear": 2024,
+      "section": "vertical",
+      "name": "Construction of Covered Court/Evacuation Center - Sitio Buntod",
+      "location": "Mabini",
+      "approvedBudget": 14522864.41,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-104",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "co_city_architect",
+      "remarks": "*c/o City Architect",
+      "excelStatus": "C/O City Architect",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "32b3d2cb-9091-4ecd-8eb2-d3c2079d39e8",
+      "publicId": "VER-24-02",
+      "itemNo": 2,
+      "ldfYear": 2024,
+      "section": "vertical",
+      "name": "Improvement of Jail Water Supply System in BJMP Female Dormitory",
+      "location": "BJMP",
+      "approvedBudget": 454265.67,
+      "poweAmount": 454152.85,
+      "accountCode": "5-07-03-040-36",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": "*Plans & Powe done, *Res. CAB & CAF Done *Enabling Res. Done *PPMP Done *ABC Done *Awaiting for Tax Dec.",
+      "excelStatus": "ABC Done /endorsed to Gilfer",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "4963d273-9a1a-44b1-90ac-10367b812788",
+      "publicId": "VER-24-03",
+      "itemNo": 3,
+      "ldfYear": 2024,
+      "section": "vertical",
+      "name": "Completion of the 2nd and 3rd Floors City Hall sa Bukid/Center Phase 2",
+      "location": "CREMDEC",
+      "approvedBudget": 15155000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-90",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "fc03f0a4-be6e-4a4d-8b68-301d00b70d23",
+      "plansPreparerId": "b4951453-79ea-48f4-8100-ade33352a62e",
+      "powePreparerName": "Engr. Lalaine",
+      "plansPreparerName": "Hermes",
+      "holdReason": null,
+      "remarks": "On-going POWE, accrdng to CREMDEC budget is Gen. Fund Capital  Outlay",
+      "excelStatus": "Plans & POWE Done",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "2ef5a887-9d3e-41a2-88ae-66009d8c0c1f",
+      "publicId": "VER-24-04",
+      "itemNo": 4,
+      "ldfYear": 2024,
+      "section": "vertical",
+      "name": "Improvement of Adlaon Sports Complex",
+      "location": "Adlaon",
+      "approvedBudget": 7000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-25",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "co_city_architect",
+      "remarks": "*c/o City Architect",
+      "excelStatus": "C/O City Architect",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "5e8173e4-bf7b-478d-a97e-22297b1e39a9",
+      "publicId": "VER-24-05",
+      "itemNo": 5,
+      "ldfYear": 2024,
+      "section": "vertical",
+      "name": "Establishment of School Materials Recovery Facility (MRF) With Equipment Components For 10 Pilot Barangays",
+      "location": "Office Of Councilor Zafra",
+      "approvedBudget": 20000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-53",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "4bf2350a-cadd-44bc-b511-06295d56e9f2",
+      "plansPreparerId": "4bf2350a-cadd-44bc-b511-06295d56e9f2",
+      "powePreparerName": "LSB",
+      "plansPreparerName": "LSB",
+      "holdReason": "co_city_architect",
+      "remarks": "*C/o LSB",
+      "excelStatus": "C/O City Architect",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "9f1f230e-369c-4d4c-b32b-e8b9d32b81bc",
+      "publicId": "VER-24-06",
+      "itemNo": 6,
+      "ldfYear": 2024,
+      "section": "vertical",
+      "name": "Rehabilitation/Renovation of T. Padilla Public Market Phase 1",
+      "location": "T. Padilla",
+      "approvedBudget": 14522864.41,
+      "poweAmount": 12133548,
+      "accountCode": "5-07-04-040-11",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": "*Plans & Powe Done *CAF & CAB done. \n*waiting for enabling resolution.\n*PPMP hold to CBO for Enabling Resolution",
+      "excelStatus": "CAA, CAF Done/ for Enabling resolution",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-12-09T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-12-09T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-12-09T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2025-12-09T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2025-12-09T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2025-12-09T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2025-12-09T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2025-12-09T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2025-12-09T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2025-12-09T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "209c492a-82c1-4531-8942-425bbb865425",
+      "publicId": "VER-24-07",
+      "itemNo": 7,
+      "ldfYear": 2024,
+      "section": "vertical",
+      "name": "Purchase and Installation of Solar Panels with Accessories for Brangay Hall Gym and Day Care Center",
+      "location": "Mabini",
+      "approvedBudget": 5000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-60",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": "*Returned to CPDO, goods",
+      "excelStatus": null,
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "acd4bc14-568c-4aee-8732-05d8ee548e97",
+      "publicId": "VER-24-08",
+      "itemNo": 8,
+      "ldfYear": 2024,
+      "section": "vertical",
+      "name": "Massive Introduction and Installation of Greenhouses with Drip Irrigation System",
+      "location": "CAD",
+      "approvedBudget": 21243224.32,
+      "poweAmount": null,
+      "accountCode": "5-07-01-990-20",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "plansPreparerId": "2123edf9-4728-43e6-aeb5-6f3fe93322a5",
+      "powePreparerName": "Engr. Jem",
+      "plansPreparerName": "Janix",
+      "holdReason": null,
+      "remarks": "*Plans & POWE done but awaiting for lot consent from CAD. *C/o JD for processing Consent of Lot ownership",
+      "excelStatus": "Plans & POWE Done",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "1b67c899-efe8-49da-9d0b-a196946509b9",
+      "publicId": "VER-25-01",
+      "itemNo": 0,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Construction of Covered Court at Sitio Tagaytay",
+      "location": "Brgy. Adlaon",
+      "approvedBudget": 14000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-122",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "co_city_architect",
+      "remarks": "C/o City Architect Office",
+      "excelStatus": "C/O City Architect",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "73616bfc-b408-4c46-a391-00e5367af289",
+      "publicId": "VER-25-02",
+      "itemNo": 0,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Construction of Evacuation Center at Sitio Cambio-os",
+      "location": "Brgy. Sirao",
+      "approvedBudget": 7000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-87",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "co_city_architect",
+      "remarks": "C/o City Architect Office",
+      "excelStatus": "C/O City Architect",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "ae28331d-f5f1-4218-9ad2-215ab023c281",
+      "publicId": "VER-25-03",
+      "itemNo": 0,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Construction of Evacuation Center at Sitio Enad",
+      "location": "Brgy. Tabunan",
+      "approvedBudget": 10000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-77",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "co_city_architect",
+      "remarks": "C/o City Architect Office",
+      "excelStatus": "C/O City Architect",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "545cec40-bc66-4505-8f6c-0c939ce0c030",
+      "publicId": "VER-25-04",
+      "itemNo": 0,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Construction of Four (4) Storey Multi-Purpose Building",
+      "location": "Brgy. Duljo Fatima",
+      "approvedBudget": 44000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-124",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "co_city_architect",
+      "remarks": "C/o City Architect Office",
+      "excelStatus": "C/O City Architect",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "001b96d1-217e-48bb-810b-8932c259e016",
+      "publicId": "VER-25-05",
+      "itemNo": 0,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Construction of Three (3) Storey Multi-Purposed Building located beside Day Center Phase 1 Villa Leyson, Bacayan Cebu City Phase 1 Villa Leyson",
+      "location": "Brgy. Bacayan",
+      "approvedBudget": 8000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-110",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "co_city_architect",
+      "remarks": "C/o City Architect Office",
+      "excelStatus": "C/O City Architect",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "493ea221-3b13-4ec9-9de9-73ed10caf90d",
+      "publicId": "VER-25-06",
+      "itemNo": 0,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Construction of Two (2) Storey Evacuation Center at Sitio Sto. Niño",
+      "location": "Brgy. Kamagayan",
+      "approvedBudget": 20000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-78",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "d341f6b9-c776-42d6-b617-77c341bfdb7c",
+      "plansPreparerId": null,
+      "powePreparerName": "Engr. Kierstine",
+      "plansPreparerName": null,
+      "holdReason": "co_city_architect",
+      "remarks": "C/o City Architect Office",
+      "excelStatus": "C/O City Architect",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "55630dde-2b2a-4851-a03d-2b9bfd2f806a",
+      "publicId": "VER-25-07",
+      "itemNo": 1,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Renovation and Improvement of  Kasambagan Gym; Extension of Roofing Construction of 2nd Flr. Basketball Court",
+      "location": "Brgy. Kasambagan",
+      "approvedBudget": 7000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-83",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "b65ab834-e7a7-40b6-bae6-301016391661",
+      "plansPreparerId": "b4951453-79ea-48f4-8100-ade33352a62e",
+      "powePreparerName": "Engr. Lorenzo",
+      "plansPreparerName": "Hermes",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 3/21/2025 *for preparation of Plans *Architectural Plans are substantially completed (on the final stages of the architectural 6/3/2026) * On going preparation of Electrical and Plumbing Plans 6/3/2026 \n*On going preparation of Structural Analysis",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "1b2125ab-ea2c-4ecb-b538-b793ba19b7cd",
+      "publicId": "VER-25-08",
+      "itemNo": 2,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Phase 2 Construction of Evacuation Center",
+      "location": "Brgy. San Jose",
+      "approvedBudget": 20000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-84",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "co_city_architect",
+      "remarks": "C/o City Architect Office",
+      "excelStatus": "C/O City Architect",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "786fb57d-f177-4ba1-b084-9005d9038849",
+      "publicId": "VER-25-09",
+      "itemNo": 3,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Rehabilitation of Multi Purpose Bldg. @ Sitio Bucawe",
+      "location": "Brgy. Pamutan",
+      "approvedBudget": 8000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-101",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "fc03f0a4-be6e-4a4d-8b68-301d00b70d23",
+      "plansPreparerId": "b4951453-79ea-48f4-8100-ade33352a62e",
+      "powePreparerName": "Engr. Lalaine",
+      "plansPreparerName": "Hermes",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 3/21/2025 \n*On-going preparation of Plans",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "203b36e5-7cff-44d0-8110-8afe80724507",
+      "publicId": "VER-25-10",
+      "itemNo": 4,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Improvement and Rehabilitation of Multi Purpose Bldg.",
+      "location": "Brgy. Taptap",
+      "approvedBudget": 2500000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-108",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "fc03f0a4-be6e-4a4d-8b68-301d00b70d23",
+      "plansPreparerId": "2123edf9-4728-43e6-aeb5-6f3fe93322a5",
+      "powePreparerName": "Engr. Lalaine",
+      "plansPreparerName": "Janix",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 3/21/2025 *On-going Drawing c/o Janix *waiting for Electrical - c/o sir Joseph *Lot is owned by private individual No Deed of donation.",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "5b39d723-8495-413e-b569-85cda13e9709",
+      "publicId": "VER-25-11",
+      "itemNo": 5,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Rehabilitation of Sports Complex Evacuation Center",
+      "location": "Brgy. Calamba",
+      "approvedBudget": 10000000,
+      "poweAmount": 7651924,
+      "accountCode": "5-07-04-010-123",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "b65ab834-e7a7-40b6-bae6-301016391661",
+      "plansPreparerId": "a676bbf1-36a3-4a94-ba55-735e3fc19440",
+      "powePreparerName": "Engr. Lorenzo",
+      "plansPreparerName": "Doms",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 3/21/2025 *On-going Completion of Drawing and Estimates c/o Doms *waiting for electrical Plans & Estimates *90% Completed will be endorsed to Engr. Lorenzo *Plans and Powe Done 6/3/2026 \n*CAA Done\n*CAF DOne\n*waiting for Enabling Resolution",
+      "excelStatus": "CAA, CAF Done/ for Enabling resolution",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2026-07-07T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "0a9309d1-e80f-4f23-b863-04812c70f8c4",
+      "publicId": "VER-25-12",
+      "itemNo": 6,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Improvement of Multi Purpose Bldg. @ Sitio Upper Tac-an",
+      "location": "Brgy. Budlaan",
+      "approvedBudget": 5000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-125",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "b65ab834-e7a7-40b6-bae6-301016391661",
+      "plansPreparerId": "b4951453-79ea-48f4-8100-ade33352a62e",
+      "powePreparerName": "Engr. Lorenzo",
+      "plansPreparerName": "Hermes",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 3/21/2025 *On-going preparation of Plans c/o  Mr. Hermes to incorporate additional items to meet the 5M Budget.",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "1c165e5c-54d4-440d-a372-af9a5fbe9822",
+      "publicId": "VER-25-13",
+      "itemNo": 7,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Rehabilation of Barangay Bonbon New Gym",
+      "location": "Brgy. Bonbon",
+      "approvedBudget": 10000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-126",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "b65ab834-e7a7-40b6-bae6-301016391661",
+      "plansPreparerId": "237a607b-78ee-4200-b8ba-456661883227",
+      "powePreparerName": "Engr. Lorenzo",
+      "plansPreparerName": "Pompie",
+      "holdReason": null,
+      "remarks": "*Already received endorsedment from CPDO 3/21/2025 *Structural Work undertaken by DPWH *Adoption of DPWH Plans  *Adapt as-built plans from DPWH when project is completed c/o Mr. Tomada *3rd Phase Cebu City Government",
+      "excelStatus": null,
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "0716bb89-dc6c-45e0-8951-00014e7dc99c",
+      "publicId": "VER-25-14",
+      "itemNo": 8,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Rehabilitation of Cebu City Health Bldg.",
+      "location": "Cebu City",
+      "approvedBudget": 62980067,
+      "poweAmount": null,
+      "accountCode": "5-07-04-030-25",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "co_city_architect",
+      "remarks": "C/o City Architect Office",
+      "excelStatus": "C/O City Architect",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "f5e11b20-ca95-4547-82a5-81c6dc2750c1",
+      "publicId": "VER-25-15",
+      "itemNo": 9,
+      "ldfYear": 2025,
+      "section": "vertical",
+      "name": "Rehabilitation of Health Center",
+      "location": "Brgy. Paril",
+      "approvedBudget": 3000000,
+      "poweAmount": 2642043,
+      "accountCode": "5-07-04-030-31",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "b65ab834-e7a7-40b6-bae6-301016391661",
+      "plansPreparerId": "ec4af133-3fe6-40e1-8c39-337ea8fefe91",
+      "powePreparerName": "Engr. Lorenzo",
+      "plansPreparerName": "Joe Nard",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 3/21/2025 *Inspected - for Preparation of Plans. *Plans and Powe Done 6/3/2026 \n*CAB Done\n*CAA Done\n*waiting for Enabling Resolution",
+      "excelStatus": "CAA, CAF Done/ for Enabling resolution",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2026-07-07T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2026-07-07T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "44499675-c636-4d9a-8df4-d159e53fcbca",
+      "publicId": "VER-26-01",
+      "itemNo": 0.1,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of a Three Multipurpose Building",
+      "location": "Adlaon",
+      "approvedBudget": 6682500,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-130",
+      "legacyProjectCode": "L26-NMB-1",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 4/06/2026 * Conducted ocular inspection - 4/22/2026 *New Construction *DEPW endorse to Office of the City Architect - 5/14/2026",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "36c34ed0-c143-4f32-86e5-1ff384a7f7e0",
+      "publicId": "VER-26-02",
+      "itemNo": 0.1,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Improvement of Multipurpose Building",
+      "location": "Budlaan",
+      "approvedBudget": 5000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-139",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "fc03f0a4-be6e-4a4d-8b68-301d00b70d23",
+      "plansPreparerId": "2123edf9-4728-43e6-aeb5-6f3fe93322a5",
+      "powePreparerName": "Engr. Lalaine",
+      "plansPreparerName": "Janix",
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 4/06/2026",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "fd96ce86-c6ac-47d9-b5bd-e4056d978f15",
+      "publicId": "VER-26-03",
+      "itemNo": 0.11,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of Evacuation Center",
+      "location": "Tabunan",
+      "approvedBudget": 10000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-140",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "b65ab834-e7a7-40b6-bae6-301016391661",
+      "plansPreparerId": "a676bbf1-36a3-4a94-ba55-735e3fc19440",
+      "powePreparerName": "Engr. Lorenzo",
+      "plansPreparerName": "Doms",
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "b7200e72-a4b4-4905-aa14-c5bd71155cfb",
+      "publicId": "VER-26-04",
+      "itemNo": 0.12,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Renovation of Barangay Hall",
+      "location": "Bulacao",
+      "approvedBudget": 5000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-141",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "b65ab834-e7a7-40b6-bae6-301016391661",
+      "plansPreparerId": "b4951453-79ea-48f4-8100-ade33352a62e",
+      "powePreparerName": "Engr. Lorenzo",
+      "plansPreparerName": "Hermes",
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 4/06/2026 *conducted ocular inspection - 4/22/2026 *On-going preparation of Plans",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "b203d06b-4372-46dd-b144-591fe53619f1",
+      "publicId": "VER-26-05",
+      "itemNo": 0.13,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of Multipurpose Hall/Health Center",
+      "location": "Calamba",
+      "approvedBudget": 9000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-030-33",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "b65ab834-e7a7-40b6-bae6-301016391661",
+      "plansPreparerId": "237a607b-78ee-4200-b8ba-456661883227",
+      "powePreparerName": "Engr. Lorenzo",
+      "plansPreparerName": "Pompie",
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 4/06/2026 * Conducted ocular inspection - 4/22/2026 * New Construction *Pending finalization of the location by the end user *DEPW endorse to Office of City Architect - 5/4/2026",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "d2a12ea6-dac9-486c-b5e7-122f7d7b89cb",
+      "publicId": "VER-26-06",
+      "itemNo": 0.14,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of A Bone Chamber at Adlaon Public Cemetery",
+      "location": "Adlaon",
+      "approvedBudget": 3000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-47",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": "*Already received endorsement from CPDO 4/06/2026 * Conducted ocular inspection - 4/22/2026 * New Construction * On-going preparation of Plans",
+      "excelStatus": "Plans & POWE On-going",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "b8cfe913-edc7-4d9e-ba07-ecd917812dd8",
+      "publicId": "VER-26-07",
+      "itemNo": 0.15,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of Gymnasium",
+      "location": "Paril",
+      "approvedBudget": 10000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-48",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 4/06/2026 * Conducted ocular inspection -4/21/2026 *new construction *DEPW endorse to Office of the City Architect -4/27/2026",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "cb886388-cae7-49cb-a51e-3a58d618f563",
+      "publicId": "VER-26-08",
+      "itemNo": 0.16,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of Covered Court",
+      "location": "Capitol Site",
+      "approvedBudget": 10000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-49",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "497fb4a2-a950-49c8-95d6-10553ef66b1a",
+      "publicId": "VER-26-09",
+      "itemNo": 0.17,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of Covered Court at Sitio Udlom",
+      "location": "Taptap",
+      "approvedBudget": 8000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-50",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 4/6/2026 * conducted ocular inspection - 4/21/2026 *new construction  *DEPW endorse to office of the City Architect - 4/27/2026",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "f56d1497-4179-4db2-b79c-46961bfffbf5",
+      "publicId": "VER-26-10",
+      "itemNo": 0.18,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of 1 unit  Communal Toilet, CCENRO/",
+      "location": "Carreta",
+      "approvedBudget": 2500000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-32",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "990b422e-0c14-432c-86b4-8fc5f3aae1f0",
+      "publicId": "VER-26-11",
+      "itemNo": 0.19,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of 1 unit  Communal Toilet, CCENRO/",
+      "location": "Ermita",
+      "approvedBudget": 2500000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-33",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "3ed94a33-f1e8-4982-86d7-33e327b65a80",
+      "publicId": "VER-26-12",
+      "itemNo": 0.2,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of 1 unit  Communal Toilet, CCENRO/",
+      "location": "Pasil",
+      "approvedBudget": 2500000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-43",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "426e0022-6161-4bf5-8295-96f3901d2dae",
+      "publicId": "VER-26-13",
+      "itemNo": 0.2,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of Day Care Center",
+      "location": "Capitol Site",
+      "approvedBudget": 2500000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-131",
+      "legacyProjectCode": "L26-NDC-1",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "8f783723-8b5e-42c0-9bb1-993a656d82dc",
+      "publicId": "VER-26-14",
+      "itemNo": 0.21,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of 1 unit  Communal Toilet, CCENRO/",
+      "location": "Suba",
+      "approvedBudget": 2500000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-44",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "525652df-33de-4e17-99f0-f5a4cc48bb48",
+      "publicId": "VER-26-15",
+      "itemNo": 0.22,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of 1 unit  Communal Toilet, CCENRO/",
+      "location": "Sawang Calero",
+      "approvedBudget": 2500000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-45",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "4664c587-9e0b-48b3-a4dc-1f71b4d40331",
+      "publicId": "VER-26-16",
+      "itemNo": 0.23,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of 1 unit  Communal Toilet, CCENRO/",
+      "location": "Mambaling",
+      "approvedBudget": 2500000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-46",
+      "legacyProjectCode": "—  Not in mother file",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "321c7bc1-cc9d-488b-8242-0432cf7e5a12",
+      "publicId": "VER-26-17",
+      "itemNo": 0.24,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Installation of Solar Panel at Adlaon Barangay Hall",
+      "location": "Adlaon",
+      "approvedBudget": 10000000,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-63",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "b65ab834-e7a7-40b6-bae6-301016391661",
+      "plansPreparerId": "ec4af133-3fe6-40e1-8c39-337ea8fefe91",
+      "powePreparerName": "Engr. Lorenzo",
+      "plansPreparerName": "Joe Nard",
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "15f201dd-987d-4893-b7d5-a8620c2b8889",
+      "publicId": "VER-26-18",
+      "itemNo": 0.3,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction and Establishment of a Women and Children\\'s Crisis Center",
+      "location": null,
+      "approvedBudget": 50000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-132",
+      "legacyProjectCode": "L26-NMB-2",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": null,
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "a77fbd55-1f73-41a7-bdda-f57e47d413ce",
+      "publicId": "VER-26-19",
+      "itemNo": 0.4,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Completion of Multipurpose Building located in Paradise St.,",
+      "location": "Hipodromo",
+      "approvedBudget": 15000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-133",
+      "legacyProjectCode": "L26-RMB-3",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 4/06/2026 *Conducted ocular inspection - 4/21/2026 *Renovation *Phase 1 was implemented by DPWH CCDEO *letter request to DPWH CCDEO for as-built Plans - 4/23/2026 *letter from DPWH CCDEO for clarification on request for as-builts recieved - May 21, 2026 * DEPW send to clarification letter to DPWH",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "c3f79a97-130d-42f1-9745-b803e0184c92",
+      "publicId": "VER-26-20",
+      "itemNo": 0.5,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Rehabilitation of Evacuation Center",
+      "location": "Inayawan",
+      "approvedBudget": 10000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-134",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 6/3/2026 *for inspection",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "353565ae-6088-42a8-bea6-40efd2c33783",
+      "publicId": "VER-26-21",
+      "itemNo": 0.6,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Improvement of Multipurpose Building (Inayawan Barangay Hall)",
+      "location": "Inayawan",
+      "approvedBudget": 15000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-135",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 6/3/2026 *for inspection",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "0b1f62ec-c086-4a18-96b2-62019c9f576d",
+      "publicId": "VER-26-22",
+      "itemNo": 0.7,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Demolition, Reconstruction and Improvement of Multipurpose Building",
+      "location": "Inayawan",
+      "approvedBudget": 15000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-136",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "b65ab834-e7a7-40b6-bae6-301016391661",
+      "plansPreparerId": "b4951453-79ea-48f4-8100-ade33352a62e",
+      "powePreparerName": "Engr. Lorenzo",
+      "plansPreparerName": "Hermes",
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 6/3/2026 *for inspection",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "9aba142c-bba3-4d26-a1a4-323d1a73512f",
+      "publicId": "VER-26-23",
+      "itemNo": 0.8,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Improvement and Rehabilitation of Multi-purpose (Brgy. Hall)",
+      "location": "Taptap",
+      "approvedBudget": 4000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-137",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 4/06/2026 *Conducted ocular inspection -4/21/2026 *Renovation *Phase 1 was implemented by DPWH CCDEO *letter requestto DPWH CCDEO for as-built Plans - 4/23/2026 *letter from DPWH CCDEO for clarification on request for as-builts received -5/12/2026 *DEPW send to clarification letter to DPWH",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "c84bcd50-57cc-4b03-a9d6-8f3cb817a9c8",
+      "publicId": "VER-26-24",
+      "itemNo": 0.9,
+      "ldfYear": 2026,
+      "section": "vertical",
+      "name": "Construction of Evacuation Center at Sitio Cabanbanan",
+      "location": "Sirao",
+      "approvedBudget": 7000000,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-138",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": "fc03f0a4-be6e-4a4d-8b68-301d00b70d23",
+      "plansPreparerId": "b4951453-79ea-48f4-8100-ade33352a62e",
+      "powePreparerName": "Engr. Lalaine",
+      "plansPreparerName": "Hermes",
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "*Already received endorsement from CPDO 4/06/2026 *conducted ocular inspection - 5/5/2026 *new construction *DEPW endorse to Office of the City Architect -5/4/2026",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    }
+  ],
+  "allowlist": [
+    {
+      "id": "a1000000-0000-4000-8000-000000000099",
+      "email": "kophersalada@gmail.com",
+      "role": "secretary",
+      "displayName": null,
+      "isActive": true
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "email": "editor@example.com",
+      "role": "secretary",
+      "displayName": "Preview Editor",
+      "isActive": true
+    },
+    {
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "email": "viewer@example.com",
+      "role": "division_head",
+      "displayName": "Preview Viewer",
+      "isActive": true
+    }
+  ]
+}

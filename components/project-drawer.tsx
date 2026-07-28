@@ -1,0 +1,353 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  applyProjectStatus,
+  getProjectStatusValue,
+  STATUS_OPTIONS,
+} from "@/lib/process/status";
+import { nextPublicId } from "@/lib/data/blank-project";
+import type { ProjectRow, SeedPersonnel } from "@/lib/data/types";
+import { cn } from "@/lib/utils";
+
+const inputClass =
+  "w-full rounded-md border border-[var(--portal-line)] bg-white px-3 py-2 text-sm outline-none focus:border-[var(--portal-accent)] disabled:bg-[var(--portal-soft)] disabled:text-[var(--portal-muted)]";
+
+type ProjectDrawerProps = {
+  project: ProjectRow;
+  personnel: SeedPersonnel[];
+  /** Other projects used to allocate public IDs when year/section change in create mode. */
+  siblingProjects: ProjectRow[];
+  isNew?: boolean;
+  canEdit: boolean;
+  onClose: () => void;
+  onSave: (project: ProjectRow) => void;
+};
+
+export const ProjectDrawer = ({
+  project,
+  personnel,
+  siblingProjects,
+  isNew = false,
+  canEdit,
+  onClose,
+  onSave,
+}: ProjectDrawerProps) => {
+  const [draft, setDraft] = useState(project);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setDraft(project);
+    setError(null);
+  }, [project]);
+
+  const activePersonnel = useMemo(() => {
+    const list = personnel.filter((p) => p.isActive);
+    const ensure = (id: string | null, name: string | null) => {
+      if (!id) return;
+      if (list.some((p) => p.id === id)) return;
+      list.push({
+        id,
+        displayName: name ?? "Inactive preparer",
+        notes: null,
+        isActive: false,
+      });
+    };
+    ensure(draft.powePreparerId, draft.powePreparerName);
+    ensure(draft.plansPreparerId, draft.plansPreparerName);
+    return list.sort((a, b) => a.displayName.localeCompare(b.displayName));
+  }, [
+    personnel,
+    draft.powePreparerId,
+    draft.powePreparerName,
+    draft.plansPreparerId,
+    draft.plansPreparerName,
+  ]);
+
+  const patch = (partial: Partial<ProjectRow>) => {
+    setDraft((prev) => {
+      const next = { ...prev, ...partial };
+      if (
+        isNew &&
+        (partial.section !== undefined || partial.ldfYear !== undefined)
+      ) {
+        next.publicId = nextPublicId(
+          siblingProjects.filter((p) => p.id !== prev.id),
+          next.section,
+          next.ldfYear,
+        );
+      }
+      return next;
+    });
+  };
+
+  const setPreparer = (
+    kind: "powe" | "plans",
+    personnelId: string,
+  ) => {
+    const person = activePersonnel.find((p) => p.id === personnelId);
+    if (kind === "powe") {
+      patch({
+        powePreparerId: personnelId || null,
+        powePreparerName: person?.displayName ?? null,
+      });
+      return;
+    }
+    patch({
+      plansPreparerId: personnelId || null,
+      plansPreparerName: person?.displayName ?? null,
+    });
+  };
+
+  const save = () => {
+    if (!draft.name.trim()) {
+      setError("Program / Project name is required.");
+      return;
+    }
+    if (!draft.publicId.trim()) {
+      setError("Project ID is required.");
+      return;
+    }
+    onSave({ ...draft, name: draft.name.trim() });
+  };
+
+  return (
+    <div className="fixed inset-0 z-[60] flex justify-end">
+      <button
+        type="button"
+        className="absolute inset-0 bg-black/25"
+        aria-label="Close panel"
+        onClick={onClose}
+      />
+      <aside className="relative flex h-full w-full max-w-md flex-col bg-[var(--portal-surface)] shadow-2xl sm:max-w-lg">
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--portal-line)] px-5 py-4">
+          <div className="min-w-0">
+            <p className="text-xs tracking-wide text-[var(--portal-muted)] uppercase">
+              {isNew
+                ? "Add project"
+                : canEdit
+                  ? "Edit project"
+                  : "View project"}
+            </p>
+            <h3 className="truncate text-lg font-semibold">{draft.publicId}</h3>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-md px-2 py-1 text-sm text-[var(--portal-muted)] hover:bg-[var(--portal-soft)]"
+          >
+            Close
+          </button>
+        </div>
+
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
+          <Field label="Project status">
+            <select
+              className={inputClass}
+              disabled={!canEdit}
+              value={getProjectStatusValue(draft)}
+              onChange={(e) =>
+                setDraft(applyProjectStatus(draft, e.target.value))
+              }
+            >
+              <optgroup label="Progress">
+                {STATUS_OPTIONS.filter((o) => o.kind !== "hold").map((o) => (
+                  <option
+                    key={o.value}
+                    value={
+                      o.kind === "step" ? `step:${o.value}` : o.value
+                    }
+                  >
+                    {o.label}
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="On hold / exception">
+                {STATUS_OPTIONS.filter((o) => o.kind === "hold").map((o) => (
+                  <option key={o.value} value={`hold:${o.value}`}>
+                    {o.label}
+                  </option>
+                ))}
+              </optgroup>
+            </select>
+            <p className="mt-1 text-[11px] text-[var(--portal-muted)]">
+              Progress {draft.percentComplete}% · choosing a status updates the
+              checklist through that step.
+            </p>
+          </Field>
+
+          <Field label="Project ID">
+            <input
+              className={inputClass}
+              disabled={!canEdit || isNew}
+              value={draft.publicId}
+              onChange={(e) => patch({ publicId: e.target.value })}
+            />
+            {isNew ? (
+              <p className="mt-1 text-[11px] text-[var(--portal-muted)]">
+                Assigned from year and section.
+              </p>
+            ) : null}
+          </Field>
+          <Field label="Program / Project">
+            <textarea
+              className={cn(inputClass, "min-h-[4.5rem]")}
+              disabled={!canEdit}
+              value={draft.name}
+              onChange={(e) => patch({ name: e.target.value })}
+            />
+          </Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="LDF Year">
+              <input
+                type="number"
+                className={inputClass}
+                disabled={!canEdit}
+                value={draft.ldfYear}
+                onChange={(e) =>
+                  patch({ ldfYear: Number(e.target.value) || draft.ldfYear })
+                }
+              />
+            </Field>
+            <Field label="Section">
+              <select
+                className={inputClass}
+                disabled={!canEdit}
+                value={draft.section}
+                onChange={(e) =>
+                  patch({
+                    section: e.target.value as ProjectRow["section"],
+                  })
+                }
+              >
+                <option value="horizontal">Horizontal</option>
+                <option value="vertical">Vertical</option>
+              </select>
+            </Field>
+          </div>
+          <Field label="Location">
+            <input
+              className={inputClass}
+              disabled={!canEdit}
+              value={draft.location ?? ""}
+              onChange={(e) => patch({ location: e.target.value || null })}
+            />
+          </Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Approved Budget">
+              <input
+                type="number"
+                step="0.01"
+                className={inputClass}
+                disabled={!canEdit}
+                value={draft.approvedBudget ?? ""}
+                onChange={(e) =>
+                  patch({
+                    approvedBudget:
+                      e.target.value === "" ? null : Number(e.target.value),
+                  })
+                }
+              />
+            </Field>
+            <Field label="POWE Amount">
+              <input
+                type="number"
+                step="0.01"
+                className={inputClass}
+                disabled={!canEdit}
+                value={draft.poweAmount ?? ""}
+                onChange={(e) =>
+                  patch({
+                    poweAmount:
+                      e.target.value === "" ? null : Number(e.target.value),
+                  })
+                }
+              />
+            </Field>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="POWE Preparer">
+              <select
+                className={inputClass}
+                disabled={!canEdit}
+                value={draft.powePreparerId ?? ""}
+                onChange={(e) => setPreparer("powe", e.target.value)}
+              >
+                <option value="">—</option>
+                {activePersonnel.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.displayName}
+                    {!p.isActive ? " (inactive)" : ""}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Plans Preparer">
+              <select
+                className={inputClass}
+                disabled={!canEdit}
+                value={draft.plansPreparerId ?? ""}
+                onChange={(e) => setPreparer("plans", e.target.value)}
+              >
+                <option value="">—</option>
+                {activePersonnel.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.displayName}
+                    {!p.isActive ? " (inactive)" : ""}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </div>
+          <Field label="Remarks">
+            <textarea
+              className={cn(inputClass, "min-h-[4rem]")}
+              disabled={!canEdit}
+              value={draft.remarks ?? ""}
+              onChange={(e) => patch({ remarks: e.target.value || null })}
+            />
+          </Field>
+          {error ? (
+            <p className="text-sm text-red-600" role="alert">
+              {error}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="flex gap-2 border-t border-[var(--portal-line)] px-5 py-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex-1 rounded-md border border-[var(--portal-line)] px-3 py-2.5 text-sm font-medium hover:bg-[var(--portal-soft)]"
+          >
+            {canEdit ? "Cancel" : "Close"}
+          </button>
+          {canEdit ? (
+            <button
+              type="button"
+              onClick={save}
+              className="flex-1 rounded-md bg-[var(--portal-accent)] px-3 py-2.5 text-sm font-medium text-white hover:bg-[var(--portal-accent-hover)]"
+            >
+              {isNew ? "Add project" : "Save changes"}
+            </button>
+          ) : null}
+        </div>
+      </aside>
+    </div>
+  );
+};
+
+const Field = ({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) => (
+  <label className="block space-y-1.5">
+    <span className="text-xs font-medium text-[var(--portal-muted)]">
+      {label}
+    </span>
+    {children}
+  </label>
+);
