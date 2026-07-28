@@ -34,7 +34,7 @@ const STORAGE_KEY = "depw-sidebar-expanded";
 export const AppShell = ({ children, active, badge }: AppShellProps) => {
   const [expanded, setExpanded] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { role, setRole, isPreview } = useAppRole();
+  const { role, setRole, isPreview, canEdit } = useAppRole();
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -54,7 +54,9 @@ export const AppShell = ({ children, active, badge }: AppShellProps) => {
 
   const NavLinks = ({ mobile = false }: { mobile?: boolean }) => (
     <nav className={cn("flex flex-1 flex-col gap-1", mobile ? "p-3" : "px-2 py-3")}>
-      {nav.map((item) => {
+      {nav
+        .filter((item) => item.key !== "access" || canEdit)
+        .map((item) => {
         const Icon = item.icon;
         const isActive = active === item.key;
         return (
