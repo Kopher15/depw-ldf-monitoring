@@ -30,6 +30,14 @@ export default async function RootLayout({
   const preview = !isAuthConfigured();
   const session = preview ? null : await auth();
   const initialRole = (session?.user?.role as AppRole | undefined) ?? "secretary";
+  const shellUser = session?.user
+    ? {
+        name: session.user.name ?? null,
+        email: session.user.email ?? null,
+      }
+    : preview
+      ? { name: "Preview User", email: "preview@local" }
+      : null;
 
   return (
     <html
@@ -37,7 +45,11 @@ export default async function RootLayout({
       className={`${sourceSans.variable} ${sourceSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
-        <Providers isPreview={preview} initialRole={initialRole}>
+        <Providers
+          isPreview={preview}
+          initialRole={initialRole}
+          shellUser={shellUser}
+        >
           {children}
         </Providers>
       </body>

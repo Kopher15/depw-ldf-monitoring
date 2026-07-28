@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
-  Bell,
   ClipboardList,
   LayoutDashboard,
   Menu,
@@ -13,6 +12,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAppRole, type AppRole } from "@/components/role-context";
+import { UserMenu } from "@/components/user-menu";
 
 const nav = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, key: "dashboard" },
@@ -135,19 +135,7 @@ export const AppShell = ({ children, active, badge }: AppShellProps) => {
               {role === "secretary" ? "Editor" : "Viewer"}
             </span>
           )}
-          <button
-            type="button"
-            className="rounded-full p-2 text-[var(--portal-muted)] hover:bg-[var(--portal-soft)]"
-            aria-label="Notifications"
-          >
-            <Bell className="size-4" />
-          </button>
-          <div
-            className="flex size-8 items-center justify-center rounded-full bg-[var(--portal-soft)] text-xs font-semibold text-[var(--portal-muted)]"
-            title={role === "secretary" ? "Editor" : "Viewer"}
-          >
-            {role === "secretary" ? "E" : "V"}
-          </div>
+          <UserMenu />
         </div>
       </header>
 
