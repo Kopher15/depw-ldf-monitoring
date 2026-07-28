@@ -1,7 +1,21 @@
 "use client";
 
-import { RoleProvider } from "@/components/role-context";
+import { RoleProvider, type AppRole } from "@/components/role-context";
 
-export const Providers = ({ children }: { children: React.ReactNode }) => {
-  return <RoleProvider isPreview>{children}</RoleProvider>;
+type ProvidersProps = {
+  children: React.ReactNode;
+  isPreview?: boolean;
+  initialRole?: AppRole;
+};
+
+export const Providers = ({
+  children,
+  isPreview = true,
+  initialRole,
+}: ProvidersProps) => {
+  return (
+    <RoleProvider isPreview={isPreview} initialRole={initialRole}>
+      {children}
+    </RoleProvider>
+  );
 };

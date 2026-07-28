@@ -1,7 +1,10 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import { authConfig } from "@/auth.config";
-import { isBootstrapSecretaryEmail } from "@/lib/auth/bootstrap";
+import {
+  getBootstrapRole,
+  isBootstrapSecretaryEmail,
+} from "@/lib/auth/bootstrap";
 import {
   ensureSecretaryAllowlist,
   findActiveAllowlistByEmail,
@@ -31,28 +34,35 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       const email = user.email?.trim().toLowerCase();
       if (!email) return "/signin?error=AccessDenied";
 
-      const bootstrap = isBootstrapSecretaryEmail(email);
+      const bootstrapRole = getBootstrapRole(email);
 
       if (isDatabaseConfigured()) {
-        if (bootstrap) {
+        if (isBootstrapSecretaryEmail(email)) {
           await ensureSecretaryAllowlist(email);
         }
         const entry = await findActiveAllowlistByEmail(email);
+        if (!entry && !bootstrapRole) return "/signin?error=AccessDenied";
+        if (!entry && bootstrapRole === "division_head") {
+          // Viewer bootstrap is env-only until Access CRUD persists to Neon.
+          await syncAllowlistDisplayName(email, user.name);
+          return true;
+        }
         if (!entry) return "/signin?error=AccessDenied";
         await syncAllowlistDisplayName(email, user.name);
         return true;
       }
 
-      // No DB yet: only bootstrap secretaries may sign in.
-      if (bootstrap) return true;
+      // No DB yet: bootstrap secretaries and viewers may sign in.
+      if (bootstrapRole) return true;
       return "/signin?error=AccessDenied";
     },
     async jwt({ token, user }) {
       if (!user?.email) return token;
       const email = user.email.trim().toLowerCase();
 
-      if (isBootstrapSecretaryEmail(email)) {
-        token.role = "secretary";
+      const bootstrapRole = getBootstrapRole(email);
+      if (bootstrapRole) {
+        token.role = bootstrapRole;
       }
 
       if (isDatabaseConfigured()) {

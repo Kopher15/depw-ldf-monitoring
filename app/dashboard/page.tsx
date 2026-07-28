@@ -81,17 +81,25 @@ export default async function DashboardPage() {
           <p className="mb-3 text-xs text-[var(--portal-muted)]">
             Turnaround time stays blank until live timestamps exist.
           </p>
-          <div className="overflow-auto rounded-xl border border-[var(--portal-line)]">
-            <table className="w-full min-w-[520px] text-left text-sm">
+          <div className="w-full max-w-xl overflow-auto rounded-xl border border-[var(--portal-line)]">
+            <table className="w-full table-fixed text-left text-sm">
+              <colgroup>
+                <col className="w-[42%]" />
+                <col className="w-[16%]" />
+                <col className="w-[22%]" />
+                <col className="w-[20%]" />
+              </colgroup>
               <thead className="bg-[var(--portal-soft)] text-xs text-[var(--portal-muted)] uppercase">
                 <tr>
-                  <th className="px-4 py-3 font-semibold">Personnel</th>
-                  <th className="px-4 py-3 font-semibold">Assigned</th>
-                  <th className="px-4 py-3 font-semibold">
-                    Completed (Plans &amp; POWE)
+                  <th className="px-3 py-2.5 font-semibold">Personnel</th>
+                  <th className="px-2 py-2.5 text-right font-semibold">
+                    Assigned
                   </th>
-                  <th className="px-4 py-3 font-semibold">
-                    Turnaround Time (Days)
+                  <th className="px-2 py-2.5 text-right font-semibold">
+                    Completed
+                  </th>
+                  <th className="px-2 py-2.5 text-right font-semibold">
+                    TAT (Days)
                   </th>
                 </tr>
               </thead>
@@ -101,10 +109,18 @@ export default async function DashboardPage() {
                     key={m.id}
                     className="border-t border-[var(--portal-line)] hover:bg-[var(--portal-row-hover)]"
                   >
-                    <td className="px-4 py-3 font-medium">{m.displayName}</td>
-                    <td className="px-4 py-3">{m.assigned}</td>
-                    <td className="px-4 py-3">{m.completed}</td>
-                    <td className="px-4 py-3 text-[var(--portal-muted)]">—</td>
+                    <td className="truncate px-3 py-2.5 font-medium">
+                      {m.displayName}
+                    </td>
+                    <td className="px-2 py-2.5 text-right tabular-nums">
+                      {m.assigned}
+                    </td>
+                    <td className="px-2 py-2.5 text-right tabular-nums">
+                      {m.completed}
+                    </td>
+                    <td className="px-2 py-2.5 text-right text-[var(--portal-muted)]">
+                      —
+                    </td>
                   </tr>
                 ))}
               </tbody>

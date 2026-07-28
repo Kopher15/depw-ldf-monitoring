@@ -23,6 +23,10 @@ Add these for Production AND Preview:
     kophersalada@gmail.com
     (comma-separated if you add more later)
 
+  BOOTSTRAP_VIEWER_EMAILS
+    zafraamethyst9@gmail.com,jyermac1@gmail.com
+    (comma-separated viewer Gmails)
+
 Optional (recommended once ready):
 
   AUTH_URL
