@@ -1,4 +1,4 @@
-export type SectionCode = "horizontal" | "vertical";
+export type SectionCode = "horizontal" | "vertical" | "other";
 
 export type ProcessStepDef = {
   code: string;
@@ -151,6 +151,13 @@ export const ABC_DONE_CODE = "abc_done";
 export const SECTION_PREFIX: Record<SectionCode, string> = {
   horizontal: "HOR",
   vertical: "VER",
+  other: "OTH",
+};
+
+export const SECTION_LABELS: Record<SectionCode, string> = {
+  horizontal: "Horizontal",
+  vertical: "Vertical",
+  other: "Other structures",
 };
 
 export const labelToStepCode = new Map(

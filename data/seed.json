@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-07-28T14:47:44",
-  "source": "yLDF 2023-2026 (1).xlsx — june 22 (prevailing); publicIds retained from prior seed where matched",
+  "generatedAt": "2026-07-28T15:00:08",
+  "source": "yLDF 2023-2026 (1).xlsx — june 22 (prevailing); sections: HOR/VER/OTH; publicIds retained for matched HOR/VER",
   "processSteps": [
     {
       "id": "b40261e7-9bc1-44a7-8851-97159537b6e2",
@@ -358,7 +358,227 @@
   ],
   "projects": [
     {
-      "id": "fecb74e0-2898-437b-af85-8425f0400f69",
+      "id": "322dda5c-cd2f-4952-b331-d35c14bcf9d1",
+      "publicId": "OTH-20-01",
+      "itemNo": null,
+      "ldfYear": 2020,
+      "section": "other",
+      "name": "Road Concreting",
+      "location": "San Jose",
+      "approvedBudget": 2613360.24,
+      "poweAmount": null,
+      "accountCode": null,
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2020-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2020-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "a23d6edc-b1d3-426d-bbcb-383f1ec98f50",
+      "publicId": "OTH-21-01",
+      "itemNo": null,
+      "ldfYear": 2021,
+      "section": "other",
+      "name": "Rehabilitation of Multi-purpose bldg.",
+      "location": "Basak Pardo",
+      "approvedBudget": 5993524.01,
+      "poweAmount": null,
+      "accountCode": null,
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2021-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2021-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "14fdee01-1186-4192-9067-c53d4f934426",
+      "publicId": "OTH-22-01",
+      "itemNo": null,
+      "ldfYear": 2022,
+      "section": "other",
+      "name": "Implementation of Flood and Erosion Control",
+      "location": "Day-as",
+      "approvedBudget": 13220223.0,
+      "poweAmount": null,
+      "accountCode": null,
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "Not started",
+      "createdAt": "2022-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "94dad493-ef12-4067-8c68-4e9f9731e7b0",
       "publicId": "VER-22-01",
       "itemNo": null,
       "ldfYear": 2022,
@@ -457,7 +677,7 @@
       ]
     },
     {
-      "id": "8bdfc18a-f131-4c69-8d3f-ec10edab28d3",
+      "id": "ba6cde1c-9b16-49be-baf4-b83e1f2414cf",
       "publicId": "HOR-23-01",
       "itemNo": null,
       "ldfYear": 2023,
@@ -484,7 +704,7 @@
       ]
     },
     {
-      "id": "d9d7f883-8a47-4bc3-8a2c-0f9f0e5c4c71",
+      "id": "20b4445c-905e-4e10-b5de-58b3f795809b",
       "publicId": "HOR-23-02",
       "itemNo": null,
       "ldfYear": 2023,
@@ -583,7 +803,7 @@
       ]
     },
     {
-      "id": "53e9fc5c-8a89-4341-b660-cdc3ba45c490",
+      "id": "1e28979c-73f8-4cd2-91cf-4f5219bc3e24",
       "publicId": "HOR-23-03",
       "itemNo": null,
       "ldfYear": 2023,
@@ -610,7 +830,7 @@
       ]
     },
     {
-      "id": "1bd35ae4-6bf7-4012-aeaa-54335b11da5f",
+      "id": "2d0ae6ed-327c-4863-82dc-d453d5cd228a",
       "publicId": "HOR-23-04",
       "itemNo": null,
       "ldfYear": 2023,
@@ -637,7 +857,7 @@
       ]
     },
     {
-      "id": "7a0a67ed-a12c-4171-8e42-55566be66acc",
+      "id": "c5456c32-853e-4757-9154-a9f1d951b7e8",
       "publicId": "HOR-23-05",
       "itemNo": null,
       "ldfYear": 2023,
@@ -664,7 +884,7 @@
       ]
     },
     {
-      "id": "a8678229-5f64-419d-8bf8-f0130af845dc",
+      "id": "dabcd2e2-ca6c-4cd5-85c4-e2953531ef09",
       "publicId": "HOR-23-06",
       "itemNo": null,
       "ldfYear": 2023,
@@ -691,7 +911,7 @@
       ]
     },
     {
-      "id": "501a5d09-a2a8-4810-8662-5913ba1b664b",
+      "id": "c178dc3a-0fe4-4688-8f94-73659fbfc33d",
       "publicId": "HOR-23-07",
       "itemNo": null,
       "ldfYear": 2023,
@@ -718,7 +938,7 @@
       ]
     },
     {
-      "id": "3ac43781-44ce-4b5b-b37b-7f7d8115f71a",
+      "id": "36b53dd0-f444-441a-90cb-710d077db7da",
       "publicId": "HOR-23-08",
       "itemNo": null,
       "ldfYear": 2023,
@@ -817,7 +1037,7 @@
       ]
     },
     {
-      "id": "9b217f73-3781-4d5c-878e-f5fc51cd4121",
+      "id": "52e9e53a-b0e4-4863-8b26-314bcdbf0347",
       "publicId": "HOR-23-09",
       "itemNo": null,
       "ldfYear": 2023,
@@ -844,7 +1064,7 @@
       ]
     },
     {
-      "id": "f1aaefc5-aab1-46fd-ab7b-c49c53031693",
+      "id": "95343b47-c91e-448d-8dee-46d7eb82aaf4",
       "publicId": "HOR-23-10",
       "itemNo": null,
       "ldfYear": 2023,
@@ -871,7 +1091,7 @@
       ]
     },
     {
-      "id": "64dbc8d8-d201-4427-b26b-75021f184ed8",
+      "id": "9fddf8dd-fbd6-4af7-82c8-ba0af923a20a",
       "publicId": "HOR-23-11",
       "itemNo": null,
       "ldfYear": 2023,
@@ -898,7 +1118,7 @@
       ]
     },
     {
-      "id": "380bfef5-e4d9-4be1-a070-7308ca041bbd",
+      "id": "13916103-05ac-4bcd-a25f-6cb1a1ec3346",
       "publicId": "HOR-23-12",
       "itemNo": null,
       "ldfYear": 2023,
@@ -925,7 +1145,7 @@
       ]
     },
     {
-      "id": "c0450d67-0e7a-4e2f-bff4-20937611f466",
+      "id": "5a7f61e3-3f87-4246-ab34-0e7541e06a40",
       "publicId": "HOR-23-13",
       "itemNo": null,
       "ldfYear": 2023,
@@ -1024,7 +1244,7 @@
       ]
     },
     {
-      "id": "b6709135-3055-4c24-a4c8-395cdafd29e2",
+      "id": "3903c898-044f-48ee-8c6b-bd5ce3cadbe1",
       "publicId": "HOR-23-14",
       "itemNo": null,
       "ldfYear": 2023,
@@ -1051,7 +1271,7 @@
       ]
     },
     {
-      "id": "8365f751-0b6b-4d09-ac45-0e2d9869f5c8",
+      "id": "a11020ca-7b66-4a3b-96f3-62b5aa85d755",
       "publicId": "HOR-23-15",
       "itemNo": null,
       "ldfYear": 2023,
@@ -1150,7 +1370,7 @@
       ]
     },
     {
-      "id": "f90befbe-37b1-4061-be1b-30accc3ba0f2",
+      "id": "0014cb7b-68e4-41e3-8ee0-18779c2d598d",
       "publicId": "HOR-23-16",
       "itemNo": null,
       "ldfYear": 2023,
@@ -1177,7 +1397,7 @@
       ]
     },
     {
-      "id": "bb72852d-86b2-4d3f-ab2c-0bc9ca78a508",
+      "id": "069dafaa-4c6f-4d22-9ef0-8715e13c0b4f",
       "publicId": "HOR-23-17",
       "itemNo": null,
       "ldfYear": 2023,
@@ -1276,7 +1496,7 @@
       ]
     },
     {
-      "id": "e6c03e7b-85f0-42c6-bcdb-87c501353e3c",
+      "id": "1c984fa8-1e45-481a-8ea9-61533c4bd880",
       "publicId": "HOR-23-18",
       "itemNo": null,
       "ldfYear": 2023,
@@ -1375,7 +1595,7 @@
       ]
     },
     {
-      "id": "436ea9e7-46e8-4c4b-935c-ccbde017f1c1",
+      "id": "7da1a6fc-b1b7-41f4-b1d3-6d524402fe1e",
       "publicId": "HOR-23-19",
       "itemNo": null,
       "ldfYear": 2023,
@@ -1474,7 +1694,7 @@
       ]
     },
     {
-      "id": "8ec71ebe-94ae-4920-9bfa-c735a8f85947",
+      "id": "d75bd647-af07-49e6-bb19-74bb3cf0b8be",
       "publicId": "HOR-23-20",
       "itemNo": null,
       "ldfYear": 2023,
@@ -1501,7 +1721,7 @@
       ]
     },
     {
-      "id": "63348f1b-73fe-4100-8771-df9fe301f949",
+      "id": "f8933b2d-70a6-4ee4-b004-165789bbb08d",
       "publicId": "HOR-23-21",
       "itemNo": null,
       "ldfYear": 2023,
@@ -1600,7 +1820,781 @@
       ]
     },
     {
-      "id": "443dbf65-adaa-4d1d-9653-5fbd285bf659",
+      "id": "8e4b76cb-6c12-4498-85c0-27719391610e",
+      "publicId": "OTH-23-01",
+      "itemNo": null,
+      "ldfYear": 2023,
+      "section": "other",
+      "name": "Completion of Road Concreting with Drainage System at Brgy. Interior Roads, Brgy. Hipodromo",
+      "location": null,
+      "approvedBudget": null,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-187",
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2023-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2023-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "3242dc2d-2aa5-49cb-94c8-1c7af94693b4",
+      "publicId": "OTH-23-02",
+      "itemNo": null,
+      "ldfYear": 2023,
+      "section": "other",
+      "name": "Concreting with Drainage System and Sidewalk at Kamuning and Orchid Streets, Capitol Site",
+      "location": "Capitol Site",
+      "approvedBudget": 14250000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-113",
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "For Inspection",
+      "createdAt": "2023-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2023-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "43628990-2618-4189-b405-833d7b1d3820",
+      "publicId": "OTH-23-03",
+      "itemNo": null,
+      "ldfYear": 2023,
+      "section": "other",
+      "name": "Construction of Concrete Water Tank with Fence @ Brgy. Mabini",
+      "location": "Mabini",
+      "approvedBudget": 500000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-040-34",
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": "Sector (ENVI) - will follow up the update of the documents",
+      "excelStatus": "For Inspection",
+      "createdAt": "2023-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2023-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "77acd23b-66f9-423a-a9b2-52a7ce4e7317",
+      "publicId": "OTH-23-04",
+      "itemNo": null,
+      "ldfYear": 2023,
+      "section": "other",
+      "name": "Construction of Two-Storey Farmers' Multipurpose Building/Livelihood Center with Access Road (CREMDEC)",
+      "location": null,
+      "approvedBudget": 8271300.0,
+      "poweAmount": null,
+      "accountCode": "5-07-04-010-93",
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2023-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2023-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "31c1a8cf-dce3-4933-8851-3879abb0cc5d",
+      "publicId": "OTH-23-05",
+      "itemNo": null,
+      "ldfYear": 2023,
+      "section": "other",
+      "name": "Construction of the Water Impounding System at Taptap (CREMDEC)",
+      "location": "Taptap",
+      "approvedBudget": 5940000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-040-35",
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2023-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2023-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "35a63825-8cce-4f62-9a04-d891c189457f",
+      "publicId": "OTH-23-06",
+      "itemNo": null,
+      "ldfYear": 2023,
+      "section": "other",
+      "name": "Elevated Road with Drainage Line Canal at Sitio Soquite and Sitio Bukog, Brgy. T.",
+      "location": "T.",
+      "approvedBudget": 8000000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-020-114",
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": "REVISED POWE",
+      "excelStatus": "For Inspection",
+      "createdAt": "2023-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2023-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "e35f7590-e51d-459d-858b-d0d3d565fcb5",
+      "publicId": "OTH-23-07",
+      "itemNo": null,
+      "ldfYear": 2023,
+      "section": "other",
+      "name": "Installation of Solar Energy System as Alternative Source of Power, Barangay T.",
+      "location": "T.",
+      "approvedBudget": 2000000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-30",
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2023-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2023-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "a58240bc-50a2-4dac-ace0-f2c331b3b02d",
+      "publicId": "OTH-23-08",
+      "itemNo": null,
+      "ldfYear": 2023,
+      "section": "other",
+      "name": "Installation of Solar Panel as Alternative Source of Power, Brgy. San Roque",
+      "location": "San Roque",
+      "approvedBudget": 10000000.0,
+      "poweAmount": 2036667.0,
+      "accountCode": "5-07-03-990-29",
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": "FOLLOWUP PPMP AND ABC",
+      "excelStatus": "ABC Done",
+      "createdAt": "2023-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2023-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "c07392b5-2ce4-4f47-9302-3388d46976ef",
+      "publicId": "OTH-23-09",
+      "itemNo": null,
+      "ldfYear": 2023,
+      "section": "other",
+      "name": "Road Concreting with Drainage System at Sitio Maharlika, Brgy. Sambag 2",
+      "location": "Sambag 2",
+      "approvedBudget": null,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-186",
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2023-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2023-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "3ab2437c-f2f6-4960-ab78-e98efa2432c5",
+      "publicId": "OTH-23-10",
+      "itemNo": null,
+      "ldfYear": 2023,
+      "section": "other",
+      "name": "Solar Energy Electrification of School Building, Brgy. Lorega San Miguel",
+      "location": "Lorega San Miguel",
+      "approvedBudget": 3000000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-25",
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2023-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2023-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "159db4af-6940-4de5-ac7a-bfffa392c73d",
       "publicId": "VER-23-01",
       "itemNo": null,
       "ldfYear": 2023,
@@ -2652,33 +3646,6 @@
       ]
     },
     {
-      "id": "e06622ea-81d3-428e-aaad-a59f4ea0e399",
-      "publicId": "HOR-24-18",
-      "itemNo": 26,
-      "ldfYear": 2024,
-      "section": "horizontal",
-      "name": "Installation of Road Railings from Sitio Tupas (Boundary), Sitio Udlom (Falls Area), to Sitio Proper (Boundary), Brgy. Taptap",
-      "location": "Taptap",
-      "approvedBudget": 5000000.0,
-      "poweAmount": null,
-      "accountCode": "5-07-03-990-61",
-      "legacyProjectCode": "(pending)",
-      "powePreparerId": null,
-      "plansPreparerId": null,
-      "powePreparerName": null,
-      "plansPreparerName": null,
-      "holdReason": null,
-      "remarks": null,
-      "excelStatus": "For Inspection",
-      "createdAt": "2024-01-15T00:00:00",
-      "completions": [
-        {
-          "stepCode": "for_inspection",
-          "completedAt": "2024-01-01T00:00:00"
-        }
-      ]
-    },
-    {
       "id": "942dfe7e-6abf-474c-838d-4796be91024b",
       "publicId": "HOR-24-19",
       "itemNo": 27,
@@ -3309,7 +4276,7 @@
       ]
     },
     {
-      "id": "2d8e43f9-c599-4d66-9495-7aecd686fa3d",
+      "id": "e54ad8d0-c983-4c7c-93f0-d2b74eaf2852",
       "publicId": "HOR-24-33",
       "itemNo": null,
       "ldfYear": 2024,
@@ -3336,7 +4303,7 @@
       ]
     },
     {
-      "id": "9d551595-a5ff-4492-b9b9-1738d300d52f",
+      "id": "b698ba33-3ed4-4c35-99da-8316837f96cc",
       "publicId": "HOR-24-34",
       "itemNo": null,
       "ldfYear": 2024,
@@ -3363,7 +4330,7 @@
       ]
     },
     {
-      "id": "5dd82e11-9ec6-4652-bee7-a2a08fcfaf22",
+      "id": "20597a9d-2c72-4429-9025-6a808e08ffbb",
       "publicId": "HOR-24-35",
       "itemNo": null,
       "ldfYear": 2024,
@@ -3462,7 +4429,7 @@
       ]
     },
     {
-      "id": "3fb12ed1-252d-4f5c-9e21-b12f652683ec",
+      "id": "7e5104b1-06c5-4e2d-8a78-bc6c0924d33a",
       "publicId": "HOR-24-36",
       "itemNo": null,
       "ldfYear": 2024,
@@ -3489,7 +4456,7 @@
       ]
     },
     {
-      "id": "6004e40d-8238-4912-89cd-e7be06c8aa06",
+      "id": "38999a64-8b3c-4a16-8259-0df3d2972a2a",
       "publicId": "HOR-24-37",
       "itemNo": null,
       "ldfYear": 2024,
@@ -3588,7 +4555,7 @@
       ]
     },
     {
-      "id": "7d776e85-cf95-42f6-b323-786a4ae93465",
+      "id": "ea4f4398-2e3b-4254-9c1e-0744e78d1155",
       "publicId": "HOR-24-38",
       "itemNo": null,
       "ldfYear": 2024,
@@ -3627,7 +4594,7 @@
       ]
     },
     {
-      "id": "991e45db-8ec4-45ff-8889-2a913691f35e",
+      "id": "61c1ae88-9156-4111-a953-73d62f46d474",
       "publicId": "HOR-24-39",
       "itemNo": null,
       "ldfYear": 2024,
@@ -3726,7 +4693,7 @@
       ]
     },
     {
-      "id": "b8799013-810a-427a-a0d0-ffadc7049464",
+      "id": "cf9a0bcb-dfac-406a-b02e-c6e55a82156f",
       "publicId": "HOR-24-40",
       "itemNo": null,
       "ldfYear": 2024,
@@ -3753,7 +4720,7 @@
       ]
     },
     {
-      "id": "2f782ced-4489-4259-98e8-861a46483519",
+      "id": "0aa767c0-fa04-44b8-b946-4544cb5b2ac0",
       "publicId": "HOR-24-41",
       "itemNo": null,
       "ldfYear": 2024,
@@ -3886,6 +4853,242 @@
         },
         {
           "stepCode": "abc_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "209c492a-82c1-4531-8942-425bbb865425",
+      "publicId": "OTH-24-01",
+      "itemNo": 7,
+      "ldfYear": 2024,
+      "section": "other",
+      "name": "Purchase and Installation of Solar Panels with Accessories for Barangay Hall Gym and Day Care Center, Brgy. Mabini",
+      "location": "Mabini",
+      "approvedBudget": 5000000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-60",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "co_other_office",
+      "remarks": null,
+      "excelStatus": "C/O Other Office",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "e06622ea-81d3-428e-aaad-a59f4ea0e399",
+      "publicId": "OTH-24-02",
+      "itemNo": 26,
+      "ldfYear": 2024,
+      "section": "other",
+      "name": "Installation of Road Railings from Sitio Tupas (Boundary), Sitio Udlom (Falls Area), to Sitio Proper (Boundary), Brgy. Taptap",
+      "location": "Taptap",
+      "approvedBudget": 5000000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-61",
+      "legacyProjectCode": "(pending)",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "For Inspection",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "acd4bc14-568c-4aee-8732-05d8ee548e97",
+      "publicId": "OTH-24-03",
+      "itemNo": 8,
+      "ldfYear": 2024,
+      "section": "other",
+      "name": "Massive Introduction and Installation of Greenhouses with Drip Irrigation System",
+      "location": null,
+      "approvedBudget": 21243224.32,
+      "poweAmount": null,
+      "accountCode": "5-07-04-990-20",
+      "legacyProjectCode": "— Not in mother file",
+      "powePreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
+      "plansPreparerId": "2123edf9-4728-43e6-aeb5-6f3fe93322a5",
+      "powePreparerName": "Engr. Jem",
+      "plansPreparerName": "Janix",
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "Not started",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "92221d99-e15e-4714-9bf6-16f267c035ea",
+      "publicId": "OTH-24-04",
+      "itemNo": null,
+      "ldfYear": 2024,
+      "section": "other",
+      "name": "Completion of the 2nd and 3rd Floors of the City Hall sa Bukid Building/Center for Local Governance including the Renovation 1st Floor Comfort Rooms, CREMDEC",
+      "location": null,
+      "approvedBudget": 13704357.0,
+      "poweAmount": null,
+      "accountCode": null,
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "For Inspection",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "3c1aa57c-1ac3-4fe7-bf2d-1d4b2504674a",
+      "publicId": "OTH-24-05",
+      "itemNo": null,
+      "ldfYear": 2024,
+      "section": "other",
+      "name": "Construction of Perimeter Fence of the 9.2 HA CREMDEC (Bio-Fence)",
+      "location": "Taptap",
+      "approvedBudget": 9078678.0,
+      "poweAmount": null,
+      "accountCode": null,
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2024-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "358480d9-ee87-4586-91e1-b855d1d1dbd7",
+      "publicId": "OTH-24-06",
+      "itemNo": null,
+      "ldfYear": 2024,
+      "section": "other",
+      "name": "Renovation of Zapatera Health Center",
+      "location": "Zapatera",
+      "approvedBudget": 2000000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-04-030-20",
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": "Want to clarify if, ongoing making of POWE or for POWE",
+      "excelStatus": "Plans & POWE Done",
+      "createdAt": "2024-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         }
       ]
@@ -4068,52 +5271,8 @@
       ]
     },
     {
-      "id": "209c492a-82c1-4531-8942-425bbb865425",
+      "id": "5e5064bb-8a2d-40fa-b348-c3fd933c103c",
       "publicId": "VER-24-07",
-      "itemNo": 7,
-      "ldfYear": 2024,
-      "section": "vertical",
-      "name": "Purchase and Installation of Solar Panels with Accessories for Barangay Hall Gym and Day Care Center, Brgy. Mabini",
-      "location": "Mabini",
-      "approvedBudget": 5000000.0,
-      "poweAmount": null,
-      "accountCode": "5-07-03-990-60",
-      "legacyProjectCode": "(pending)",
-      "powePreparerId": null,
-      "plansPreparerId": null,
-      "powePreparerName": null,
-      "plansPreparerName": null,
-      "holdReason": "co_other_office",
-      "remarks": null,
-      "excelStatus": "C/O Other Office",
-      "createdAt": "2024-01-15T00:00:00",
-      "completions": []
-    },
-    {
-      "id": "acd4bc14-568c-4aee-8732-05d8ee548e97",
-      "publicId": "VER-24-08",
-      "itemNo": 8,
-      "ldfYear": 2024,
-      "section": "vertical",
-      "name": "Massive Introduction and Installation of Greenhouses with Drip Irrigation System",
-      "location": null,
-      "approvedBudget": 21243224.32,
-      "poweAmount": null,
-      "accountCode": "5-07-04-990-20",
-      "legacyProjectCode": "— Not in mother file",
-      "powePreparerId": "0a338023-508e-42f0-8234-e63bbc160638",
-      "plansPreparerId": "2123edf9-4728-43e6-aeb5-6f3fe93322a5",
-      "powePreparerName": "Engr. Jem",
-      "plansPreparerName": "Janix",
-      "holdReason": null,
-      "remarks": null,
-      "excelStatus": "Not started",
-      "createdAt": "2024-01-15T00:00:00",
-      "completions": []
-    },
-    {
-      "id": "1fd25560-c978-446d-a6a9-6173d439db5c",
-      "publicId": "VER-24-09",
       "itemNo": null,
       "ldfYear": 2024,
       "section": "vertical",
@@ -4151,8 +5310,8 @@
       ]
     },
     {
-      "id": "a2629b2f-f8ab-4e36-bdd6-162094dcbdac",
-      "publicId": "VER-24-10",
+      "id": "61185608-ab98-44cc-9733-5bbc25270b21",
+      "publicId": "VER-24-08",
       "itemNo": null,
       "ldfYear": 2024,
       "section": "vertical",
@@ -4190,8 +5349,8 @@
       ]
     },
     {
-      "id": "01623f60-757d-4816-bd94-6b155c522b02",
-      "publicId": "VER-24-11",
+      "id": "b2042a50-13ba-4959-9033-5447d667cea6",
+      "publicId": "VER-24-09",
       "itemNo": null,
       "ldfYear": 2024,
       "section": "vertical",
@@ -4217,8 +5376,8 @@
       ]
     },
     {
-      "id": "28f04909-6d07-4c8d-8e54-8ee8f9205eae",
-      "publicId": "VER-24-12",
+      "id": "bd8b81d5-05bb-42c5-bb39-513113c7b631",
+      "publicId": "VER-24-10",
       "itemNo": null,
       "ldfYear": 2024,
       "section": "vertical",
@@ -4256,8 +5415,8 @@
       ]
     },
     {
-      "id": "05ee9e33-88e8-4aa8-88bd-502452f97e52",
-      "publicId": "VER-24-13",
+      "id": "5ac2f725-f358-422f-a1db-bb011325f4af",
+      "publicId": "VER-24-11",
       "itemNo": null,
       "ldfYear": 2024,
       "section": "vertical",
@@ -4295,8 +5454,8 @@
       ]
     },
     {
-      "id": "555b48ee-39d7-402a-9a38-a15eae686388",
-      "publicId": "VER-24-14",
+      "id": "e6588d57-ce9b-489a-a761-60bf1fb3c1ec",
+      "publicId": "VER-24-12",
       "itemNo": null,
       "ldfYear": 2024,
       "section": "vertical",
@@ -4334,8 +5493,8 @@
       ]
     },
     {
-      "id": "a98e3a44-133e-4d23-a3be-f9332b93671e",
-      "publicId": "VER-24-15",
+      "id": "ee0d5b6b-f588-4603-8cec-b36ebc033b37",
+      "publicId": "VER-24-13",
       "itemNo": null,
       "ldfYear": 2024,
       "section": "vertical",
@@ -4747,105 +5906,6 @@
       ]
     },
     {
-      "id": "420cf669-83b7-43b7-89ca-00c644229087",
-      "publicId": "HOR-25-07",
-      "itemNo": 7,
-      "ldfYear": 2025,
-      "section": "horizontal",
-      "name": "Road Concreting at La Guardia, Brgy. Apas",
-      "location": "Apas",
-      "approvedBudget": 20000000.0,
-      "poweAmount": null,
-      "accountCode": "5-07-03-010-200",
-      "legacyProjectCode": "L25-NR-1",
-      "powePreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
-      "plansPreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
-      "powePreparerName": "Engr. Raoul",
-      "plansPreparerName": "Engr. Raoul",
-      "holdReason": null,
-      "remarks": null,
-      "excelStatus": "ABC Done",
-      "createdAt": "2025-01-15T00:00:00",
-      "completions": [
-        {
-          "stepCode": "for_inspection",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "survey_ongoing",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "plans_powe_ongoing",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "plans_powe_done",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "plans_powe_mayor",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "caa_processing",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "caa_cbo",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "caf_processing",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "caf_cto",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "caa_caf_enabling",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "ppmp_processing",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "ppmp_cbo",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "ppmp_gilfer",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "abc_processing",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "abc_cpdo",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "abc_cbo",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "abc_cto",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "abc_mayor",
-          "completedAt": "2025-01-01T00:00:00"
-        },
-        {
-          "stepCode": "abc_done",
-          "completedAt": "2025-01-01T00:00:00"
-        }
-      ]
-    },
-    {
       "id": "f55aa698-a7b5-4cbf-8239-c8188ff7a58b",
       "publicId": "HOR-25-08",
       "itemNo": 8,
@@ -5232,7 +6292,7 @@
       ]
     },
     {
-      "id": "c01bd02d-4881-4d25-a35c-1dc18a765b44",
+      "id": "625a589b-e9d0-463d-98c3-e553d4643325",
       "publicId": "HOR-25-14",
       "itemNo": null,
       "ldfYear": 2025,
@@ -5259,7 +6319,7 @@
       ]
     },
     {
-      "id": "cc79a1bf-5773-46d9-a803-d3f1e764e25a",
+      "id": "556ce131-8849-4242-9609-5e79f07756c2",
       "publicId": "HOR-25-15",
       "itemNo": null,
       "ldfYear": 2025,
@@ -5281,7 +6341,7 @@
       "completions": []
     },
     {
-      "id": "64eebc15-f176-4eec-861f-9b9495ddbbb0",
+      "id": "1b46b7db-f609-4f84-a17b-7906bd990a4d",
       "publicId": "HOR-25-16",
       "itemNo": null,
       "ldfYear": 2025,
@@ -5316,7 +6376,7 @@
       ]
     },
     {
-      "id": "3f3c27bf-d5ee-49e9-bc6d-a9e4033e2278",
+      "id": "5a1a320e-71b2-443a-9029-43cf4ff48765",
       "publicId": "HOR-25-17",
       "itemNo": null,
       "ldfYear": 2025,
@@ -5338,7 +6398,7 @@
       "completions": []
     },
     {
-      "id": "052e475a-2cfa-4506-b278-8bd37b6d407d",
+      "id": "4c91aaf8-253b-420a-a785-88f539412445",
       "publicId": "HOR-25-18",
       "itemNo": null,
       "ldfYear": 2025,
@@ -5365,7 +6425,7 @@
       ]
     },
     {
-      "id": "b95e56ea-c50b-4dd7-a8b5-1aa18b787c31",
+      "id": "b30e1b97-4341-4694-b2ba-3b936ca173a1",
       "publicId": "HOR-25-19",
       "itemNo": null,
       "ldfYear": 2025,
@@ -5387,7 +6447,7 @@
       "completions": []
     },
     {
-      "id": "5ecfe487-8d93-4e5b-b297-5870bfa84406",
+      "id": "09edbd98-933f-4bad-b0d9-4095ec9cf4f7",
       "publicId": "HOR-25-20",
       "itemNo": null,
       "ldfYear": 2025,
@@ -5414,7 +6474,7 @@
       ]
     },
     {
-      "id": "b527767c-d254-4a68-ac3c-5ce306b07f5f",
+      "id": "80a7ec73-3818-49ee-b1a8-8287914f5e07",
       "publicId": "HOR-25-21",
       "itemNo": null,
       "ldfYear": 2025,
@@ -5441,7 +6501,7 @@
       ]
     },
     {
-      "id": "1f6d19b1-2b03-4cf8-bba6-d12e8bc2f5fb",
+      "id": "4d650ef8-8532-4470-bc13-cddce8a5bc6b",
       "publicId": "HOR-25-22",
       "itemNo": null,
       "ldfYear": 2025,
@@ -5480,7 +6540,7 @@
       ]
     },
     {
-      "id": "7693d484-315c-4c17-a703-e32635e22eca",
+      "id": "cb778745-8503-4afa-970e-134733b38058",
       "publicId": "HOR-25-23",
       "itemNo": null,
       "ldfYear": 2025,
@@ -5502,11 +6562,110 @@
       "completions": []
     },
     {
+      "id": "420cf669-83b7-43b7-89ca-00c644229087",
+      "publicId": "OTH-25-01",
+      "itemNo": 7,
+      "ldfYear": 2025,
+      "section": "other",
+      "name": "Road Concreting at La Guardia, Brgy. Apas",
+      "location": "Apas",
+      "approvedBudget": 20000000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-010-200",
+      "legacyProjectCode": "L25-NR-1",
+      "powePreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "plansPreparerId": "cfc6db07-66e0-4fca-9072-9d16fbc7a7d8",
+      "powePreparerName": "Engr. Raoul",
+      "plansPreparerName": "Engr. Raoul",
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
       "id": "5e8173e4-bf7b-478d-a97e-22297b1e39a9",
-      "publicId": "VER-24-05",
+      "publicId": "OTH-25-02",
       "itemNo": 5,
       "ldfYear": 2025,
-      "section": "vertical",
+      "section": "other",
       "name": "Establishment of School Materials Recovery Facility (MRF) with Equipment Components for 10 Pilot Barangays",
       "location": null,
       "approvedBudget": 20000000.0,
@@ -5522,6 +6681,303 @@
       "excelStatus": "Realigned / Cancelled",
       "createdAt": "2024-01-15T00:00:00",
       "completions": []
+    },
+    {
+      "id": "e40b1bca-d044-418c-ad35-72a57251c9d1",
+      "publicId": "OTH-25-03",
+      "itemNo": null,
+      "ldfYear": 2025,
+      "section": "other",
+      "name": "Construction of Slope Protection",
+      "location": "San Jose",
+      "approvedBudget": 1631599.4,
+      "poweAmount": null,
+      "accountCode": null,
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "705d773a-8552-4e9c-82b0-ace72e4d2888",
+      "publicId": "OTH-25-04",
+      "itemNo": null,
+      "ldfYear": 2025,
+      "section": "other",
+      "name": "Improvement of Building",
+      "location": null,
+      "approvedBudget": 1997530.0,
+      "poweAmount": null,
+      "accountCode": null,
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
+    },
+    {
+      "id": "2539ed0c-a3a7-40d6-9ba8-3b7099c8ddb6",
+      "publicId": "OTH-25-05",
+      "itemNo": null,
+      "ldfYear": 2025,
+      "section": "other",
+      "name": "Installation of Elevator",
+      "location": null,
+      "approvedBudget": 6671127.26,
+      "poweAmount": null,
+      "accountCode": null,
+      "legacyProjectCode": null,
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": null,
+      "remarks": null,
+      "excelStatus": "ABC Done",
+      "createdAt": "2025-01-15T00:00:00",
+      "completions": [
+        {
+          "stepCode": "for_inspection",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "survey_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "plans_powe_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caf_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "caa_caf_enabling",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "ppmp_gilfer",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_processing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cpdo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cbo",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_cto",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_mayor",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "abc_done",
+          "completedAt": "2025-01-01T00:00:00"
+        }
+      ]
     },
     {
       "id": "1b67c899-efe8-49da-9d0b-a196946509b9",
@@ -5931,7 +7387,7 @@
       "completions": []
     },
     {
-      "id": "ff499f04-34d4-4910-9241-3c4a114dbdbc",
+      "id": "57e2e1fe-d81a-4b82-bbb2-ddcfd3859639",
       "publicId": "VER-25-16",
       "itemNo": null,
       "ldfYear": 2025,
@@ -5953,7 +7409,7 @@
       "completions": []
     },
     {
-      "id": "28b77657-173d-4f41-9463-b6dbd9780673",
+      "id": "b91150af-a030-48d7-a100-f235bd9df035",
       "publicId": "VER-25-17",
       "itemNo": null,
       "ldfYear": 2025,
@@ -6438,6 +7894,138 @@
       "completions": []
     },
     {
+      "id": "3acaa751-d847-4444-8669-894540b3d1c9",
+      "publicId": "OTH-26-01",
+      "itemNo": null,
+      "ldfYear": 2026,
+      "section": "other",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Carreta",
+      "location": "Carreta",
+      "approvedBudget": 2500000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990- 32",
+      "legacyProjectCode": "L26-NO-6",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "7/8/26 update from CCENRO, for realignment due to no location",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "dbc03601-ee84-4cc5-8ec0-9823949a2085",
+      "publicId": "OTH-26-02",
+      "itemNo": null,
+      "ldfYear": 2026,
+      "section": "other",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Ermita",
+      "location": "Ermita",
+      "approvedBudget": 2500000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-33",
+      "legacyProjectCode": "L26-NO-7",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "CCENRO - for POWE",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "867d867d-6c8a-4b3f-ad57-b5c09b44c0dd",
+      "publicId": "OTH-26-03",
+      "itemNo": null,
+      "ldfYear": 2026,
+      "section": "other",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Mambaling",
+      "location": "Mambaling",
+      "approvedBudget": 2500000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-46",
+      "legacyProjectCode": "L26-NO-11",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "CCENRO - for POWE",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "b6beb687-ce38-4ebe-ae43-4f2f3f6a5af5",
+      "publicId": "OTH-26-04",
+      "itemNo": null,
+      "ldfYear": 2026,
+      "section": "other",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Pasil",
+      "location": "Pasil",
+      "approvedBudget": 2500000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-43",
+      "legacyProjectCode": "L26-NO-8",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "CCENRO - for POWE",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "7cc20d83-017f-45c1-9ae8-204199773811",
+      "publicId": "OTH-26-05",
+      "itemNo": null,
+      "ldfYear": 2026,
+      "section": "other",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Sawang Calero",
+      "location": "Sawang Calero",
+      "approvedBudget": 2500000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-45",
+      "legacyProjectCode": "L26-NO-10",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "CCENRO - for POWE",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
+      "id": "0487e8bf-4424-4035-b2d1-40281ea17b35",
+      "publicId": "OTH-26-06",
+      "itemNo": null,
+      "ldfYear": 2026,
+      "section": "other",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Suba",
+      "location": "Suba",
+      "approvedBudget": 2500000.0,
+      "poweAmount": null,
+      "accountCode": "5-07-03-990-44",
+      "legacyProjectCode": "L26-NO-9",
+      "powePreparerId": null,
+      "plansPreparerId": null,
+      "powePreparerName": null,
+      "plansPreparerName": null,
+      "holdReason": "pending_cpdo_endorsement",
+      "remarks": "CCENRO - for POWE",
+      "excelStatus": "On Hold — Pending CPDO Endorsement",
+      "createdAt": "2026-01-15T00:00:00",
+      "completions": []
+    },
+    {
       "id": "44499675-c636-4d9a-8df4-d159e53fcbca",
       "publicId": "VER-26-01",
       "itemNo": 0.1,
@@ -6790,7 +8378,7 @@
       "completions": []
     },
     {
-      "id": "389384ce-29c4-4608-b464-aeb4f2f42b9b",
+      "id": "a6915533-91c6-4665-82c8-e26fd6b46b5b",
       "publicId": "VER-26-25",
       "itemNo": null,
       "ldfYear": 2026,

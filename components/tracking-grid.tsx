@@ -6,7 +6,7 @@ import { ProjectDrawer } from "@/components/project-drawer";
 import { useAppRole } from "@/components/role-context";
 import { createBlankProject } from "@/lib/data/blank-project";
 import { HOLD_LABELS } from "@/lib/process/holds";
-import { PROCESS_STEPS } from "@/lib/process/steps";
+import { PROCESS_STEPS, SECTION_LABELS } from "@/lib/process/steps";
 import {
   getProjectStatusLabel,
   getProjectStatusValue,
@@ -319,7 +319,9 @@ export const TrackingGrid = ({
           ? Number(year)
           : (years[years.length - 1] ?? new Date().getFullYear()),
       section:
-        section === "vertical" || section === "horizontal"
+        section === "vertical" ||
+        section === "horizontal" ||
+        section === "other"
           ? section
           : "horizontal",
     });
@@ -374,6 +376,7 @@ export const TrackingGrid = ({
               <option value="all">Section</option>
               <option value="horizontal">Horizontal</option>
               <option value="vertical">Vertical</option>
+              <option value="other">Other structures</option>
             </select>
             <select
               className={cn(filterSelect, "max-w-[160px]")}
@@ -543,7 +546,7 @@ export const TrackingGrid = ({
                     {p.ldfYear}
                   </td>
                   <td className="border-b border-[var(--portal-line)] px-3 py-3 capitalize">
-                    {p.section}
+                    {SECTION_LABELS[p.section] ?? p.section}
                   </td>
                   <td className="border-b border-[var(--portal-line)] px-3 py-3">
                     {p.location ?? "—"}

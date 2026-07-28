@@ -15,5 +15,13 @@ export const parseSection = (raw: string): SectionCode | null => {
   const v = raw.trim().toLowerCase();
   if (v === "horizontal") return "horizontal";
   if (v === "vertical") return "vertical";
+  if (
+    v === "other" ||
+    v === "other structures" ||
+    v === "other infrastructure" ||
+    v === "other structure"
+  ) {
+    return "other";
+  }
   return null;
 };

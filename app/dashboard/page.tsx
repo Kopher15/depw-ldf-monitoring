@@ -12,7 +12,7 @@ export default async function DashboardPage() {
             Dashboard
           </h2>
           <p className="text-sm text-[var(--portal-muted)]">
-            {metrics.projectCount} Horizontal / Vertical projects
+            {metrics.projectCount} Horizontal / Vertical / Other projects
           </p>
         </div>
 

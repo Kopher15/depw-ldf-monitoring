@@ -1,4 +1,8 @@
-import { PROCESS_STEPS, type SectionCode } from "@/lib/process/steps";
+import {
+  PROCESS_STEPS,
+  SECTION_PREFIX,
+  type SectionCode,
+} from "@/lib/process/steps";
 import { buildPublicId } from "@/lib/process/public-id";
 import type { ProjectRow } from "@/lib/data/types";
 
@@ -15,7 +19,7 @@ export const nextPublicId = (
   section: SectionCode,
   ldfYear: number,
 ): string => {
-  const prefix = section === "horizontal" ? "HOR" : "VER";
+  const prefix = SECTION_PREFIX[section];
   const yy = String(ldfYear).slice(-2);
   const re = new RegExp(`^${prefix}-${yy}-(\\d+)$`, "i");
   let max = 0;

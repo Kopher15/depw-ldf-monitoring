@@ -222,6 +222,7 @@ export const ProjectDrawer = ({
               >
                 <option value="horizontal">Horizontal</option>
                 <option value="vertical">Vertical</option>
+                <option value="other">Other structures</option>
               </select>
             </Field>
           </div>

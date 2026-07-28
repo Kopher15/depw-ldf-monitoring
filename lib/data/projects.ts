@@ -54,7 +54,7 @@ const toRow = (project: SeedProject): ProjectRow => {
 
 export type ProjectFilters = {
   year?: number;
-  section?: "horizontal" | "vertical" | "all";
+  section?: "horizontal" | "vertical" | "other" | "all";
   q?: string;
   preparerId?: string;
 };

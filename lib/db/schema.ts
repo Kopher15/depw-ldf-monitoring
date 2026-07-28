@@ -14,6 +14,7 @@ export const appRoleEnum = pgEnum("app_role", ["secretary", "division_head"]);
 export const sectionEnum = pgEnum("project_section", [
   "horizontal",
   "vertical",
+  "other",
 ]);
 export const holdReasonEnum = pgEnum("hold_reason", [
   "pending_cpdo_endorsement",

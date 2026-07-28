@@ -144,9 +144,17 @@ def section_of(raw):
         return "horizontal"
     if v == "vertical":
         return "vertical"
+    if v in (
+        "other",
+        "other structures",
+        "other structure",
+        "other infrastructure",
+    ):
+        return "other"
     if not v:
-        return None
-    return v  # other infrastructure, etc.
+        # Blank section in mother DB → Other structures (not HOR/VER)
+        return "other"
+    return v  # unknown labels stay as-is (out of scope)
 
 
 def app_status_label(p):
@@ -409,7 +417,7 @@ def load_yldf():
             "name": name,
             "nameKey": norm_name(name),
             "section": section,
-            "sectionInAppScope": section in ("horizontal", "vertical"),
+            "sectionInAppScope": section in ("horizontal", "vertical", "other"),
             "projectType": norm_text(vals(i_type)),
             "sitio": norm_text(vals(i_sitio)),
             "location": norm_text(vals(i_brgy)),
@@ -470,7 +478,9 @@ def load_app():
 
 
 def public_id(section: str, year: int, seq: int) -> str:
-    prefix = "HOR" if section == "horizontal" else "VER"
+    prefix = {"horizontal": "HOR", "vertical": "VER", "other": "OTH"}.get(
+        section, "OTH"
+    )
     return f"{prefix}-{str(year)[-2:]}-{seq:02d}"
 
 
