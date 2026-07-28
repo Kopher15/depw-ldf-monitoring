@@ -116,5 +116,7 @@ export const getAllowlist = async (): Promise<SeedAllowlist[]> => {
 
 export const getAvailableYears = async (): Promise<number[]> => {
   const seed = await loadSeed();
-  return [...new Set(seed.projects.map((p) => p.ldfYear))].sort();
+  return [...new Set(seed.projects.map((p) => p.ldfYear))].sort(
+    (a, b) => a - b,
+  );
 };

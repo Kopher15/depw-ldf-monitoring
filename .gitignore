@@ -53,3 +53,6 @@ next-env.d.ts
 
 
 .worktrees/
+data/seed.backup*.json
+data/ldf-*-preview.json
+data/ldf-comparative-summary.json
