@@ -488,14 +488,21 @@ export const TrackingGrid = ({
               </tr>
             </thead>
             <tbody>
-              {filteredSorted.map((p) => (
+              {filteredSorted.map((p) => {
+                const isHighlighted = highlightPublicId === p.publicId;
+                const stickyCellBg = isHighlighted
+                  ? "bg-[var(--portal-accent-soft)]"
+                  : "bg-[var(--portal-surface)] group-hover:bg-[var(--portal-row-hover)]";
+
+                return (
                 <tr
                   key={p.id}
                   data-public-id={p.publicId}
                   className={cn(
-                    "group cursor-pointer hover:bg-[var(--portal-row-hover)]",
-                    highlightPublicId === p.publicId &&
-                      "bg-[var(--portal-accent-soft)] ring-2 ring-inset ring-[var(--portal-accent)]",
+                    "group cursor-pointer",
+                    isHighlighted
+                      ? "bg-[var(--portal-accent-soft)] ring-2 ring-inset ring-[var(--portal-accent)]"
+                      : "hover:bg-[var(--portal-row-hover)]",
                   )}
                   onClick={(e) => {
                     setMenu({
@@ -506,19 +513,28 @@ export const TrackingGrid = ({
                   }}
                 >
                   <td
-                    className="sticky left-0 z-20 border-b border-r border-[var(--portal-line)] bg-[var(--portal-surface)] px-3 py-3 font-mono text-xs group-hover:bg-[var(--portal-row-hover)]"
+                    className={cn(
+                      "sticky left-0 z-20 border-b border-r border-[var(--portal-line)] px-3 py-3 font-mono text-xs",
+                      stickyCellBg,
+                    )}
                     style={stickyStyle(0, ID_W)}
                   >
                     {p.publicId}
                   </td>
                   <td
-                    className="sticky z-20 border-b border-r border-[var(--portal-line)] bg-[var(--portal-surface)] px-3 py-3 group-hover:bg-[var(--portal-row-hover)]"
+                    className={cn(
+                      "sticky z-20 border-b border-r border-[var(--portal-line)] px-3 py-3",
+                      stickyCellBg,
+                    )}
                     style={stickyStyle(FREEZE_2, NAME_W)}
                   >
                     <div className="font-medium">{p.name}</div>
                   </td>
                   <td
-                    className="sticky z-20 border-b border-r-2 border-[var(--portal-line)] bg-[var(--portal-surface)] px-2 py-3 text-center font-semibold group-hover:bg-[var(--portal-row-hover)]"
+                    className={cn(
+                      "sticky z-20 border-b border-r-2 border-[var(--portal-line)] px-2 py-3 text-center font-semibold",
+                      stickyCellBg,
+                    )}
                     style={stickyStyle(FREEZE_3, PCT_W)}
                   >
                     {p.percentComplete}%
@@ -584,7 +600,8 @@ export const TrackingGrid = ({
                     {p.remarks ?? "—"}
                   </td>
                 </tr>
-              ))}
+                );
+              })}
               {filteredSorted.length === 0 ? (
                 <tr>
                   <td
