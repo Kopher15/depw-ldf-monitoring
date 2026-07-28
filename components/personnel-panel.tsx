@@ -110,7 +110,15 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
                       "cursor-pointer border-t border-[var(--portal-line)] hover:bg-[var(--portal-row-hover)]",
                       !p.isActive && "opacity-60",
                     )}
+                    aria-expanded={isExpanded}
+                    tabIndex={0}
                     onClick={() => toggleExpanded(p.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        if (e.key === " ") e.preventDefault();
+                        toggleExpanded(p.id);
+                      }
+                    }}
                   >
                     <td className="px-4 py-3 font-medium">{p.displayName}</td>
                     <td className="px-4 py-3 tabular-nums">{m.assigned}</td>
