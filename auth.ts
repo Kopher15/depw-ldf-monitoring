@@ -1,12 +1,10 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import { authConfig } from "@/auth.config";
+import type { AppRole } from "@/lib/auth/access";
+import { getBootstrapRole } from "@/lib/auth/bootstrap";
 import {
-  getBootstrapRole,
-  isBootstrapSecretaryEmail,
-} from "@/lib/auth/bootstrap";
-import {
-  ensureSecretaryAllowlist,
+  ensureAllowlistRole,
   findActiveAllowlistByEmail,
   syncAllowlistDisplayName,
 } from "@/lib/data/allowlist";
@@ -37,8 +35,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       const bootstrapRole = getBootstrapRole(email);
 
       if (isDatabaseConfigured()) {
-        if (isBootstrapSecretaryEmail(email)) {
-          await ensureSecretaryAllowlist(email);
+        if (bootstrapRole === "supervisor" || bootstrapRole === "secretary") {
+          await ensureAllowlistRole(email, bootstrapRole);
         }
         const entry = await findActiveAllowlistByEmail(email);
         if (!entry && !bootstrapRole) return "/signin?error=AccessDenied";
@@ -75,7 +73,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async session({ session, token }) {
       if (session.user && token.role) {
-        session.user.role = token.role as "secretary" | "division_head";
+        session.user.role = token.role as AppRole;
       }
       return session;
     },

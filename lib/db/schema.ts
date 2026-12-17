@@ -1,5 +1,6 @@
 import {
   boolean,
+  index,
   integer,
   numeric,
   pgEnum,
@@ -10,7 +11,19 @@ import {
   uuid,
 } from "drizzle-orm/pg-core";
 
-export const appRoleEnum = pgEnum("app_role", ["secretary", "division_head"]);
+export const appRoleEnum = pgEnum("app_role", [
+  "secretary",
+  "division_head",
+  "supervisor",
+]);
+export const personnelCategoryEnum = pgEnum("personnel_category", [
+  "estimator",
+  "draftsman",
+]);
+export const notificationEventEnum = pgEnum("notification_event", [
+  "created",
+  "status_changed",
+]);
 export const sectionEnum = pgEnum("project_section", [
   "horizontal",
   "vertical",
@@ -32,6 +45,9 @@ export const historyEventEnum = pgEnum("history_event", [
   "hold_cleared",
   "field_edit",
   "import",
+  "assignment",
+  "endorsed_bac",
+  "procurement_step",
 ]);
 
 export const allowlist = pgTable(
@@ -56,6 +72,8 @@ export const allowlist = pgTable(
 export const personnel = pgTable("personnel", {
   id: uuid("id").defaultRandom().primaryKey(),
   displayName: text("display_name").notNull(),
+  /** Null until a supervisor classifies the person; unclassified people cannot be assigned. */
+  category: personnelCategoryEnum("category"),
   notes: text("notes"),
   isActive: boolean("is_active").default(true).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
@@ -101,6 +119,17 @@ export const projects = pgTable(
     plansPreparerId: uuid("plans_preparer_id").references(() => personnel.id),
     holdReason: holdReasonEnum("hold_reason"),
     remarks: text("remarks"),
+    endorsedToBacAt: timestamp("endorsed_to_bac_at", { withTimezone: true }),
+    preProcurementSkipped: boolean("pre_procurement_skipped")
+      .default(false)
+      .notNull(),
+    preBidExceptional: boolean("pre_bid_exceptional").default(false).notNull(),
+    postQualExceptional: boolean("post_qual_exceptional")
+      .default(false)
+      .notNull(),
+    requiresHigherApproval: boolean("requires_higher_approval")
+      .default(false)
+      .notNull(),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),
@@ -109,6 +138,44 @@ export const projects = pgTable(
       .notNull(),
   },
   (t) => [uniqueIndex("projects_public_id_uidx").on(t.publicId)],
+);
+
+export const procurementCompletions = pgTable(
+  "procurement_completions",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    projectId: uuid("project_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    stepCode: text("step_code").notNull(),
+    completedAt: timestamp("completed_at", { withTimezone: true }).notNull(),
+    completedByUserId: text("completed_by_user_id"),
+  },
+  (t) => [
+    uniqueIndex("procurement_project_step_uidx").on(t.projectId, t.stepCode),
+  ],
+);
+
+export const notifications = pgTable(
+  "notifications",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    recipientEmail: text("recipient_email").notNull(),
+    projectId: uuid("project_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    eventType: notificationEventEnum("event_type").notNull(),
+    title: text("title").notNull(),
+    body: text("body").notNull(),
+    needsAssignment: boolean("needs_assignment").default(false).notNull(),
+    readAt: timestamp("read_at", { withTimezone: true }),
+    emailSentAt: timestamp("email_sent_at", { withTimezone: true }),
+    emailError: text("email_error"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (t) => [index("notifications_recipient_idx").on(t.recipientEmail, t.createdAt)],
 );
 
 export const projectStepCompletions = pgTable(
@@ -149,3 +216,5 @@ export type Personnel = typeof personnel.$inferSelect;
 export type ProcessStep = typeof processSteps.$inferSelect;
 export type Project = typeof projects.$inferSelect;
 export type ProjectStepCompletion = typeof projectStepCompletions.$inferSelect;
+export type ProcurementCompletion = typeof procurementCompletions.$inferSelect;
+export type Notification = typeof notifications.$inferSelect;

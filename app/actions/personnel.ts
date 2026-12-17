@@ -1,26 +1,34 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { auth } from "@/auth";
+import { z } from "zod";
+import { canUse } from "@/lib/auth/access";
+import { requireFeature } from "@/lib/auth/require-feature";
 import { requireDb } from "@/lib/db";
-import { personnel } from "@/lib/db/schema";
+import { personnel, projects } from "@/lib/db/schema";
+import { toSeedPersonnel } from "@/lib/data/db-load";
 import type { SeedPersonnel } from "@/lib/data/types";
-import { isAuthConfigured } from "@/lib/env";
 
 export type PersonnelMutationResult =
   | { ok: true; person: SeedPersonnel }
   | { ok: false; error: string };
 
-const requireEditor = async () => {
-  if (!isAuthConfigured()) {
-    return { ok: true as const, userId: "preview@local" };
-  }
-  const session = await auth();
-  if (!session?.user || session.user.role !== "secretary") {
-    return { ok: false as const, error: "Not authorized to edit personnel." };
-  }
-  return { ok: true as const };
+const requireEditor = () =>
+  requireFeature("manage_personnel", "Not authorized to edit personnel.");
+
+const personInput = z.object({
+  id: z.uuid(),
+  displayName: z.string().trim().min(1, "Display name is required.").max(200),
+  category: z.enum(["estimator", "draftsman"]).nullable(),
+  notes: z.string().max(2000).nullable(),
+  isActive: z.boolean(),
+});
+
+const revalidatePersonnelPages = () => {
+  revalidatePath("/personnel");
+  revalidatePath("/tracking");
+  revalidatePath("/dashboard");
 };
 
 export const savePersonnelAction = async (
@@ -30,68 +38,67 @@ export const savePersonnelAction = async (
     const gate = await requireEditor();
     if (!gate.ok) return gate;
 
-    const db = requireDb();
-    const displayName = input.displayName.trim();
-    if (!displayName) {
-      return { ok: false, error: "Display name is required." };
+    const parsed = personInput.safeParse(input);
+    if (!parsed.success) {
+      return {
+        ok: false,
+        error: parsed.error.issues[0]?.message ?? "Invalid personnel details.",
+      };
     }
+    const data = parsed.data;
 
-    const existing = await db
+    const db = requireDb();
+    const [existing] = await db
       .select()
       .from(personnel)
-      .where(eq(personnel.id, input.id))
+      .where(eq(personnel.id, data.id))
       .limit(1);
 
-    const values = {
-      displayName,
-      notes: input.notes?.trim() || null,
-      isActive: input.isActive,
-      updatedAt: new Date(),
-    };
-
-    if (existing[0]) {
-      const [updated] = await db
-        .update(personnel)
-        .set(values)
-        .where(eq(personnel.id, input.id))
-        .returning();
-      const row = updated ?? existing[0];
-      revalidatePath("/personnel");
-      revalidatePath("/tracking");
-      revalidatePath("/dashboard");
+    const categoryChanged = data.category !== (existing?.category ?? null);
+    if (categoryChanged && !canUse(gate.role, "classify_personnel")) {
       return {
-        ok: true,
-        person: {
-          id: row.id,
-          displayName: row.displayName,
-          notes: row.notes,
-          isActive: row.isActive,
-        },
+        ok: false,
+        error: "Only a supervisor can set Estimator or Draftsman.",
       };
     }
 
-    const [created] = await db
-      .insert(personnel)
-      .values({
-        id: input.id,
-        ...values,
-      })
-      .returning();
+    if (existing && categoryChanged && data.category !== "estimator") {
+      const asEstimator = await db
+        .select({ id: projects.id })
+        .from(projects)
+        .where(
+          and(eq(projects.powePreparerId, data.id), isNull(projects.endorsedToBacAt)),
+        );
+      if (asEstimator.length > 0) {
+        return {
+          ok: false,
+          error: `${data.displayName} is the estimator on ${asEstimator.length} planning project(s). Reassign those first; a draftsman can never be an estimator.`,
+        };
+      }
+    }
 
-    if (!created) return { ok: false, error: "Failed to create personnel." };
-
-    revalidatePath("/personnel");
-    revalidatePath("/tracking");
-    revalidatePath("/dashboard");
-    return {
-      ok: true,
-      person: {
-        id: created.id,
-        displayName: created.displayName,
-        notes: created.notes,
-        isActive: created.isActive,
-      },
+    const values = {
+      displayName: data.displayName,
+      category: data.category,
+      notes: data.notes?.trim() || null,
+      isActive: data.isActive,
+      updatedAt: new Date(),
     };
+
+    const [row] = existing
+      ? await db
+          .update(personnel)
+          .set(values)
+          .where(eq(personnel.id, data.id))
+          .returning()
+      : await db
+          .insert(personnel)
+          .values({ id: data.id, ...values })
+          .returning();
+
+    if (!row) return { ok: false, error: "Failed to save personnel." };
+    revalidatePersonnelPages();
+    return { ok: true, person: toSeedPersonnel(row) };
   } catch (err) {
     return {
       ok: false,
@@ -113,18 +120,8 @@ export const deactivatePersonnelAction = async (
       .where(eq(personnel.id, id))
       .returning();
     if (!updated) return { ok: false, error: "Personnel not found." };
-    revalidatePath("/personnel");
-    revalidatePath("/tracking");
-    revalidatePath("/dashboard");
-    return {
-      ok: true,
-      person: {
-        id: updated.id,
-        displayName: updated.displayName,
-        notes: updated.notes,
-        isActive: updated.isActive,
-      },
-    };
+    revalidatePersonnelPages();
+    return { ok: true, person: toSeedPersonnel(updated) };
   } catch (err) {
     return {
       ok: false,

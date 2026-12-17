@@ -9,6 +9,7 @@ import {
 } from "@/app/actions/allowlist";
 import { AccessDrawer } from "@/components/access-drawer";
 import { useAppRole } from "@/components/role-context";
+import { ROLE_LABELS } from "@/lib/auth/access";
 import type { SeedAllowlist } from "@/lib/data/types";
 import { cn } from "@/lib/utils";
 
@@ -24,12 +25,15 @@ const blankEntry = (): SeedAllowlist => ({
   isActive: true,
 });
 
-const roleLabel = (role: SeedAllowlist["role"]) =>
-  role === "secretary" ? "Editor" : "Viewer";
+const roleLabel = (role: SeedAllowlist["role"]) => ROLE_LABELS[role];
 
 export const AccessPanel = ({ allowlist }: AccessPanelProps) => {
   const router = useRouter();
-  const { canEdit } = useAppRole();
+  const { can } = useAppRole();
+  const canEdit = can("manage_access");
+  const canManageSupervisors = can("manage_supervisors");
+  const canChange = (u: SeedAllowlist) =>
+    u.role !== "supervisor" || canManageSupervisors;
   const [rows, setRows] = useState(allowlist);
   const [drawer, setDrawer] = useState<{
     entry: SeedAllowlist;
@@ -57,9 +61,9 @@ export const AccessPanel = ({ allowlist }: AccessPanelProps) => {
   );
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
+    <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Access
           </h2>
@@ -85,7 +89,7 @@ export const AccessPanel = ({ allowlist }: AccessPanelProps) => {
         ) : null}
       </div>
 
-      <div className="overflow-auto rounded-xl border border-[var(--portal-line)]">
+      <div className="min-w-0 overflow-x-auto rounded-xl border border-[var(--portal-line)]">
         <table className="w-full min-w-[520px] text-left text-sm">
           <thead className="bg-[var(--portal-soft)] text-xs text-[var(--portal-muted)] uppercase">
             <tr>
@@ -115,7 +119,11 @@ export const AccessPanel = ({ allowlist }: AccessPanelProps) => {
                 <td className="px-4 py-3">
                   {u.isActive ? "Active" : "Inactive"}
                 </td>
-                {canEdit ? (
+                {canEdit && !canChange(u) ? (
+                  <td className="px-4 py-3 text-xs text-[var(--portal-muted)]">
+                    Supervisor only
+                  </td>
+                ) : canEdit ? (
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -186,6 +194,7 @@ export const AccessPanel = ({ allowlist }: AccessPanelProps) => {
           entry={drawer.entry}
           isNew={drawer.isNew}
           canEdit={canEdit}
+          canManageSupervisors={canManageSupervisors}
           existingEmails={existingEmails}
           onClose={() => setDrawer(null)}
           onSave={(next) => {

@@ -40,9 +40,11 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
 
       <header className="relative z-10 flex items-center justify-between px-5 py-4 sm:px-8">
         <div className="flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-full bg-[var(--portal-accent)] text-sm font-bold text-white">
-            D
-          </span>
+          <img
+            src="/depw-logo.png"
+            alt="Department of Engineering and Public Works"
+            className="size-9 rounded-full object-cover"
+          />
           <div className="leading-tight">
             <p className="text-sm font-semibold">DEPW Planning Division</p>
             <p className="text-[11px] text-[var(--portal-muted)]">
@@ -81,7 +83,7 @@ export default async function SignInPage({ searchParams }: SignInPageProps) {
             <dl className="relative grid gap-4 text-sm sm:grid-cols-2">
               <div>
                 <dt className="text-[11px] tracking-wide text-white/45 uppercase">
-                  Coverage
+                  Section
                 </dt>
                 <dd className="mt-1 font-medium text-white/90">
                   Horizontal &amp; Vertical

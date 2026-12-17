@@ -30,11 +30,20 @@
       "isActive": true
     },
     {
+      "id": "f05d3bb9-54c5-4ccf-b059-b57debffae7f",
+      "code": "drafting_done",
+      "label": "Drafting Done /turned over to Estimator",
+      "description": "Plans drafted and turned over to the estimator for the POWE.",
+      "sortOrder": 4,
+      "countsAsPending": true,
+      "isActive": true
+    },
+    {
       "id": "4427e378-8e07-48e9-a464-49473487cfc8",
       "code": "plans_powe_done",
       "label": "Plans & POWE Done",
       "description": "Plans and POWE finalized and approved.",
-      "sortOrder": 4,
+      "sortOrder": 5,
       "countsAsPending": false,
       "isActive": true
     },
@@ -43,7 +52,7 @@
       "code": "plans_powe_mayor",
       "label": "Plans & POWE for signature /Mayor's",
       "description": "Plans & POWE routed for the Mayor’s signature.",
-      "sortOrder": 5,
+      "sortOrder": 6,
       "countsAsPending": false,
       "isActive": true
     },
@@ -52,7 +61,7 @@
       "code": "caa_processing",
       "label": "CAA Processing",
       "description": "Certificate of Availability of Appropriation being prepared.",
-      "sortOrder": 6,
+      "sortOrder": 7,
       "countsAsPending": false,
       "isActive": true
     },
@@ -61,7 +70,7 @@
       "code": "caa_cbo",
       "label": "CAA for signature /CBO",
       "description": "CAA routed to the City Budget Office for signature.",
-      "sortOrder": 7,
+      "sortOrder": 8,
       "countsAsPending": false,
       "isActive": true
     },
@@ -70,7 +79,7 @@
       "code": "caf_processing",
       "label": "CAF processing",
       "description": "Certificate of Availability of Funds being prepared.",
-      "sortOrder": 8,
+      "sortOrder": 9,
       "countsAsPending": false,
       "isActive": true
     },
@@ -79,7 +88,7 @@
       "code": "caf_cto",
       "label": "CAF for signature /CTO",
       "description": "CAF routed to the City Treasurer’s Office for signature.",
-      "sortOrder": 9,
+      "sortOrder": 10,
       "countsAsPending": false,
       "isActive": true
     },
@@ -88,7 +97,7 @@
       "code": "caa_caf_enabling",
       "label": "CAA, CAF Done/ for Enabling resolution",
       "description": "CAA & CAF complete; awaiting enabling resolution.",
-      "sortOrder": 10,
+      "sortOrder": 11,
       "countsAsPending": false,
       "isActive": true
     },
@@ -97,7 +106,7 @@
       "code": "ppmp_processing",
       "label": "PPMP Processing",
       "description": "Project Procurement Management Plan being prepared.",
-      "sortOrder": 11,
+      "sortOrder": 12,
       "countsAsPending": false,
       "isActive": true
     },
@@ -106,7 +115,7 @@
       "code": "ppmp_cbo",
       "label": "PPMP for signature /CBO",
       "description": "PPMP routed to the City Budget Office for signature.",
-      "sortOrder": 12,
+      "sortOrder": 13,
       "countsAsPending": false,
       "isActive": true
     },
@@ -115,7 +124,7 @@
       "code": "ppmp_gilfer",
       "label": "PPMP Done /endorsed to Gilfer",
       "description": "PPMP complete; endorsed to Gilfer.",
-      "sortOrder": 13,
+      "sortOrder": 14,
       "countsAsPending": false,
       "isActive": true
     },
@@ -124,7 +133,7 @@
       "code": "abc_processing",
       "label": "ABC Processing",
       "description": "Approved Budget for the Contract being prepared.",
-      "sortOrder": 14,
+      "sortOrder": 15,
       "countsAsPending": false,
       "isActive": true
     },
@@ -133,7 +142,7 @@
       "code": "abc_cpdo",
       "label": "ABC for signature /CPDO",
       "description": "ABC routed to CPDO for signature.",
-      "sortOrder": 15,
+      "sortOrder": 16,
       "countsAsPending": false,
       "isActive": true
     },
@@ -142,7 +151,7 @@
       "code": "abc_cbo",
       "label": "ABC for signature /CBO",
       "description": "ABC routed to the City Budget Office for signature.",
-      "sortOrder": 16,
+      "sortOrder": 17,
       "countsAsPending": false,
       "isActive": true
     },
@@ -151,7 +160,7 @@
       "code": "abc_cto",
       "label": "ABC for signature /CTO",
       "description": "ABC routed to the City Treasurer’s Office for signature.",
-      "sortOrder": 17,
+      "sortOrder": 18,
       "countsAsPending": false,
       "isActive": true
     },
@@ -160,7 +169,7 @@
       "code": "abc_mayor",
       "label": "ABC for signature /Mayor",
       "description": "ABC routed for the Mayor’s signature.",
-      "sortOrder": 18,
+      "sortOrder": 19,
       "countsAsPending": false,
       "isActive": true
     },
@@ -169,7 +178,7 @@
       "code": "abc_done",
       "label": "ABC Done /endorsed to Gilfer",
       "description": "ABC complete; endorsed to Gilfer.",
-      "sortOrder": 19,
+      "sortOrder": 20,
       "countsAsPending": false,
       "isActive": true
     }
@@ -391,6 +400,10 @@
           "completedAt": "2020-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2020-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2020-01-01T00:00:00"
         },
@@ -487,6 +500,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2021-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2021-01-01T00:00:00"
         },
         {
@@ -608,6 +625,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2022-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2022-01-01T00:00:00"
         },
         {
@@ -734,6 +755,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2023-01-01T00:00:00"
         },
         {
@@ -971,6 +996,10 @@
           "completedAt": "2023-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2023-01-01T00:00:00"
         },
@@ -1178,6 +1207,10 @@
           "completedAt": "2023-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2023-01-01T00:00:00"
         },
@@ -1301,6 +1334,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2023-01-01T00:00:00"
         },
         {
@@ -1430,6 +1467,10 @@
           "completedAt": "2023-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2023-01-01T00:00:00"
         },
@@ -1529,6 +1570,10 @@
           "completedAt": "2023-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2023-01-01T00:00:00"
         },
@@ -1625,6 +1670,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2023-01-01T00:00:00"
         },
         {
@@ -1754,6 +1803,10 @@
           "completedAt": "2023-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2023-01-01T00:00:00"
         },
@@ -1850,6 +1903,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2023-01-01T00:00:00"
         },
         {
@@ -2006,6 +2063,10 @@
           "completedAt": "2023-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2023-01-01T00:00:00"
         },
@@ -2102,6 +2163,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2023-01-01T00:00:00"
         },
         {
@@ -2231,6 +2296,10 @@
           "completedAt": "2023-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2023-01-01T00:00:00"
         },
@@ -2327,6 +2396,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2023-01-01T00:00:00"
         },
         {
@@ -2429,6 +2502,10 @@
           "completedAt": "2023-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2023-01-01T00:00:00"
         },
@@ -2525,6 +2602,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2023-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2023-01-01T00:00:00"
         },
         {
@@ -2676,6 +2757,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         },
@@ -2772,6 +2857,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -2982,6 +3071,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         },
@@ -3081,6 +3174,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         },
@@ -3177,6 +3274,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -3328,6 +3429,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         },
@@ -3424,6 +3529,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -3577,6 +3686,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -3760,6 +3873,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         },
@@ -3856,6 +3973,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -3958,6 +4079,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         },
@@ -4054,6 +4179,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -4180,6 +4309,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -4363,6 +4496,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         },
@@ -4489,6 +4626,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         },
@@ -4588,6 +4729,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         }
@@ -4624,6 +4769,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -4753,6 +4902,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         }
@@ -4789,6 +4942,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -4989,6 +5146,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         },
@@ -5088,6 +5249,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         }
@@ -5124,6 +5289,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -5166,6 +5335,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         }
@@ -5202,6 +5375,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -5304,6 +5481,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         }
@@ -5340,6 +5521,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -5409,6 +5594,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         }
@@ -5445,6 +5634,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -5487,6 +5680,10 @@
           "completedAt": "2024-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2024-01-01T00:00:00"
         }
@@ -5523,6 +5720,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2024-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2024-01-01T00:00:00"
         },
         {
@@ -5636,6 +5837,10 @@
           "completedAt": "2025-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2025-01-01T00:00:00"
         },
@@ -5732,6 +5937,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2025-01-01T00:00:00"
         },
         {
@@ -5861,6 +6070,10 @@
           "completedAt": "2025-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2025-01-01T00:00:00"
         }
@@ -5900,6 +6113,10 @@
           "completedAt": "2025-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2025-01-01T00:00:00"
         }
@@ -5936,6 +6153,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2025-01-01T00:00:00"
         },
         {
@@ -6073,6 +6294,10 @@
           "completedAt": "2025-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2025-01-01T00:00:00"
         },
@@ -6169,6 +6394,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2025-01-01T00:00:00"
         },
         {
@@ -6534,6 +6763,10 @@
           "completedAt": "2025-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2025-01-01T00:00:00"
         }
@@ -6592,6 +6825,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2025-01-01T00:00:00"
         },
         {
@@ -6716,6 +6953,10 @@
           "completedAt": "2025-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2025-01-01T00:00:00"
         },
@@ -6815,6 +7056,10 @@
           "completedAt": "2025-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2025-01-01T00:00:00"
         },
@@ -6911,6 +7156,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2025-01-01T00:00:00"
         },
         {
@@ -7230,6 +7479,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2025-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2025-01-01T00:00:00"
         },
         {
@@ -7629,6 +7882,10 @@
           "completedAt": "2026-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2026-01-01T00:00:00"
         }
@@ -7665,6 +7922,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2026-01-01T00:00:00"
         },
         {
@@ -7707,6 +7968,10 @@
           "completedAt": "2026-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2026-01-01T00:00:00"
         }
@@ -7746,6 +8011,10 @@
           "completedAt": "2026-01-01T00:00:00"
         },
         {
+          "stepCode": "drafting_done",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
           "stepCode": "plans_powe_done",
           "completedAt": "2026-01-01T00:00:00"
         }
@@ -7782,6 +8051,10 @@
         },
         {
           "stepCode": "plans_powe_ongoing",
+          "completedAt": "2026-01-01T00:00:00"
+        },
+        {
+          "stepCode": "drafting_done",
           "completedAt": "2026-01-01T00:00:00"
         },
         {

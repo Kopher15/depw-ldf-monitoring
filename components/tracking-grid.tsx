@@ -9,7 +9,9 @@ import {
   deleteProjectAction,
   saveProjectAction,
 } from "@/app/actions/projects";
+import { endorseToBacAction } from "@/app/actions/procurement";
 import { createBlankProject } from "@/lib/data/blank-project";
+import { isUnassigned } from "@/lib/process/assignment";
 import { HOLD_LABELS } from "@/lib/process/holds";
 import { PROCESS_STEPS, SECTION_LABELS } from "@/lib/process/steps";
 import {
@@ -120,6 +122,9 @@ type TrackingGridProps = {
   years: number[];
   personnel: SeedPersonnel[];
   focusPublicId?: string;
+  initialUnassigned?: boolean;
+  /** Open the assignment form for focusPublicId (supervisor alert link). */
+  openAssign?: boolean;
 };
 
 export const TrackingGrid = ({
@@ -127,15 +132,28 @@ export const TrackingGrid = ({
   years,
   personnel,
   focusPublicId,
+  initialUnassigned = false,
+  openAssign = false,
 }: TrackingGridProps) => {
   const router = useRouter();
-  const { canEdit } = useAppRole();
+  const { canEdit, can } = useAppRole();
+  const canAssign = can("assign_personnel");
+  const canEndorse = can("endorse_bac");
   const [rows, setRows] = useState(projects.map(recomputeRow));
   const [year, setYear] = useState("all");
   const [section, setSection] = useState("all");
   const [location, setLocation] = useState("all");
   const [preparer, setPreparer] = useState("all");
   const [status, setStatus] = useState("all");
+  const [assignment, setAssignment] = useState(
+    initialUnassigned ? "unassigned" : "all",
+  );
+  const [prevUnassigned, setPrevUnassigned] = useState(initialUnassigned);
+  if (initialUnassigned !== prevUnassigned) {
+    setPrevUnassigned(initialUnassigned);
+    if (initialUnassigned) setAssignment("unassigned");
+  }
+  const [focusAssignment, setFocusAssignment] = useState(false);
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<SortState | null>(null);
   const [menu, setMenu] = useState<{
@@ -153,6 +171,8 @@ export const TrackingGrid = ({
   );
   const [saving, setSaving] = useState(false);
   const [persistError, setPersistError] = useState<string | null>(null);
+  // Always freeze Project ID → % while the sheet can scroll horizontally.
+  const freezeCols = true;
   const menuRef = useRef<HTMLDivElement>(null);
   const focusDone = useRef(false);
 
@@ -202,6 +222,8 @@ export const TrackingGrid = ({
         }
       }
       if (status !== "all" && getProjectStatusValue(p) !== status) return false;
+      if (assignment === "unassigned" && !isUnassigned(p)) return false;
+      if (assignment === "endorsed" && !p.isEndorsed) return false;
       if (q.trim()) {
         const needle = q.trim().toLowerCase();
         const hay = [
@@ -235,7 +257,46 @@ export const TrackingGrid = ({
       });
     }
     return list;
-  }, [rows, year, section, location, preparer, status, q, sort]);
+  }, [rows, year, section, location, preparer, status, assignment, q, sort]);
+
+  const assignOpenedFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!openAssign || !focusPublicId || !canAssign) return;
+    if (assignOpenedFor.current === focusPublicId) return;
+    const target = rows.find((r) => r.publicId === focusPublicId);
+    if (!target) return;
+    assignOpenedFor.current = focusPublicId;
+    setDrawerId(target.id);
+    setDrawerMode(canEdit ? "edit" : "view");
+    setFocusAssignment(true);
+  }, [openAssign, focusPublicId, canAssign, canEdit, rows]);
+
+  const endorse = (target: ProjectRow) => {
+    if (
+      !window.confirm(
+        `Endorse ${target.publicId} to BAC? Its planning checklist will be frozen and it will move to the Procurement sheet.`,
+      )
+    ) {
+      return;
+    }
+    setSaving(true);
+    setPersistError(null);
+    void endorseToBacAction(target.id).then((result) => {
+      setSaving(false);
+      if (!result.ok) {
+        setPersistError(result.error);
+        return;
+      }
+      setRows((prev) =>
+        prev.map((r) =>
+          r.id === target.id
+            ? recomputeRow({ ...r, endorsedToBacAt: result.endorsedToBacAt })
+            : r,
+        ),
+      );
+      router.refresh();
+    });
+  };
 
   useEffect(() => {
     if (!focusPublicId || focusDone.current) return;
@@ -265,6 +326,7 @@ export const TrackingGrid = ({
     stickyWidth,
     className,
     compact,
+    wrap,
   }: {
     label: string;
     col: ColKey;
@@ -272,19 +334,21 @@ export const TrackingGrid = ({
     stickyWidth?: number;
     className?: string;
     compact?: boolean;
+    wrap?: boolean;
   }) => {
     const active = sort?.key === col ? sort.dir : null;
+    const freeze = freezeCols && stickyLeft !== undefined;
     return (
       <th
         className={cn(
           "sticky top-0 z-30 border-b border-[var(--portal-line)] bg-[var(--portal-surface)] px-3 py-3 text-left font-semibold text-[var(--portal-muted)]",
-          stickyLeft !== undefined && "z-40 border-r",
+          freeze && "z-40 border-r",
           className,
         )}
         style={
-          stickyLeft !== undefined
+          stickyWidth !== undefined
             ? {
-                left: stickyLeft,
+                ...(freeze ? { left: stickyLeft } : {}),
                 width: stickyWidth,
                 minWidth: stickyWidth,
                 maxWidth: stickyWidth,
@@ -296,20 +360,23 @@ export const TrackingGrid = ({
           type="button"
           onClick={() => toggleSort(col)}
           className={cn(
-            "inline-flex max-w-full items-center gap-1 hover:text-[var(--portal-ink)]",
+            "inline-flex max-w-full items-start gap-1 hover:text-[var(--portal-ink)]",
+            wrap ? "text-left" : "items-center",
             active && "text-[var(--portal-ink)]",
             compact ? "text-[10px] leading-tight" : "text-xs",
           )}
         >
-          <span className="truncate">{label}</span>
+          <span className={wrap ? "whitespace-normal break-words" : "truncate"}>
+            {label}
+          </span>
           <SortMark dir={active} />
         </button>
       </th>
     );
   };
 
-  const stickyStyle = (left: number, width: number): CSSProperties => ({
-    left,
+  const colStyle = (width: number, left?: number): CSSProperties => ({
+    ...(freezeCols && left !== undefined ? { left } : {}),
     width,
     minWidth: width,
     maxWidth: width,
@@ -339,12 +406,12 @@ export const TrackingGrid = ({
   };
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <div className="shrink-0 space-y-4 px-4 pt-5 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
+          <div className="min-w-0">
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Tracking
+              Planning
             </h2>
             <p className="text-sm text-[var(--portal-muted)]">
               {filteredSorted.length} projects
@@ -409,7 +476,7 @@ export const TrackingGrid = ({
               value={preparer}
               onChange={(e) => setPreparer(e.target.value)}
             >
-              <option value="all">Preparer</option>
+              <option value="all">Personnel</option>
               {preparers.map((name) => (
                 <option key={name} value={name}>
                   {name}
@@ -436,8 +503,20 @@ export const TrackingGrid = ({
                 </option>
               ))}
             </select>
+            <select
+              className={cn(
+                filterSelect,
+                assignment === "unassigned" && "border-amber-400 bg-amber-50",
+              )}
+              value={assignment}
+              onChange={(e) => setAssignment(e.target.value)}
+            >
+              <option value="all">Assignment</option>
+              <option value="unassigned">Unassigned (no estimator)</option>
+              <option value="endorsed">Endorsed to BAC</option>
+            </select>
             <input
-              className={cn(filterSelect, "min-w-[180px] flex-1")}
+              className={cn(filterSelect, "min-w-0 flex-1 basis-full sm:basis-auto sm:min-w-[180px]")}
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search…"
@@ -451,6 +530,7 @@ export const TrackingGrid = ({
                 setLocation("all");
                 setPreparer("all");
                 setStatus("all");
+                setAssignment("all");
                 setQ("");
               }}
             >
@@ -460,8 +540,8 @@ export const TrackingGrid = ({
         </div>
       </div>
 
-      <div className="relative mt-3 min-h-0 flex-1 px-4 pb-4 sm:px-6">
-        <div className="h-full overflow-auto overscroll-contain rounded-lg border border-[var(--portal-line)]">
+      <div className="relative mt-3 min-h-0 min-w-0 flex-1 px-4 pb-4 sm:px-6">
+        <div className="h-full min-w-0 overflow-x-auto overflow-y-auto overscroll-contain rounded-lg border border-[var(--portal-line)] [-webkit-overflow-scrolling:touch] touch-pan-x touch-pan-y">
           <table className="w-max min-w-full border-separate border-spacing-0 text-left text-sm">
             <thead>
               <tr>
@@ -489,8 +569,8 @@ export const TrackingGrid = ({
                 <SortHeader label="Location" col="location" />
                 <SortHeader label="Approved Budget" col="approvedBudget" />
                 <SortHeader label="POWE Amount" col="poweAmount" />
-                <SortHeader label="POWE Preparer" col="powePreparer" />
-                <SortHeader label="Plans Preparer" col="plansPreparer" />
+                <SortHeader label="Estimator" col="powePreparer" />
+                <SortHeader label="Draftsman" col="plansPreparer" />
                 <SortHeader label="Status" col="status" />
                 {PROCESS_STEPS.map((step) => (
                   <SortHeader
@@ -498,7 +578,8 @@ export const TrackingGrid = ({
                     label={step.label}
                     col={`step:${step.code}`}
                     compact
-                    className="max-w-[110px]"
+                    wrap
+                    className="min-w-[7.5rem] max-w-[9.5rem] align-bottom"
                   />
                 ))}
                 <SortHeader label="Remarks" col="remarks" />
@@ -531,28 +612,31 @@ export const TrackingGrid = ({
                 >
                   <td
                     className={cn(
-                      "sticky left-0 z-20 border-b border-r border-[var(--portal-line)] px-3 py-3 font-mono text-xs",
+                      "border-b border-r border-[var(--portal-line)] px-3 py-3 font-mono text-xs",
+                      freezeCols && "sticky left-0 z-20",
                       stickyCellBg,
                     )}
-                    style={stickyStyle(0, ID_W)}
+                    style={colStyle(ID_W, 0)}
                   >
                     {p.publicId}
                   </td>
                   <td
                     className={cn(
-                      "sticky z-20 border-b border-r border-[var(--portal-line)] px-3 py-3",
+                      "border-b border-r border-[var(--portal-line)] px-3 py-3",
+                      freezeCols && "sticky z-20",
                       stickyCellBg,
                     )}
-                    style={stickyStyle(FREEZE_2, NAME_W)}
+                    style={colStyle(NAME_W, FREEZE_2)}
                   >
                     <div className="font-medium">{p.name}</div>
                   </td>
                   <td
                     className={cn(
-                      "sticky z-20 border-b border-r-2 border-[var(--portal-line)] px-2 py-3 text-center font-semibold",
+                      "border-b border-r-2 border-[var(--portal-line)] px-2 py-3 text-center font-semibold",
+                      freezeCols && "sticky z-20",
                       stickyCellBg,
                     )}
-                    style={stickyStyle(FREEZE_3, PCT_W)}
+                    style={colStyle(PCT_W, FREEZE_3)}
                   >
                     {p.percentComplete}%
                   </td>
@@ -572,10 +656,19 @@ export const TrackingGrid = ({
                     {money(p.poweAmount)}
                   </td>
                   <td className="border-b border-[var(--portal-line)] px-3 py-3 whitespace-nowrap">
-                    {p.powePreparerName ?? "—"}
+                    {p.powePreparerName ??
+                      (isUnassigned(p) ? (
+                        <span className="rounded bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-800">
+                          Unassigned
+                        </span>
+                      ) : (
+                        "—"
+                      ))}
                   </td>
                   <td className="border-b border-[var(--portal-line)] px-3 py-3 whitespace-nowrap">
-                    {p.plansPreparerName ?? "—"}
+                    {p.plansPreparerId && p.plansPreparerId === p.powePreparerId
+                      ? "Same as estimator"
+                      : (p.plansPreparerName ?? "—")}
                   </td>
                   <td className="border-b border-[var(--portal-line)] px-3 py-3 text-xs">
                     {p.holdReason ? (
@@ -585,6 +678,11 @@ export const TrackingGrid = ({
                     ) : (
                       getProjectStatusLabel(p)
                     )}
+                    {p.isEndorsed ? (
+                      <div className="mt-0.5 text-[10px] font-medium text-emerald-700">
+                        Endorsed to BAC {shortDate(p.endorsedToBacAt)}
+                      </div>
+                    ) : null}
                   </td>
                   {PROCESS_STEPS.map((step) => {
                     const at = p.completionByCode[step.code];
@@ -651,6 +749,40 @@ export const TrackingGrid = ({
           >
             {canEdit ? "Edit" : "View"}
           </button>
+          {(() => {
+            const target = rows.find((r) => r.id === menu.id);
+            if (!target) return null;
+            if (target.isEndorsed) {
+              return (
+                <button
+                  type="button"
+                  className="block w-full px-3 py-2 text-left text-sm hover:bg-[var(--portal-soft)]"
+                  onClick={() => {
+                    setMenu(null);
+                    router.push(
+                      `/procurement?project=${encodeURIComponent(target.publicId)}`,
+                    );
+                  }}
+                >
+                  Open in Procurement
+                </button>
+              );
+            }
+            if (!canEndorse || !target.isAbcComplete) return null;
+            return (
+              <button
+                type="button"
+                disabled={saving}
+                className="block w-full px-3 py-2 text-left text-sm font-medium text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
+                onClick={() => {
+                  setMenu(null);
+                  endorse(target);
+                }}
+              >
+                Endorse to BAC
+              </button>
+            );
+          })()}
           <button
             type="button"
             disabled={!canEdit}
@@ -696,10 +828,13 @@ export const TrackingGrid = ({
           canEdit={
             canEdit && (drawerMode === "edit" || drawerMode === "create")
           }
+          canAssign={canAssign && drawerMode !== "view"}
+          focusAssignment={focusAssignment}
           onClose={() => {
             setDrawerId(null);
             setDraftNew(null);
             setDrawerMode("view");
+            setFocusAssignment(false);
           }}
           onSave={(next) => {
             const saved = recomputeRow(next);
@@ -722,6 +857,7 @@ export const TrackingGrid = ({
               setDrawerId(null);
               setDraftNew(null);
               setDrawerMode("view");
+              setFocusAssignment(false);
               router.refresh();
             });
           }}

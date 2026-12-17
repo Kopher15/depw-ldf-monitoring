@@ -10,6 +10,7 @@ type AccessDrawerProps = {
   entry: SeedAllowlist;
   isNew: boolean;
   canEdit: boolean;
+  canManageSupervisors: boolean;
   existingEmails: string[];
   onClose: () => void;
   onSave: (entry: SeedAllowlist) => void;
@@ -19,6 +20,7 @@ export const AccessDrawer = ({
   entry,
   isNew,
   canEdit,
+  canManageSupervisors,
   existingEmails,
   onClose,
   onSave,
@@ -118,9 +120,16 @@ export const AccessDrawer = ({
                 }))
               }
             >
+              {canManageSupervisors || draft.role === "supervisor" ? (
+                <option value="supervisor">Supervisor</option>
+              ) : null}
               <option value="secretary">Editor (secretary)</option>
               <option value="division_head">Viewer (division head)</option>
             </select>
+            <p className="text-[11px] text-[var(--portal-muted)]">
+              Supervisors assign personnel, receive project alerts, and can use
+              every feature. Only a supervisor can grant this role.
+            </p>
           </label>
           {!isNew ? (
             <label className="flex items-center gap-2 text-sm">

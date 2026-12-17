@@ -9,17 +9,16 @@ import {
 export const dynamic = "force-dynamic";
 
 type TrackingPageProps = {
-  searchParams: Promise<{ project?: string }>;
+  searchParams: Promise<{ project?: string; unassigned?: string; assign?: string }>;
 };
 
 export default async function TrackingPage({ searchParams }: TrackingPageProps) {
-  const [{ project: focusPublicId }, projects, years, personnel] =
-    await Promise.all([
-      searchParams,
-      getProjects(),
-      getAvailableYears(),
-      getAllPersonnel(),
-    ]);
+  const [params, projects, years, personnel] = await Promise.all([
+    searchParams,
+    getProjects(),
+    getAvailableYears(),
+    getAllPersonnel(),
+  ]);
 
   return (
     <AppShell active="tracking">
@@ -27,7 +26,9 @@ export default async function TrackingPage({ searchParams }: TrackingPageProps) 
         projects={projects}
         years={years}
         personnel={personnel}
-        focusPublicId={focusPublicId}
+        focusPublicId={params.project}
+        initialUnassigned={params.unassigned === "1"}
+        openAssign={params.assign === "1"}
       />
     </AppShell>
   );

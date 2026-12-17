@@ -11,6 +11,7 @@ import {
 import { PersonnelDrawer } from "@/components/personnel-drawer";
 import { useAppRole } from "@/components/role-context";
 import type { ProjectRow, SeedPersonnel } from "@/lib/data/types";
+import { PERSONNEL_CATEGORY_LABELS } from "@/lib/process/assignment";
 import { getAssignmentMetrics } from "@/lib/personnel/assignment-metrics";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,7 @@ type PersonnelPanelProps = {
 const blankPerson = (): SeedPersonnel => ({
   id: crypto.randomUUID(),
   displayName: "",
+  category: null,
   notes: null,
   isActive: true,
 });
@@ -36,8 +38,10 @@ const money = (n: number | null) => {
 
 export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => {
   const router = useRouter();
-  const { canEdit } = useAppRole();
+  const { canEdit, can } = useAppRole();
+  const canClassify = can("classify_personnel");
   const [rows, setRows] = useState(personnel);
+  const [categoryFilter, setCategoryFilter] = useState("all");
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
   const [drawer, setDrawer] = useState<{
     person: SeedPersonnel;
@@ -52,14 +56,23 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
 
   const visible = useMemo(
     () =>
-      [...rows].sort((a, b) => {
-        if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
-        return a.displayName.localeCompare(b.displayName);
-      }),
-    [rows],
+      rows
+        .filter((p) =>
+          categoryFilter === "all"
+            ? true
+            : categoryFilter === "none"
+              ? !p.category
+              : p.category === categoryFilter,
+        )
+        .sort((a, b) => {
+          if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
+          return a.displayName.localeCompare(b.displayName);
+        }),
+    [rows, categoryFilter],
   );
 
-  const columnCount = canEdit ? 5 : 4;
+  const unclassified = rows.filter((p) => p.isActive && !p.category).length;
+  const columnCount = canEdit ? 6 : 5;
 
   const toggleExpanded = (id: string) => {
     setExpandedIds((prev) => {
@@ -71,15 +84,24 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
   };
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
+    <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Personnel
           </h2>
           <p className="text-sm text-[var(--portal-muted)]">
-            POWE and Plans preparers used for assignment — not login accounts.
+            Estimators and draftsmen the supervisor assigns to projects — not
+            login accounts.
           </p>
+          {unclassified > 0 ? (
+            <p className="text-sm text-amber-700">
+              {unclassified} active{" "}
+              {unclassified === 1 ? "person has" : "people have"} no category
+              and cannot be assigned
+              {canClassify ? " until you set one." : " until a supervisor sets one."}
+            </p>
+          ) : null}
           {persistError ? (
             <p className="text-sm text-red-600" role="alert">
               {persistError}
@@ -98,11 +120,26 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
         ) : null}
       </div>
 
-      <div className="overflow-auto rounded-xl border border-[var(--portal-line)]">
-        <table className="w-full min-w-[520px] text-left text-sm">
+      <div className="mb-3">
+        <select
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+          className="h-9 rounded-md border border-[var(--portal-line)] bg-white px-2.5 text-sm"
+          aria-label="Filter by category"
+        >
+          <option value="all">All categories</option>
+          <option value="estimator">Estimators</option>
+          <option value="draftsman">Draftsmen</option>
+          <option value="none">Unclassified</option>
+        </select>
+      </div>
+
+      <div className="min-w-0 overflow-x-auto rounded-xl border border-[var(--portal-line)]">
+        <table className="w-full min-w-[620px] text-left text-sm">
           <thead className="bg-[var(--portal-soft)] text-xs text-[var(--portal-muted)] uppercase">
             <tr>
               <th className="px-4 py-3 font-semibold">Name</th>
+              <th className="px-4 py-3 font-semibold">Category</th>
               <th className="px-4 py-3 font-semibold">Assigned</th>
               <th className="px-4 py-3 font-semibold">Pending</th>
               <th className="px-4 py-3 font-semibold">Done</th>
@@ -134,8 +171,25 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
                     }}
                   >
                     <td className="px-4 py-3 font-medium">{p.displayName}</td>
+                    <td className="px-4 py-3">
+                      {p.category ? (
+                        PERSONNEL_CATEGORY_LABELS[p.category]
+                      ) : (
+                        <span className="text-xs text-amber-700">Unclassified</span>
+                      )}
+                    </td>
                     <td className="px-4 py-3 tabular-nums">{m.assigned}</td>
-                    <td className="px-4 py-3 tabular-nums">{m.pending}</td>
+                    <td className="px-4 py-3 tabular-nums">
+                      {m.pending}
+                      {m.cancelledUnfinished > 0 ? (
+                        <span
+                          className="ml-1.5 text-xs text-[var(--portal-muted)]"
+                          title="Cancelled before their task was done — not counted as backlog"
+                        >
+                          (+{m.cancelledUnfinished} cancelled)
+                        </span>
+                      ) : null}
+                    </td>
                     <td className="px-4 py-3 tabular-nums">{m.done}</td>
                     {canEdit ? (
                       <td className="px-4 py-3">
@@ -161,7 +215,7 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
                                 e.stopPropagation();
                                 if (
                                   !window.confirm(
-                                    `Deactivate ${p.displayName}? They will be hidden from preparer lists.`,
+                                    `Deactivate ${p.displayName}? They will be hidden from assignment lists.`,
                                   )
                                 ) {
                                   return;
@@ -205,7 +259,8 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
                             No assigned projects.
                           </p>
                         ) : (
-                          <table className="w-full text-left text-sm">
+                          <div className="min-w-0 overflow-x-auto">
+                            <table className="w-full min-w-[480px] text-left text-sm">
                             <thead>
                               <tr className="text-xs uppercase text-[var(--portal-muted)]">
                                 <th className="py-1 pr-3 font-semibold">ID</th>
@@ -250,6 +305,7 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
                               ))}
                             </tbody>
                           </table>
+                          </div>
                         )}
                       </td>
                     </tr>
@@ -276,6 +332,7 @@ export const PersonnelPanel = ({ personnel, projects }: PersonnelPanelProps) => 
           person={drawer.person}
           isNew={drawer.isNew}
           canEdit={canEdit}
+          canClassify={canClassify}
           onClose={() => setDrawer(null)}
           onSave={(next) => {
             setSaving(true);

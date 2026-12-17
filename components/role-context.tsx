@@ -8,12 +8,19 @@ import {
   useMemo,
   useState,
 } from "react";
+import {
+  canUse,
+  isAppRole,
+  type AppRole,
+  type Feature,
+} from "@/lib/auth/access";
 
-export type AppRole = "secretary" | "division_head";
+export type { AppRole };
 
 type RoleContextValue = {
   role: AppRole;
   setRole: (role: AppRole) => void;
+  can: (feature: Feature) => boolean;
   canEdit: boolean;
   isPreview: boolean;
 };
@@ -37,12 +44,10 @@ export const RoleProvider = ({
   const [role, setRoleState] = useState<AppRole>(initialRole ?? "secretary");
 
   useEffect(() => {
-    if (!isPreview || initialRole) return;
+    if (!isPreview) return;
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "secretary" || saved === "division_head") {
-      setRoleState(saved);
-    }
-  }, [isPreview, initialRole]);
+    if (isAppRole(saved)) setRoleState(saved);
+  }, [isPreview]);
 
   const setRole = useCallback(
     (next: AppRole) => {
@@ -54,15 +59,16 @@ export const RoleProvider = ({
     [isPreview],
   );
 
-  const value = useMemo(
-    () => ({
+  const value = useMemo(() => {
+    const can = (feature: Feature) => canUse(role, feature);
+    return {
       role,
       setRole,
-      canEdit: role === "secretary",
+      can,
+      canEdit: can("edit_projects"),
       isPreview,
-    }),
-    [role, setRole, isPreview],
-  );
+    };
+  }, [role, setRole, isPreview]);
 
   return <RoleContext.Provider value={value}>{children}</RoleContext.Provider>;
 };
@@ -73,4 +79,14 @@ export const useAppRole = () => {
     throw new Error("useAppRole must be used within RoleProvider");
   }
   return ctx;
+};
+
+type FeatureGateProps = {
+  feature: Feature;
+  children: React.ReactNode;
+};
+
+export const FeatureGate = ({ feature, children }: FeatureGateProps) => {
+  const { can } = useAppRole();
+  return can(feature) ? children : null;
 };

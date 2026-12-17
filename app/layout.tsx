@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { auth } from "@/auth";
 import { Providers } from "@/components/providers";
+import { SessionLifecycle } from "@/components/session-lifecycle";
 import { isAuthConfigured } from "@/lib/env";
 import type { AppRole } from "@/components/role-context";
 import "./globals.css";
@@ -20,6 +21,12 @@ export const metadata: Metadata = {
   title: "DEPW LDF Monitoring",
   description:
     "Planning Division internal portal — Local Development Fund project monitoring (CPDO to ABC).",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({
@@ -50,6 +57,7 @@ export default async function RootLayout({
           initialRole={initialRole}
           shellUser={shellUser}
         >
+          <SessionLifecycle enabled={!preview} />
           {children}
         </Providers>
       </body>

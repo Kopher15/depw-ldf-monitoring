@@ -56,3 +56,6 @@ next-env.d.ts
 data/seed.backup*.json
 data/ldf-*-preview.json
 data/ldf-comparative-summary.json
+
+# python
+__pycache__/

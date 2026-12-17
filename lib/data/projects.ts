@@ -78,28 +78,22 @@ export const getProjects = async (
   return applyFilters(seed.projects.map(projectToRow), filters);
 };
 
+const seedPersonnel = async (): Promise<SeedPersonnel[]> => {
+  const seed = await loadSeed();
+  return seed.personnel.map((p) => ({ ...p, category: p.category ?? null }));
+};
+
 export const getPersonnel = async (): Promise<SeedPersonnel[]> => {
   const fromDb = await loadPersonnelFromDb();
-  if (fromDb) {
-    return fromDb.filter((p) => p.isActive);
-  }
-  const seed = await loadSeed();
-  return seed.personnel.filter((p) => p.isActive);
+  const list = fromDb ?? (await seedPersonnel());
+  return list.filter((p) => p.isActive);
 };
 
 export const getAllPersonnel = async (): Promise<SeedPersonnel[]> => {
   const fromDb = await loadPersonnelFromDb();
-  if (fromDb) {
-    return [...fromDb].sort((a, b) =>
-      a.displayName.localeCompare(b.displayName),
-    );
-  }
-  const seed = await loadSeed();
-  return [...seed.personnel].sort((a, b) =>
-    a.displayName.localeCompare(b.displayName),
-  );
+  const list = fromDb ?? (await seedPersonnel());
+  return [...list].sort((a, b) => a.displayName.localeCompare(b.displayName));
 };
-
 export const getAllowlist = async (): Promise<SeedAllowlist[]> => {
   const db = getDb();
   if (db) {

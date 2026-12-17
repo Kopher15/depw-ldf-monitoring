@@ -1,15 +1,16 @@
 import type { DefaultSession } from "next-auth";
+import type { AppRole } from "@/lib/auth/access";
 
 declare module "next-auth" {
   interface Session {
     user: DefaultSession["user"] & {
-      role?: "secretary" | "division_head";
+      role?: AppRole;
     };
   }
 }
 
 declare module "next-auth/jwt" {
   interface JWT {
-    role?: "secretary" | "division_head";
+    role?: AppRole;
   }
 }

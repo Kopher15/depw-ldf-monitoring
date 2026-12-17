@@ -1,12 +1,16 @@
 import { countProjectsInDb } from "@/lib/data/db-load";
 import { getPersonnel, getProjects, loadSeed } from "@/lib/data/projects";
-import { PLANS_POWE_DONE_CODE } from "@/lib/process/steps";
+import { isUnassigned } from "@/lib/process/assignment";
+import { getAssignmentMetrics } from "@/lib/personnel/assignment-metrics";
 
 export type PersonnelMetric = {
   id: string;
   displayName: string;
   assigned: number;
+  /** Own task finished (drafting or POWE), including projects cancelled afterwards. */
   completed: number;
+  /** Unfinished active work; cancelled projects are never backlog. */
+  pending: number;
   /** Avg days to complete a POWE — blank until reliable timestamps exist. */
   avgDaysToPowe: number | null;
 };
@@ -39,19 +43,13 @@ export const getDashboardMetrics = async () => {
 
   const personnelMetrics: PersonnelMetric[] = personnel
     .map((person) => {
-      const assigned = projects.filter(
-        (p) =>
-          p.powePreparerId === person.id || p.plansPreparerId === person.id,
-      );
-      let completed = 0;
-      for (const p of assigned) {
-        if (p.completionByCode[PLANS_POWE_DONE_CODE]) completed += 1;
-      }
+      const m = getAssignmentMetrics(person.id, projects);
       return {
         id: person.id,
         displayName: person.displayName,
-        assigned: assigned.length,
-        completed,
+        assigned: m.assigned,
+        completed: m.done,
+        pending: m.pending,
         // Keep blank for imported Excel rows — no trustworthy POWE duration yet.
         avgDaysToPowe: null as number | null,
       };
@@ -65,6 +63,10 @@ export const getDashboardMetrics = async () => {
     projectCount: projects.length,
     abcCompleteCount: projects.filter((p) => p.isAbcComplete).length,
     onHoldCount: projects.filter((p) => p.holdReason).length,
+    unassignedCount: projects.filter(isUnassigned).length,
+    inProcurementCount: projects.filter((p) => p.isEndorsed && !p.isNtpIssued)
+      .length,
+    ntpIssuedCount: projects.filter((p) => p.isNtpIssued).length,
     yearAbc: [...byYear.values()].sort((a, b) => a.year - b.year),
     personnelMetrics,
   };

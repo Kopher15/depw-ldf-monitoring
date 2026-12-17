@@ -64,5 +64,15 @@ export const createBlankProject = (
     completionByCode: emptyCompletions(),
     currentStepCode: PROCESS_STEPS[0]?.code ?? null,
     isAbcComplete: false,
+    endorsedToBacAt: null,
+    procurementCompletions: [],
+    preProcurementSkipped: false,
+    preBidExceptional: false,
+    postQualExceptional: false,
+    requiresHigherApproval: false,
+    isEndorsed: false,
+    procurementByCode: {},
+    procurementPercent: 0,
+    isNtpIssued: false,
   };
 };

@@ -2,26 +2,20 @@
 
 import { and, eq, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { auth } from "@/auth";
+import { canUse, isAppRole } from "@/lib/auth/access";
+import { requireFeature } from "@/lib/auth/require-feature";
 import { requireDb } from "@/lib/db";
 import { allowlist } from "@/lib/db/schema";
 import type { SeedAllowlist } from "@/lib/data/types";
-import { isAuthConfigured } from "@/lib/env";
 
 export type AllowlistMutationResult =
   | { ok: true; entry: SeedAllowlist }
   | { ok: false; error: string };
 
-const requireEditor = async () => {
-  if (!isAuthConfigured()) {
-    return { ok: true as const };
-  }
-  const session = await auth();
-  if (!session?.user || session.user.role !== "secretary") {
-    return { ok: false as const, error: "Not authorized to edit access." };
-  }
-  return { ok: true as const };
-};
+const requireEditor = () =>
+  requireFeature("manage_access", "Not authorized to edit access.");
+
+const SUPERVISOR_ONLY = "Only a supervisor can add, change, or remove a supervisor.";
 
 const toEntry = (row: typeof allowlist.$inferSelect): SeedAllowlist => ({
   id: row.id,
@@ -53,11 +47,21 @@ export const saveAllowlistAction = async (
       return { ok: false, error: `${email} is already on the allowlist.` };
     }
 
+    if (!isAppRole(input.role)) {
+      return { ok: false, error: "Choose a valid role." };
+    }
+
     const existing = await db
       .select()
       .from(allowlist)
       .where(eq(allowlist.id, input.id))
       .limit(1);
+
+    const touchesSupervisor =
+      input.role === "supervisor" || existing[0]?.role === "supervisor";
+    if (touchesSupervisor && !canUse(gate.role, "manage_supervisors")) {
+      return { ok: false, error: SUPERVISOR_ONLY };
+    }
 
     const values = {
       email,
@@ -99,6 +103,14 @@ export const deactivateAllowlistAction = async (
     const gate = await requireEditor();
     if (!gate.ok) return gate;
     const db = requireDb();
+    const [target] = await db
+      .select({ role: allowlist.role })
+      .from(allowlist)
+      .where(eq(allowlist.id, id))
+      .limit(1);
+    if (target?.role === "supervisor" && !canUse(gate.role, "manage_supervisors")) {
+      return { ok: false, error: SUPERVISOR_ONLY };
+    }
     const [updated] = await db
       .update(allowlist)
       .set({ isActive: false, updatedAt: new Date() })

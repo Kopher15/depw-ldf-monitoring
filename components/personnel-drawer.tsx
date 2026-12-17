@@ -11,6 +11,8 @@ type PersonnelDrawerProps = {
   person: SeedPersonnel;
   isNew: boolean;
   canEdit: boolean;
+  /** Supervisor-only: may set Estimator / Draftsman. */
+  canClassify: boolean;
   onClose: () => void;
   onSave: (person: SeedPersonnel) => void;
 };
@@ -19,6 +21,7 @@ export const PersonnelDrawer = ({
   person,
   isNew,
   canEdit,
+  canClassify,
   onClose,
   onSave,
 }: PersonnelDrawerProps) => {
@@ -82,6 +85,32 @@ export const PersonnelDrawer = ({
           </label>
           <label className="block space-y-1.5">
             <span className="text-xs font-medium text-[var(--portal-muted)]">
+              Category
+            </span>
+            <select
+              className={inputClass}
+              disabled={!canClassify}
+              value={draft.category ?? ""}
+              onChange={(e) =>
+                setDraft((prev) => ({
+                  ...prev,
+                  category: (e.target.value || null) as SeedPersonnel["category"],
+                }))
+              }
+            >
+              <option value="">Unclassified (not assignable)</option>
+              <option value="estimator">Estimator</option>
+              <option value="draftsman">Draftsman</option>
+            </select>
+            <p className="text-[11px] text-[var(--portal-muted)]">
+              Estimators are engineers; some also prepare their own plans and
+              drawings. Draftsmen draft plans before turnover to the estimator
+              and can never be the estimator.
+              {!canClassify ? " Only a supervisor can change this." : ""}
+            </p>
+          </label>
+          <label className="block space-y-1.5">
+            <span className="text-xs font-medium text-[var(--portal-muted)]">
               Notes
             </span>
             <textarea
@@ -106,7 +135,7 @@ export const PersonnelDrawer = ({
                   setDraft((prev) => ({ ...prev, isActive: e.target.checked }))
                 }
               />
-              Active (shown in preparer lists)
+              Active (shown in assignment lists)
             </label>
           ) : null}
           {error ? (
@@ -122,9 +151,9 @@ export const PersonnelDrawer = ({
             onClick={onClose}
             className="flex-1 rounded-md border border-[var(--portal-line)] px-3 py-2.5 text-sm font-medium hover:bg-[var(--portal-soft)]"
           >
-            {canEdit ? "Cancel" : "Close"}
+            {canEdit || canClassify ? "Cancel" : "Close"}
           </button>
-          {canEdit ? (
+          {canEdit || canClassify ? (
             <button
               type="button"
               onClick={save}

@@ -1,11 +1,14 @@
 import {
   ABC_DONE_CODE,
   PROCESS_STEPS,
+  withImpliedDrafting,
 } from "@/lib/process/steps";
 import type { SeedProject, ProjectRow } from "@/lib/data/types";
+import { withProcurement } from "@/lib/process/procurement-row";
 import { getProjectStatusLabel } from "@/lib/process/status";
 
-export const projectToRow = (project: SeedProject): ProjectRow => {
+export const projectToRow = (input: SeedProject): ProjectRow => {
+  const project = { ...input, completions: withImpliedDrafting(input.completions) };
   const completionByCode: Record<string, string | null> = {};
   for (const step of PROCESS_STEPS) {
     completionByCode[step.code] = null;
@@ -13,7 +16,7 @@ export const projectToRow = (project: SeedProject): ProjectRow => {
   for (const c of project.completions) {
     completionByCode[c.stepCode] = c.completedAt;
   }
-  const doneCount = project.completions.length;
+  const doneCount = PROCESS_STEPS.filter((s) => completionByCode[s.code]).length;
   const total = PROCESS_STEPS.length;
   const maxOrder = Math.max(
     0,
@@ -26,13 +29,20 @@ export const projectToRow = (project: SeedProject): ProjectRow => {
   const isAbcComplete =
     Boolean(completionByCode[ABC_DONE_CODE]) && !project.holdReason;
 
-  const row: ProjectRow = {
+  const row: ProjectRow = withProcurement({
     ...project,
+    endorsedToBacAt: project.endorsedToBacAt ?? null,
+    procurementCompletions: project.procurementCompletions ?? [],
+    preProcurementSkipped: project.preProcurementSkipped ?? false,
+    preBidExceptional: project.preBidExceptional ?? false,
+    postQualExceptional: project.postQualExceptional ?? false,
+    requiresHigherApproval: project.requiresHigherApproval ?? false,
     percentComplete: Math.round((doneCount / total) * 100),
     completionByCode,
-    currentStepCode: project.holdReason ? null : (next?.code ?? null),
+    currentStepCode:
+      project.holdReason || project.endorsedToBacAt ? null : (next?.code ?? null),
     isAbcComplete,
-  };
+  });
 
   // Keep excelStatus aligned with live checklist when missing/stale.
   if (!row.excelStatus) {

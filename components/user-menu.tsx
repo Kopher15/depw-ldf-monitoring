@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { ROLE_LABELS } from "@/lib/auth/access";
 import { getUserInitials } from "@/lib/user-initials";
 import { useAppRole } from "@/components/role-context";
 import { useShellUser } from "@/components/providers";
@@ -17,7 +18,7 @@ export const UserMenu = () => {
   const name = user?.name ?? null;
   const email = user?.email ?? null;
   const initials = getUserInitials(name, email);
-  const roleLabel = role === "secretary" ? "Editor" : "Viewer";
+  const roleLabel = ROLE_LABELS[role];
 
   useEffect(() => {
     if (!open) return;

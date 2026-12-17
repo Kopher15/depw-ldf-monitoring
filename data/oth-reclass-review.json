@@ -1,0 +1,336 @@
+{
+  "likelyHorizontal": [
+    {
+      "publicId": "OTH-20-01",
+      "year": 2020,
+      "hint": "likely \u2192 Horizontal",
+      "location": "San Jose",
+      "code": null,
+      "saaob": null,
+      "budget": 2613360.24,
+      "status": "ABC Done",
+      "name": "Road Concreting"
+    },
+    {
+      "publicId": "OTH-22-01",
+      "year": 2022,
+      "hint": "likely \u2192 Horizontal",
+      "location": "Day-as",
+      "code": null,
+      "saaob": null,
+      "budget": 13220223.0,
+      "status": "Not started",
+      "name": "Implementation of Flood and Erosion Control"
+    },
+    {
+      "publicId": "OTH-23-01",
+      "year": 2023,
+      "hint": "likely \u2192 Horizontal",
+      "location": null,
+      "code": null,
+      "saaob": "5-07-03-010-187",
+      "budget": null,
+      "status": "ABC Done",
+      "name": "Completion of Road Concreting with Drainage System at Brgy. Interior Roads, Brgy. Hipodromo"
+    },
+    {
+      "publicId": "OTH-23-02",
+      "year": 2023,
+      "hint": "likely \u2192 Horizontal",
+      "location": "Capitol Site",
+      "code": null,
+      "saaob": "5-07-03-020-113",
+      "budget": 14250000.0,
+      "status": "For Inspection",
+      "name": "Concreting with Drainage System and Sidewalk at Kamuning and Orchid Streets, Capitol Site"
+    },
+    {
+      "publicId": "OTH-23-04",
+      "year": 2023,
+      "hint": "likely \u2192 Horizontal",
+      "location": null,
+      "code": null,
+      "saaob": "5-07-04-010-93",
+      "budget": 8271300.0,
+      "status": "ABC Done",
+      "name": "Construction of Two-Storey Farmers' Multipurpose Building/Livelihood Center with Access Road (CREMDEC)"
+    },
+    {
+      "publicId": "OTH-23-06",
+      "year": 2023,
+      "hint": "likely \u2192 Horizontal",
+      "location": "T.",
+      "code": null,
+      "saaob": "5-07-03-020-114",
+      "budget": 8000000.0,
+      "status": "For Inspection",
+      "name": "Elevated Road with Drainage Line Canal at Sitio Soquite and Sitio Bukog, Brgy. T."
+    },
+    {
+      "publicId": "OTH-23-09",
+      "year": 2023,
+      "hint": "likely \u2192 Horizontal",
+      "location": "Sambag 2",
+      "code": null,
+      "saaob": "5-07-03-010-186",
+      "budget": null,
+      "status": "ABC Done",
+      "name": "Road Concreting with Drainage System at Sitio Maharlika, Brgy. Sambag 2"
+    },
+    {
+      "publicId": "OTH-24-02",
+      "year": 2024,
+      "hint": "likely \u2192 Horizontal",
+      "location": "Taptap",
+      "code": "(pending)",
+      "saaob": "5-07-03-990-61",
+      "budget": 5000000.0,
+      "status": "For Inspection",
+      "name": "Installation of Road Railings from Sitio Tupas (Boundary), Sitio Udlom (Falls Area), to Sitio Proper (Boundary), Brgy. Taptap"
+    },
+    {
+      "publicId": "OTH-25-01",
+      "year": 2025,
+      "hint": "likely \u2192 Horizontal",
+      "location": "Apas",
+      "code": "L25-NR-1",
+      "saaob": "5-07-03-010-200",
+      "budget": 20000000.0,
+      "status": "ABC Done",
+      "name": "Road Concreting at La Guardia, Brgy. Apas"
+    },
+    {
+      "publicId": "OTH-25-03",
+      "year": 2025,
+      "hint": "likely \u2192 Horizontal",
+      "location": "San Jose",
+      "code": null,
+      "saaob": null,
+      "budget": 1631599.4,
+      "status": "ABC Done",
+      "name": "Construction of Slope Protection"
+    }
+  ],
+  "reviewKeepOther": [
+    {
+      "publicId": "OTH-21-01",
+      "year": 2021,
+      "hint": "review / keep Other?",
+      "location": "Basak Pardo",
+      "code": null,
+      "saaob": null,
+      "budget": 5993524.01,
+      "status": "ABC Done",
+      "name": "Rehabilitation of Multi-purpose bldg."
+    },
+    {
+      "publicId": "OTH-23-03",
+      "year": 2023,
+      "hint": "review / keep Other?",
+      "location": "Mabini",
+      "code": null,
+      "saaob": "5-07-03-040-34",
+      "budget": 500000.0,
+      "status": "For Inspection",
+      "name": "Construction of Concrete Water Tank with Fence @ Brgy. Mabini"
+    },
+    {
+      "publicId": "OTH-23-05",
+      "year": 2023,
+      "hint": "review / keep Other?",
+      "location": "Taptap",
+      "code": null,
+      "saaob": "5-07-03-040-35",
+      "budget": 5940000.0,
+      "status": "ABC Done",
+      "name": "Construction of the Water Impounding System at Taptap (CREMDEC)"
+    },
+    {
+      "publicId": "OTH-23-07",
+      "year": 2023,
+      "hint": "review / keep Other?",
+      "location": "T.",
+      "code": null,
+      "saaob": "5-07-03-990-30",
+      "budget": 2000000.0,
+      "status": "ABC Done",
+      "name": "Installation of Solar Energy System as Alternative Source of Power, Barangay T."
+    },
+    {
+      "publicId": "OTH-23-08",
+      "year": 2023,
+      "hint": "review / keep Other?",
+      "location": "San Roque",
+      "code": null,
+      "saaob": "5-07-03-990-29",
+      "budget": 10000000.0,
+      "status": "ABC Done",
+      "name": "Installation of Solar Panel as Alternative Source of Power, Brgy. San Roque"
+    },
+    {
+      "publicId": "OTH-23-10",
+      "year": 2023,
+      "hint": "review / keep Other?",
+      "location": "Lorega San Miguel",
+      "code": null,
+      "saaob": "5-07-03-990-25",
+      "budget": 3000000.0,
+      "status": "ABC Done",
+      "name": "Solar Energy Electrification of School Building, Brgy. Lorega San Miguel"
+    },
+    {
+      "publicId": "OTH-24-01",
+      "year": 2024,
+      "hint": "review / keep Other?",
+      "location": "Mabini",
+      "code": "(pending)",
+      "saaob": "5-07-03-990-60",
+      "budget": 5000000.0,
+      "status": "C/O Other Office",
+      "name": "Purchase and Installation of Solar Panels with Accessories for Barangay Hall Gym and Day Care Center, Brgy. Mabini"
+    },
+    {
+      "publicId": "OTH-24-03",
+      "year": 2024,
+      "hint": "review / keep Other?",
+      "location": null,
+      "code": "\u2014 Not in mother file",
+      "saaob": "5-07-04-990-20",
+      "budget": 21243224.32,
+      "status": "Not started",
+      "name": "Massive Introduction and Installation of Greenhouses with Drip Irrigation System"
+    },
+    {
+      "publicId": "OTH-24-04",
+      "year": 2024,
+      "hint": "review / keep Other?",
+      "location": null,
+      "code": null,
+      "saaob": null,
+      "budget": 13704357.0,
+      "status": "For Inspection",
+      "name": "Completion of the 2nd and 3rd Floors of the City Hall sa Bukid Building/Center for Local Governance including the Renovation 1st Floor Comfort Rooms, CREMDEC"
+    },
+    {
+      "publicId": "OTH-24-05",
+      "year": 2024,
+      "hint": "review / keep Other?",
+      "location": "Taptap",
+      "code": null,
+      "saaob": null,
+      "budget": 9078678.0,
+      "status": "ABC Done",
+      "name": "Construction of Perimeter Fence of the 9.2 HA CREMDEC (Bio-Fence)"
+    },
+    {
+      "publicId": "OTH-24-06",
+      "year": 2024,
+      "hint": "review / keep Other?",
+      "location": "Zapatera",
+      "code": null,
+      "saaob": "5-07-04-030-20",
+      "budget": 2000000.0,
+      "status": "Plans & POWE Done",
+      "name": "Renovation of Zapatera Health Center"
+    },
+    {
+      "publicId": "OTH-25-02",
+      "year": 2025,
+      "hint": "review / keep Other?",
+      "location": null,
+      "code": "(pending)",
+      "saaob": "5-07-03-990-53",
+      "budget": 20000000.0,
+      "status": "Realigned / Cancelled",
+      "name": "Establishment of School Materials Recovery Facility (MRF) with Equipment Components for 10 Pilot Barangays"
+    },
+    {
+      "publicId": "OTH-25-04",
+      "year": 2025,
+      "hint": "review / keep Other?",
+      "location": null,
+      "code": null,
+      "saaob": null,
+      "budget": 1997530.0,
+      "status": "ABC Done",
+      "name": "Improvement of Building"
+    },
+    {
+      "publicId": "OTH-25-05",
+      "year": 2025,
+      "hint": "review / keep Other?",
+      "location": null,
+      "code": null,
+      "saaob": null,
+      "budget": 6671127.26,
+      "status": "ABC Done",
+      "name": "Installation of Elevator"
+    },
+    {
+      "publicId": "OTH-26-01",
+      "year": 2026,
+      "hint": "review / keep Other?",
+      "location": "Carreta",
+      "code": "L26-NO-6",
+      "saaob": "5-07-03-990- 32",
+      "budget": 2500000.0,
+      "status": "On Hold \u2014 Pending CPDO Endorsement",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Carreta"
+    },
+    {
+      "publicId": "OTH-26-02",
+      "year": 2026,
+      "hint": "review / keep Other?",
+      "location": "Ermita",
+      "code": "L26-NO-7",
+      "saaob": "5-07-03-990-33",
+      "budget": 2500000.0,
+      "status": "On Hold \u2014 Pending CPDO Endorsement",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Ermita"
+    },
+    {
+      "publicId": "OTH-26-03",
+      "year": 2026,
+      "hint": "review / keep Other?",
+      "location": "Mambaling",
+      "code": "L26-NO-11",
+      "saaob": "5-07-03-990-46",
+      "budget": 2500000.0,
+      "status": "On Hold \u2014 Pending CPDO Endorsement",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Mambaling"
+    },
+    {
+      "publicId": "OTH-26-04",
+      "year": 2026,
+      "hint": "review / keep Other?",
+      "location": "Pasil",
+      "code": "L26-NO-8",
+      "saaob": "5-07-03-990-43",
+      "budget": 2500000.0,
+      "status": "On Hold \u2014 Pending CPDO Endorsement",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Pasil"
+    },
+    {
+      "publicId": "OTH-26-05",
+      "year": 2026,
+      "hint": "review / keep Other?",
+      "location": "Sawang Calero",
+      "code": "L26-NO-10",
+      "saaob": "5-07-03-990-45",
+      "budget": 2500000.0,
+      "status": "On Hold \u2014 Pending CPDO Endorsement",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Sawang Calero"
+    },
+    {
+      "publicId": "OTH-26-06",
+      "year": 2026,
+      "hint": "review / keep Other?",
+      "location": "Suba",
+      "code": "L26-NO-9",
+      "saaob": "5-07-03-990-44",
+      "budget": 2500000.0,
+      "status": "On Hold \u2014 Pending CPDO Endorsement",
+      "name": "Construction of 1 Unit Communal Toilet, CCENRO/Brgy. Suba"
+    }
+  ]
+}

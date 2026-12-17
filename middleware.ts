@@ -7,6 +7,8 @@ export const config = {
   matcher: [
     "/dashboard/:path*",
     "/tracking/:path*",
+    "/procurement/:path*",
+    "/api/notifications",
     "/personnel/:path*",
     "/access/:path*",
     "/api/me",

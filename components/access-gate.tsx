@@ -9,16 +9,17 @@ type AccessGateProps = {
 };
 
 export const AccessGate = ({ children }: AccessGateProps) => {
-  const { canEdit } = useAppRole();
+  const { can } = useAppRole();
+  const allowed = can("manage_access");
   const router = useRouter();
 
   useEffect(() => {
-    if (!canEdit) {
+    if (!allowed) {
       router.replace("/tracking");
     }
-  }, [canEdit, router]);
+  }, [allowed, router]);
 
-  if (!canEdit) {
+  if (!allowed) {
     return (
       <p className="p-6 text-sm text-[var(--portal-muted)]">Redirecting…</p>
     );

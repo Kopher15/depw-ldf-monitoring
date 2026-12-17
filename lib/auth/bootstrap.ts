@@ -1,37 +1,28 @@
-/** Comma-separated Google emails that start as Editor (secretary). */
-export const getBootstrapSecretaryEmails = (): string[] => {
-  const raw = process.env.BOOTSTRAP_SECRETARY_EMAILS ?? "";
-  return raw
+import type { AppRole } from "@/lib/auth/access";
+
+const parseEmails = (raw: string | undefined): string[] =>
+  (raw ?? "")
     .split(",")
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean);
-};
+
+/** Comma-separated Google emails that start as Supervisor. */
+export const getBootstrapSupervisorEmails = (): string[] =>
+  parseEmails(process.env.BOOTSTRAP_SUPERVISOR_EMAILS);
+
+/** Comma-separated Google emails that start as Editor (secretary). */
+export const getBootstrapSecretaryEmails = (): string[] =>
+  parseEmails(process.env.BOOTSTRAP_SECRETARY_EMAILS);
 
 /** Comma-separated Google emails that start as Viewer (division head). */
-export const getBootstrapViewerEmails = (): string[] => {
-  const raw = process.env.BOOTSTRAP_VIEWER_EMAILS ?? "";
-  return raw
-    .split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
-};
+export const getBootstrapViewerEmails = (): string[] =>
+  parseEmails(process.env.BOOTSTRAP_VIEWER_EMAILS);
 
-export const isBootstrapSecretaryEmail = (email: string): boolean => {
+export const getBootstrapRole = (email: string): AppRole | null => {
   const normalized = email.trim().toLowerCase();
-  if (!normalized) return false;
-  return getBootstrapSecretaryEmails().includes(normalized);
-};
-
-export const isBootstrapViewerEmail = (email: string): boolean => {
-  const normalized = email.trim().toLowerCase();
-  if (!normalized) return false;
-  return getBootstrapViewerEmails().includes(normalized);
-};
-
-export const getBootstrapRole = (
-  email: string,
-): "secretary" | "division_head" | null => {
-  if (isBootstrapSecretaryEmail(email)) return "secretary";
-  if (isBootstrapViewerEmail(email)) return "division_head";
+  if (!normalized) return null;
+  if (getBootstrapSupervisorEmails().includes(normalized)) return "supervisor";
+  if (getBootstrapSecretaryEmails().includes(normalized)) return "secretary";
+  if (getBootstrapViewerEmails().includes(normalized)) return "division_head";
   return null;
 };

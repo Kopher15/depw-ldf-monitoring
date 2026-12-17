@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  canFillDraftsmanSlot,
+  canFillEstimatorSlot,
+  PERSONNEL_CATEGORY_LABELS,
+} from "@/lib/process/assignment";
 import {
   applyProjectStatus,
   getProjectStatusValue,
@@ -20,8 +25,34 @@ type ProjectDrawerProps = {
   siblingProjects: ProjectRow[];
   isNew?: boolean;
   canEdit: boolean;
+  /** Supervisor-only: may change the Estimator / Draftsman slots. */
+  canAssign: boolean;
+  focusAssignment?: boolean;
   onClose: () => void;
   onSave: (project: ProjectRow) => void;
+};
+
+type PersonOption = SeedPersonnel & { current?: boolean };
+
+const withCurrent = (
+  list: SeedPersonnel[],
+  id: string | null,
+  name: string | null,
+  all: SeedPersonnel[],
+): PersonOption[] => {
+  if (!id || list.some((p) => p.id === id)) return list;
+  const known = all.find((p) => p.id === id);
+  return [
+    ...list,
+    {
+      id,
+      displayName: known?.displayName ?? name ?? "Unknown",
+      category: known?.category ?? null,
+      notes: null,
+      isActive: known?.isActive ?? false,
+      current: true,
+    },
+  ];
 };
 
 export const ProjectDrawer = ({
@@ -30,39 +61,49 @@ export const ProjectDrawer = ({
   siblingProjects,
   isNew = false,
   canEdit,
+  canAssign,
+  focusAssignment = false,
   onClose,
   onSave,
 }: ProjectDrawerProps) => {
   const [draft, setDraft] = useState(project);
   const [error, setError] = useState<string | null>(null);
+  const assignRef = useRef<HTMLFieldSetElement>(null);
+  const canSave = canEdit || canAssign;
 
   useEffect(() => {
     setDraft(project);
     setError(null);
   }, [project]);
 
-  const activePersonnel = useMemo(() => {
-    const list = personnel.filter((p) => p.isActive);
-    const ensure = (id: string | null, name: string | null) => {
-      if (!id) return;
-      if (list.some((p) => p.id === id)) return;
-      list.push({
-        id,
-        displayName: name ?? "Inactive preparer",
-        notes: null,
-        isActive: false,
-      });
-    };
-    ensure(draft.powePreparerId, draft.powePreparerName);
-    ensure(draft.plansPreparerId, draft.plansPreparerName);
-    return list.sort((a, b) => a.displayName.localeCompare(b.displayName));
-  }, [
-    personnel,
-    draft.powePreparerId,
-    draft.powePreparerName,
-    draft.plansPreparerId,
-    draft.plansPreparerName,
-  ]);
+  useEffect(() => {
+    if (focusAssignment) {
+      assignRef.current?.scrollIntoView({ block: "center" });
+      assignRef.current?.querySelector("select")?.focus();
+    }
+  }, [focusAssignment]);
+
+  const estimatorOptions = useMemo(() => {
+    const list = personnel.filter(
+      (p) => p.isActive && canFillEstimatorSlot(p.category),
+    );
+    return withCurrent(list, draft.powePreparerId, draft.powePreparerName, personnel)
+      .sort((a, b) => a.displayName.localeCompare(b.displayName));
+  }, [personnel, draft.powePreparerId, draft.powePreparerName]);
+
+  const draftsmanOptions = useMemo(() => {
+    const list = personnel.filter(
+      (p) => p.isActive && canFillDraftsmanSlot(p.category),
+    );
+    return withCurrent(list, draft.plansPreparerId, draft.plansPreparerName, personnel)
+      .sort((a, b) => a.displayName.localeCompare(b.displayName));
+  }, [personnel, draft.plansPreparerId, draft.plansPreparerName]);
+
+  const estimatorDraftsItself =
+    Boolean(draft.powePreparerId) && draft.powePreparerId === draft.plansPreparerId;
+  const unclassifiedCount = personnel.filter(
+    (p) => p.isActive && !p.category,
+  ).length;
 
   const patch = (partial: Partial<ProjectRow>) => {
     setDraft((prev) => {
@@ -82,22 +123,35 @@ export const ProjectDrawer = ({
     });
   };
 
-  const setPreparer = (
-    kind: "powe" | "plans",
-    personnelId: string,
-  ) => {
-    const person = activePersonnel.find((p) => p.id === personnelId);
-    if (kind === "powe") {
-      patch({
-        powePreparerId: personnelId || null,
-        powePreparerName: person?.displayName ?? null,
-      });
-      return;
-    }
+  const setEstimator = (personnelId: string) => {
+    const person = personnel.find((p) => p.id === personnelId);
+    const name = person?.displayName ?? null;
+    patch({
+      powePreparerId: personnelId || null,
+      powePreparerName: name,
+      ...(estimatorDraftsItself
+        ? { plansPreparerId: personnelId || null, plansPreparerName: name }
+        : {}),
+    });
+  };
+
+  const setDraftsman = (personnelId: string) => {
+    const person = personnel.find((p) => p.id === personnelId);
     patch({
       plansPreparerId: personnelId || null,
       plansPreparerName: person?.displayName ?? null,
     });
+  };
+
+  const toggleEstimatorDrafts = (checked: boolean) => {
+    patch(
+      checked
+        ? {
+            plansPreparerId: draft.powePreparerId,
+            plansPreparerName: draft.powePreparerName,
+          }
+        : { plansPreparerId: null, plansPreparerName: null },
+    );
   };
 
   const save = () => {
@@ -128,7 +182,9 @@ export const ProjectDrawer = ({
                 ? "Add project"
                 : canEdit
                   ? "Edit project"
-                  : "View project"}
+                  : canAssign
+                    ? "Assign personnel"
+                    : "View project"}
             </p>
             <h3 className="truncate text-lg font-semibold">{draft.publicId}</h3>
           </div>
@@ -142,10 +198,22 @@ export const ProjectDrawer = ({
         </div>
 
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
-          <Field label="Project status">
+          {draft.isEndorsed ? (
+            <p className="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900">
+              Endorsed to BAC on{" "}
+              {new Date(draft.endorsedToBacAt ?? "").toLocaleDateString("en-PH", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              })}
+              . The planning checklist is frozen; status and holds now live on
+              the Procurement sheet.
+            </p>
+          ) : null}
+          <Field label="Planning status">
             <select
               className={inputClass}
-              disabled={!canEdit}
+              disabled={!canEdit || draft.isEndorsed}
               value={getProjectStatusValue(draft)}
               onChange={(e) =>
                 setDraft(applyProjectStatus(draft, e.target.value))
@@ -267,40 +335,75 @@ export const ProjectDrawer = ({
               />
             </Field>
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label="POWE Preparer">
+          <fieldset
+            ref={assignRef}
+            className={cn(
+              "space-y-3 rounded-lg border p-3",
+              focusAssignment
+                ? "border-amber-300 bg-amber-50/60"
+                : "border-[var(--portal-line)]",
+            )}
+          >
+            <legend className="px-1 text-xs font-semibold text-[var(--portal-ink)]">
+              Assignment
+            </legend>
+            {!canAssign ? (
+              <p className="text-[11px] text-[var(--portal-muted)]">
+                Only a supervisor assigns the estimator and draftsman.
+              </p>
+            ) : unclassifiedCount > 0 ? (
+              <p className="text-[11px] text-[var(--portal-muted)]">
+                {unclassifiedCount} active personnel have no category yet and are
+                not listed. Classify them in Personnel.
+              </p>
+            ) : null}
+            <Field label="Estimator">
               <select
                 className={inputClass}
-                disabled={!canEdit}
+                disabled={!canAssign}
                 value={draft.powePreparerId ?? ""}
-                onChange={(e) => setPreparer("powe", e.target.value)}
+                onChange={(e) => setEstimator(e.target.value)}
               >
-                <option value="">—</option>
-                {activePersonnel.map((p) => (
+                <option value="">— Unassigned —</option>
+                {estimatorOptions.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.displayName}
-                    {!p.isActive ? " (inactive)" : ""}
+                    {p.current && !canFillEstimatorSlot(p.category)
+                      ? " (not an estimator)"
+                      : !p.isActive
+                        ? " (inactive)"
+                        : ""}
                   </option>
                 ))}
               </select>
             </Field>
-            <Field label="Plans Preparer">
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                disabled={!canAssign || !draft.powePreparerId}
+                checked={estimatorDraftsItself}
+                onChange={(e) => toggleEstimatorDrafts(e.target.checked)}
+              />
+              This estimator also prepares the plans
+            </label>
+            <Field label="Draftsman">
               <select
                 className={inputClass}
-                disabled={!canEdit}
+                disabled={!canAssign || estimatorDraftsItself}
                 value={draft.plansPreparerId ?? ""}
-                onChange={(e) => setPreparer("plans", e.target.value)}
+                onChange={(e) => setDraftsman(e.target.value)}
               >
                 <option value="">—</option>
-                {activePersonnel.map((p) => (
+                {draftsmanOptions.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.displayName}
+                    {p.category ? ` (${PERSONNEL_CATEGORY_LABELS[p.category]})` : " (unclassified)"}
                     {!p.isActive ? " (inactive)" : ""}
                   </option>
                 ))}
               </select>
             </Field>
-          </div>
+          </fieldset>
           <Field label="Remarks">
             <textarea
               className={cn(inputClass, "min-h-[4rem]")}
@@ -322,9 +425,9 @@ export const ProjectDrawer = ({
             onClick={onClose}
             className="flex-1 rounded-md border border-[var(--portal-line)] px-3 py-2.5 text-sm font-medium hover:bg-[var(--portal-soft)]"
           >
-            {canEdit ? "Cancel" : "Close"}
+            {canSave ? "Cancel" : "Close"}
           </button>
-          {canEdit ? (
+          {canSave ? (
             <button
               type="button"
               onClick={save}

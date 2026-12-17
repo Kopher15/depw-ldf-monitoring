@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   ClipboardList,
+  Gavel,
   LayoutDashboard,
   Menu,
   Shield,
@@ -11,15 +12,24 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { APP_ROLES, ROLE_LABELS, type Feature } from "@/lib/auth/access";
 import { useAppRole, type AppRole } from "@/components/role-context";
+import { SupervisorTray } from "@/components/supervisor-tray";
 import { UserMenu } from "@/components/user-menu";
 
-const nav = [
+const nav: ReadonlyArray<{
+  href: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  key: "dashboard" | "tracking" | "procurement" | "personnel" | "access";
+  feature?: Feature;
+}> = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, key: "dashboard" },
-  { href: "/tracking", label: "Tracking", icon: ClipboardList, key: "tracking" },
+  { href: "/tracking", label: "Planning", icon: ClipboardList, key: "tracking" },
+  { href: "/procurement", label: "Procurement", icon: Gavel, key: "procurement" },
   { href: "/personnel", label: "Personnel", icon: Users, key: "personnel" },
-  { href: "/access", label: "Access", icon: Shield, key: "access" },
-] as const;
+  { href: "/access", label: "Access", icon: Shield, key: "access", feature: "manage_access" },
+];
 
 type NavKey = (typeof nav)[number]["key"];
 
@@ -34,7 +44,7 @@ const STORAGE_KEY = "depw-sidebar-expanded";
 export const AppShell = ({ children, active, badge }: AppShellProps) => {
   const [expanded, setExpanded] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { role, setRole, isPreview, canEdit } = useAppRole();
+  const { role, setRole, isPreview, can } = useAppRole();
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -55,7 +65,7 @@ export const AppShell = ({ children, active, badge }: AppShellProps) => {
   const NavLinks = ({ mobile = false }: { mobile?: boolean }) => (
     <nav className={cn("flex flex-1 flex-col gap-1", mobile ? "p-3" : "px-2 py-3")}>
       {nav
-        .filter((item) => item.key !== "access" || canEdit)
+        .filter((item) => !item.feature || can(item.feature))
         .map((item) => {
         const Icon = item.icon;
         const isActive = active === item.key;
@@ -112,31 +122,42 @@ export const AppShell = ({ children, active, badge }: AppShellProps) => {
           <Menu className="size-5" />
         </button>
 
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold leading-tight">
-            DEPW Planning Division
-          </p>
-          <p className="truncate text-[11px] text-[var(--portal-muted)]">
-            Project Tracker
-          </p>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <img
+            src="/depw-logo.png"
+            alt="Department of Engineering and Public Works"
+            className="size-9 shrink-0 rounded-full object-cover"
+          />
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold leading-tight">
+              DEPW Planning Division
+            </p>
+            <p className="truncate text-[11px] text-[var(--portal-muted)]">
+              Project Tracker
+            </p>
+          </div>
         </div>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           {isPreview ? (
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as AppRole)}
-              className="rounded-md border border-[var(--portal-line)] bg-white px-2 py-1.5 text-xs font-medium text-[var(--portal-ink)]"
+              className="max-w-[7.5rem] rounded-md border border-[var(--portal-line)] bg-white px-2 py-1.5 text-xs font-medium text-[var(--portal-ink)]"
               aria-label="Account status"
             >
-              <option value="secretary">Editor</option>
-              <option value="division_head">Viewer</option>
+              {APP_ROLES.map((r) => (
+                <option key={r} value={r}>
+                  {ROLE_LABELS[r]}
+                </option>
+              ))}
             </select>
           ) : (
             <span className="rounded-md border border-[var(--portal-line)] px-2.5 py-1.5 text-xs font-medium text-[var(--portal-ink)]">
-              {role === "secretary" ? "Editor" : "Viewer"}
+              {ROLE_LABELS[role]}
             </span>
           )}
+          <SupervisorTray />
           <UserMenu />
         </div>
       </header>
